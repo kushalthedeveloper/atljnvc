@@ -54,13 +54,14 @@
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+            <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600">
                 <a href="#home" class="hover:text-teal-700 transition">Home</a>
+                <a href="#events-hub" class="hover:text-teal-700 transition">Hackathons & Ideathons</a>
                 <a href="#photos" class="hover:text-teal-700 transition">Photos</a>
                 <a href="#videos" class="hover:text-teal-700 transition">Videos</a>
                 <a href="#innovative-hub" class="hover:text-teal-700 transition">Innovative Hub</a>
                 <a href="#suggestion-box" class="hover:text-teal-700 transition">Suggestion Box</a>
-                <a href="#team" class="hover:text-teal-700 transition">Instructor & Team</a>
+                <a href="#team" class="hover:text-teal-700 transition">Team</a>
             </nav>
 
             <div class="flex items-center gap-2.5">
@@ -91,14 +92,20 @@
                 <button onclick="openPhotoModal()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Upload Photo
                 </button>
+                <button id="act-event" onclick="openEventModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                    + Hackathon / Ideathon
+                </button>
                 <button id="act-video" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Add Video
                 </button>
                 <button id="act-member" onclick="openMemberModal()" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    + Add Member & Username
+                    + Add Member & Login
+                </button>
+                <button id="act-type" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                    + Member Type
                 </button>
                 <button id="act-instructor" onclick="openInstructorModal()" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    Edit Instructor
+                    Edit Facilitator
                 </button>
                 <button id="act-notice" onclick="openNoticeModal()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Post Notice
@@ -118,14 +125,14 @@
                     Where Young Minds Build Real-World Prototypes.
                 </h2>
                 <p class="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
-                    Explore student robotics, IoT automation, 3D printing, and hackathon projects at PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor—and share ideas with our global Innovative Hub.
+                    Explore student robotics, IoT automation, 3D printing, hackathons, ideathons, and global innovation ideas at PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor.
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="#innovative-hub" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition">
-                        Submit an Idea
+                    <a href="#events-hub" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition">
+                        Hackathons & Ideathons
                     </a>
-                    <a href="#suggestion-box" class="bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition">
-                        Suggestion Box
+                    <a href="#innovative-hub" class="bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition">
+                        Submit an Idea
                     </a>
                     <button onclick="openLoginModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm px-5 py-3 rounded-xl transition">
                         Member / Leader / Admin Login
@@ -148,12 +155,12 @@
                         <p class="text-[10px] text-slate-500 font-medium">Members</p>
                     </div>
                     <div class="bg-slate-50 rounded-xl p-2">
-                        <p id="count-photos" class="text-lg font-extrabold text-amber-600">0</p>
-                        <p class="text-[10px] text-slate-500 font-medium">Photos</p>
+                        <p id="count-events" class="text-lg font-extrabold text-amber-600">0</p>
+                        <p class="text-[10px] text-slate-500 font-medium">Events</p>
                     </div>
                     <div class="bg-slate-50 rounded-xl p-2">
-                        <p id="count-videos" class="text-lg font-extrabold text-indigo-600">0</p>
-                        <p class="text-[10px] text-slate-500 font-medium">Videos</p>
+                        <p id="count-photos" class="text-lg font-extrabold text-indigo-600">0</p>
+                        <p class="text-[10px] text-slate-500 font-medium">Photos</p>
                     </div>
                     <div class="bg-slate-50 rounded-xl p-2">
                         <p id="count-ideas" class="text-lg font-extrabold text-emerald-600">0</p>
@@ -164,43 +171,65 @@
         </div>
     </section>
 
-    <!-- Photo Gallery -->
-    <section id="photos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+    <!-- Hackathons & Ideathons Board (No Code Changes Required) -->
+    <section id="events-hub" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ATL Photo Gallery</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">Snapshots of workshops, hardware builds, and exhibitions.</p>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Competitions & Challenges</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Hackathons & Ideathons</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Ongoing and upcoming ATL hackathons and ideathons managed live from the dashboard.</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-                <div class="flex flex-wrap gap-1 bg-slate-200/70 p-1 rounded-xl">
-                    <button onclick="setPhotoFilter('All', this)" class="filter-pill active px-3 py-1.5 rounded-lg text-xs font-bold">All</button>
-                    <button onclick="setPhotoFilter('Robotics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Robotics</button>
-                    <button onclick="setPhotoFilter('3D Printing', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">3D Printing</button>
-                    <button onclick="setPhotoFilter('IoT & Electronics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">IoT</button>
-                    <button onclick="setPhotoFilter('Hackathons', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Events</button>
+            <div class="flex flex-wrap gap-2">
+                <div class="flex gap-1 bg-slate-200/70 p-1 rounded-xl">
+                    <button onclick="setEventFilter('All', this)" class="ev-pill active px-3 py-1.5 rounded-lg text-xs font-bold">All</button>
+                    <button onclick="setEventFilter('Hackathon', this)" class="ev-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Hackathons</button>
+                    <button onclick="setEventFilter('Ideathon', this)" class="ev-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Ideathons</button>
                 </div>
-                <button onclick="triggerPhotoUpload()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-                    + Upload Photo
+                <button id="sec-event-btn" onclick="openEventModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition">
+                    + Add Hackathon / Ideathon
                 </button>
             </div>
         </div>
-        <div id="photos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="events-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="photos" class="py-16 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ATL Photo Gallery</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Snapshots of workshops, hardware builds, and exhibitions.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex flex-wrap gap-1 bg-slate-200/70 p-1 rounded-xl">
+                        <button onclick="setPhotoFilter('All', this)" class="filter-pill active px-3 py-1.5 rounded-lg text-xs font-bold">All</button>
+                        <button onclick="setPhotoFilter('Robotics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Robotics</button>
+                        <button onclick="setPhotoFilter('3D Printing', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">3D Printing</button>
+                        <button onclick="setPhotoFilter('IoT & Electronics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">IoT</button>
+                        <button onclick="setPhotoFilter('Hackathons', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Events</button>
+                    </div>
+                    <button onclick="triggerPhotoUpload()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                        + Upload Photo
+                    </button>
+                </div>
+            </div>
+            <div id="photos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
     </section>
 
     <!-- Video Gallery -->
-    <section id="videos" class="py-16 bg-white border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ATL Video Gallery</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Working prototype demonstrations by JNV Chittoor innovators.</p>
-                </div>
-                <button id="sec-video-btn" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
-                    + Add Video
-                </button>
+    <section id="videos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ATL Video Gallery</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Working prototype demonstrations by JNV Chittoor innovators.</p>
             </div>
-            <div id="videos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <button id="sec-video-btn" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+                + Add Video
+            </button>
         </div>
+        <div id="videos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- Global Innovative Hub -->
@@ -286,34 +315,35 @@
         </div>
     </section>
 
-    <!-- ATL Instructor, Group Leaders & Members -->
+    <!-- ATL Facilitator, Leadership & Members -->
     <section id="team" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <div>
             <div class="flex items-center justify-between mb-5">
-                <h2 class="text-2xl font-extrabold text-slate-900">ATL In-Charge & Instructor</h2>
+                <h2 class="text-2xl font-extrabold text-slate-900">ATL In-Charge & Facilitator</h2>
                 <button id="sec-inst-btn" onclick="openInstructorModal()" class="hidden bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl">
-                    Edit Details
+                    Edit Facilitator
                 </button>
             </div>
             <div id="instructor-box"></div>
         </div>
 
         <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 mb-5">Student Group Leaders</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <h2 class="text-2xl font-extrabold text-slate-900">ATL Leadership & Roles</h2>
+                <button id="sec-type-btn" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                    + Add Member Type
+                </button>
+            </div>
             <div id="leaders-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
         </div>
 
         <div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-                <h2 class="text-2xl font-extrabold text-slate-900">All ATL Student Members</h2>
+                <h2 class="text-2xl font-extrabold text-slate-900">All ATL Members</h2>
                 <div class="flex flex-wrap gap-2">
-                    <input type="text" id="search-input" oninput="renderMembers()" placeholder="Search name, ID, skill..." class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600">
-                    <select id="squad-select" onchange="renderMembers()" class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl">
-                        <option value="All">All Squads</option>
-                        <option value="Robotics & Automation">Robotics & Automation</option>
-                        <option value="IoT & Smart Systems">IoT & Smart Systems</option>
-                        <option value="3D Design & Fabrication">3D Design & Fabrication</option>
-                        <option value="AeroDrone & Space Tech">AeroDrone & Space Tech</option>
+                    <input type="text" id="search-input" oninput="renderMembers()" placeholder="Search name, ID, role, skill..." class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600">
+                    <select id="type-filter-select" onchange="renderMembers()" class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl">
+                        <option value="All">All Member Types</option>
                     </select>
                 </div>
             </div>
@@ -322,8 +352,9 @@
                     <table class="w-full text-left border-collapse text-sm">
                         <thead class="bg-slate-900 text-white text-xs uppercase">
                             <tr>
+                                <th class="py-3.5 px-4">Profile</th>
                                 <th class="py-3.5 px-4">ATL ID</th>
-                                <th class="py-3.5 px-4">Name</th>
+                                <th class="py-3.5 px-4">Name & Type</th>
                                 <th class="py-3.5 px-4">Class</th>
                                 <th class="py-3.5 px-4">Squad</th>
                                 <th class="py-3.5 px-4">Project</th>
@@ -383,6 +414,54 @@
         </div>
     </div>
 
+    <!-- Add Hackathon / Ideathon Modal -->
+    <div id="event-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
+                <h3 class="font-bold text-base">Add Hackathon / Ideathon</h3>
+                <button onclick="closeModal('event-modal')">✕</button>
+            </div>
+            <form onsubmit="submitEvent(event)" class="p-5 space-y-3">
+                <select id="ev-type" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                    <option value="Hackathon">Hackathon</option>
+                    <option value="Ideathon">Ideathon</option>
+                </select>
+                <input type="text" id="ev-title" required placeholder="Event Title (e.g. Smart Campus Hackathon) *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="ev-date" required placeholder="Date (e.g. Dec 20, 2026) *" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="ev-venue" required placeholder="Venue / Mode *" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                </div>
+                <input type="url" id="ev-link" placeholder="Registration / Form Link (optional)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <textarea id="ev-desc" rows="2" required placeholder="Problem themes, rules, or details *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+                <button type="submit" id="ev-submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm py-2.5 rounded-xl">Publish Event</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Custom Member Type Modal (Admin) -->
+    <div id="type-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
+                <h3 class="font-bold text-base">Create Custom Member Type</h3>
+                <button onclick="closeModal('type-modal')">✕</button>
+            </div>
+            <form onsubmit="submitMemberType(event)" class="p-5 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Member Type Name *</label>
+                    <input type="text" id="mt-name" required placeholder="e.g. ATL Chairman, ATL Treasury, Mentor" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                </div>
+                <label class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-amber-50 p-3 rounded-xl border border-amber-200">
+                    <input type="checkbox" id="mt-leader" checked> Show in ATL Leadership & Roles cards
+                </label>
+                <div class="pt-1">
+                    <p class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">Existing Types</p>
+                    <div id="existing-types-chips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm py-2.5 rounded-xl">Save Member Type</button>
+            </form>
+        </div>
+    </div>
+
     <!-- Upload Photo Modal -->
     <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
@@ -430,11 +509,11 @@
         </div>
     </div>
 
-    <!-- Add Member & Username Login Modal -->
+    <!-- Add Member, Profile Picture & Username Login Modal -->
     <div id="member-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl my-6">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <h3 class="font-bold text-base">Add ATL Member & Create Username Login</h3>
+                <h3 class="font-bold text-base">Add ATL Member, Photo & Login</h3>
                 <button onclick="closeModal('member-modal')">✕</button>
             </div>
             <form onsubmit="submitMember(event)" class="p-5 space-y-3">
@@ -442,7 +521,26 @@
                     <input type="text" id="m-id" required placeholder="ATL ID (e.g. JNVC-01)" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                     <input type="text" id="m-class" required placeholder="Class (e.g. 11 MPC)" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
-                <input type="text" id="m-name" required placeholder="Student Full Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <input type="text" id="m-name" required placeholder="Member Full Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+
+                <!-- Member Type Selector + Quick Add Type Button -->
+                <div class="grid grid-cols-12 gap-2 items-center">
+                    <div class="col-span-8">
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Member Type / Role *</label>
+                        <select id="m-type" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></select>
+                    </div>
+                    <div class="col-span-4 pt-4">
+                        <button type="button" onclick="openTypeModal()" class="w-full bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold py-2 rounded-xl">+ New Type</button>
+                    </div>
+                </div>
+
+                <!-- Member Profile Picture -->
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                    <label class="block text-xs font-bold text-slate-700">Member Profile Picture</label>
+                    <input type="file" id="m-photo-file" accept="image/*" class="w-full text-xs">
+                    <input type="url" id="m-photo-url" placeholder="Or paste profile photo URL (optional)" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
+                </div>
+
                 <div class="grid grid-cols-2 gap-3">
                     <select id="m-squad" class="px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
                         <option value="Robotics & Automation">Robotics & Automation</option>
@@ -450,12 +548,9 @@
                         <option value="3D Design & Fabrication">3D Design & Fabrication</option>
                         <option value="AeroDrone & Space Tech">AeroDrone & Space Tech</option>
                     </select>
-                    <input type="text" id="m-project" placeholder="Project Title" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="m-project" placeholder="Project / Responsibility" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
-                <input type="text" id="m-skills" placeholder="Skills (Arduino, Python, ESP32)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                <label class="flex items-center gap-2 text-xs font-bold text-amber-900 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
-                    <input type="checkbox" id="m-leader"> Designate as Squad Group Leader
-                </label>
+                <input type="text" id="m-skills" placeholder="Skills (Arduino, Python, Finance, Leadership)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
 
                 <div id="provision-box" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
                     <label class="flex items-center gap-2 text-xs font-bold text-slate-800">
@@ -464,9 +559,9 @@
                     <div class="grid grid-cols-2 gap-2">
                         <input type="text" id="m-username" placeholder="Username (e.g. jnvc_atl01)" class="px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white">
                         <select id="m-role" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
-                            <option value="student">Student Role</option>
-                            <option value="group_leader">Group Leader Role</option>
-                            <option value="admin">Admin Role</option>
+                            <option value="student">Student Access</option>
+                            <option value="group_leader">Leader Access</option>
+                            <option value="admin">Admin Access</option>
                         </select>
                     </div>
                     <div class="flex gap-2">
@@ -480,16 +575,21 @@
         </div>
     </div>
 
-    <!-- Instructor Modal -->
-    <div id="instructor-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+    <!-- ATL In-Charge / Facilitator Modal (With Profile Photo Upload) -->
+    <div id="instructor-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl my-6">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <h3 class="font-bold text-base">ATL Instructor Details</h3>
+                <h3 class="font-bold text-base">ATL In-Charge / Facilitator Profile</h3>
                 <button onclick="closeModal('instructor-modal')">✕</button>
             </div>
             <form onsubmit="submitInstructor(event)" class="p-5 space-y-3">
-                <input type="text" id="i-name" required placeholder="Instructor Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                <input type="text" id="i-desig" required placeholder="Designation (e.g. ATL In-Charge & PGT)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <input type="text" id="i-name" required placeholder="Facilitator Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <input type="text" id="i-desig" required placeholder="Designation (e.g. ATL In-Charge & Facilitator)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                    <label class="block text-xs font-bold text-slate-700">Facilitator Profile Picture</label>
+                    <input type="file" id="i-photo-file" accept="image/*" class="w-full text-xs">
+                    <input type="url" id="i-photo-url" placeholder="Or paste profile photo URL (optional)" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
+                </div>
                 <div class="grid grid-cols-2 gap-2">
                     <input type="text" id="i-qual" required placeholder="Qualification" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                     <input type="text" id="i-spec" required placeholder="Specialization" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
@@ -500,7 +600,7 @@
                 </div>
                 <input type="text" id="i-hours" required placeholder="Lab Hours (e.g. Mon-Sat 3:30-5:30 PM)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 <textarea id="i-bio" rows="2" required placeholder="Short bio" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
-                <button type="submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Save Instructor</button>
+                <button type="submit" id="i-submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Save Facilitator</button>
             </form>
         </div>
     </div>
@@ -557,6 +657,14 @@
         let user = null;
         let profile = null;
         let photoFilter = 'All';
+        let eventFilter = 'All';
+
+        const DEFAULT_TYPES = [
+            { type_name: 'ATL Chairman', is_leader: true },
+            { type_name: 'ATL Treasury', is_leader: true },
+            { type_name: 'Group Leader', is_leader: true },
+            { type_name: 'Student Member', is_leader: false }
+        ];
 
         const db = {
             notices: [],
@@ -564,6 +672,8 @@
             videos: [],
             instructor: null,
             members: [],
+            memberTypes: [...DEFAULT_TYPES],
+            events: [],
             ideas: [],
             suggestions: []
         };
@@ -643,12 +753,14 @@
 
         async function refreshData() {
             if (!sb) return;
-            const [n, p, v, i, m, hub] = await Promise.all([
+            const [n, p, v, i, m, mt, ev, hub] = await Promise.all([
                 sb.from('notices').select('*').order('created_at', { ascending: false }),
                 sb.from('photos').select('*').order('created_at', { ascending: false }),
                 sb.from('videos').select('*').order('created_at', { ascending: false }),
                 sb.from('instructor').select('*').eq('id', 1).maybeSingle(),
                 sb.from('members').select('*').order('created_at', { ascending: true }),
+                sb.from('member_types').select('*').order('created_at', { ascending: true }),
+                sb.from('atl_events').select('*').order('created_at', { ascending: false }),
                 sb.from('ideas_suggestions').select('*').order('created_at', { ascending: false })
             ]);
 
@@ -662,12 +774,35 @@
             db.videos = v.data || [];
             db.instructor = i.data || null;
             db.members = m.data || [];
+            db.memberTypes = (mt.data && mt.data.length) ? mt.data : [...DEFAULT_TYPES];
+            db.events = ev.data || [];
 
             const allHub = hub.data || [];
             db.ideas = allHub.filter(x => x.kind === 'idea');
             db.suggestions = allHub.filter(x => x.kind === 'suggestion');
 
+            syncMemberTypeDropdowns();
             renderAll(!!n.error);
+        }
+
+        function syncMemberTypeDropdowns() {
+            const mTypeSelect = document.getElementById('m-type');
+            const filterSelect = document.getElementById('type-filter-select');
+            const names = db.memberTypes.map(t => t.type_name);
+
+            if (mTypeSelect) {
+                const current = mTypeSelect.value;
+                mTypeSelect.innerHTML = names.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+                if (current && names.includes(current)) mTypeSelect.value = current;
+            }
+            if (filterSelect) {
+                const currentFilter = filterSelect.value;
+                filterSelect.innerHTML = `<option value="All">All Member Types</option>` +
+                    names.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+                if (currentFilter && (currentFilter === 'All' || names.includes(currentFilter))) {
+                    filterSelect.value = currentFilter;
+                }
+            }
         }
 
         function openLoginModal() {
@@ -739,9 +874,9 @@
                 document.getElementById('nav-user-label').textContent = `${displayUser} (${role})`;
                 document.getElementById('role-badge').textContent = role.replace('_', ' ');
                 const hints = {
-                    admin: 'Full Admin Control: Add members & usernames, edit instructor, post notices, upload & delete photos/videos.',
-                    group_leader: 'Group Leader Control: Upload & delete photos/videos, and register squad members.',
-                    student: 'Student Member Control: Upload lab & project photos.'
+                    admin: 'Full Admin: Manage Hackathons/Ideathons, Member Types (Chairman, Treasury), Profile Photos, Logins & Media.',
+                    group_leader: 'Group Leader: Upload/delete photos & videos, add members & events.',
+                    student: 'Student Member: Upload lab & project photos, join hackathons/ideathons & submit ideas.'
                 };
                 document.getElementById('role-hint').textContent = hints[role] || '';
             }
@@ -749,10 +884,14 @@
             const isAdmin = role === 'admin';
             const isLeaderOrAdmin = role === 'admin' || role === 'group_leader';
 
+            show('act-event', isLeaderOrAdmin);
+            show('sec-event-btn', isLeaderOrAdmin);
             show('act-video', isLeaderOrAdmin);
             show('sec-video-btn', isLeaderOrAdmin);
             show('act-member', isLeaderOrAdmin);
             show('th-actions', isLeaderOrAdmin);
+            show('act-type', isAdmin);
+            show('sec-type-btn', isAdmin);
             show('act-instructor', isAdmin);
             show('sec-inst-btn', isAdmin);
             show('act-notice', isAdmin);
@@ -760,10 +899,11 @@
 
         function renderAll(skipNoticesOnError = false) {
             document.getElementById('count-members').textContent = db.members.length;
+            document.getElementById('count-events').textContent = db.events.length;
             document.getElementById('count-photos').textContent = db.photos.length;
-            document.getElementById('count-videos').textContent = db.videos.length;
             document.getElementById('count-ideas').textContent = db.ideas.length;
             if (!skipNoticesOnError) renderNotices();
+            renderEvents();
             renderPhotos();
             renderVideos();
             renderIdeas();
@@ -773,6 +913,121 @@
             renderMembers();
         }
 
+        // Hackathons & Ideathons
+        function setEventFilter(type, btn) {
+            eventFilter = type;
+            document.querySelectorAll('.ev-pill').forEach(b => {
+                b.classList.remove('active');
+                b.classList.add('text-slate-600');
+            });
+            btn.classList.add('active');
+            btn.classList.remove('text-slate-600');
+            renderEvents();
+        }
+
+        function renderEvents() {
+            const grid = document.getElementById('events-grid');
+            const canManage = profile?.role === 'admin' || profile?.role === 'group_leader';
+            const items = eventFilter === 'All' ? db.events : db.events.filter(e => e.event_type === eventFilter);
+
+            if (!items.length) {
+                grid.innerHTML = '<div class="col-span-full py-12 text-center bg-white rounded-2xl border border-dashed border-slate-300 text-xs text-slate-500">No hackathons or ideathons scheduled yet. Admins can post them anytime without changing code.</div>';
+                return;
+            }
+
+            grid.innerHTML = items.map(ev => {
+                const badgeStyle = ev.event_type === 'Hackathon'
+                    ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                    : 'bg-amber-50 text-amber-800 border-amber-200';
+                return `
+                <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border ${badgeStyle}">${esc(ev.event_type)}</span>
+                            ${canManage ? `<button onclick="deleteEvent('${ev.id}')" class="text-xs font-bold text-rose-600 hover:underline">Delete</button>` : ''}
+                        </div>
+                        <h3 class="font-extrabold text-slate-900 text-lg mt-3">${esc(ev.title)}</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${esc(ev.description)}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span>📅 ${esc(ev.event_date)} • 📍 ${esc(ev.venue_or_mode)}</span>
+                        ${ev.link_url ? `<a href="${esc(ev.link_url)}" target="_blank" rel="noopener" class="font-bold text-teal-700 hover:underline">Open →</a>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openEventModal() {
+            document.getElementById('ev-title').value = '';
+            document.getElementById('ev-date').value = '';
+            document.getElementById('ev-venue').value = 'PM SHRI JNV Chittoor ATL';
+            document.getElementById('ev-link').value = '';
+            document.getElementById('ev-desc').value = '';
+            document.getElementById('event-modal').classList.remove('hidden');
+        }
+
+        async function submitEvent(e) {
+            e.preventDefault();
+            const btn = document.getElementById('ev-submit');
+            btn.disabled = true;
+            try {
+                const { error } = await sb.from('atl_events').insert([{
+                    event_type: document.getElementById('ev-type').value,
+                    title: document.getElementById('ev-title').value.trim(),
+                    event_date: document.getElementById('ev-date').value.trim(),
+                    venue_or_mode: document.getElementById('ev-venue').value.trim(),
+                    link_url: document.getElementById('ev-link').value.trim() || null,
+                    description: document.getElementById('ev-desc').value.trim()
+                }]);
+                if (error) throw error;
+                closeModal('event-modal');
+                toast('Hackathon / Ideathon published!');
+                await refreshData();
+            } catch (err) {
+                toast(err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function deleteEvent(id) {
+            if (!confirm('Delete this event?')) return;
+            const { error } = await sb.from('atl_events').delete().eq('id', id);
+            if (error) return toast('Delete failed: ' + error.message);
+            toast('Event removed.');
+            await refreshData();
+        }
+
+        // Custom Member Types (e.g., ATL Chairman, ATL Treasury)
+        function openTypeModal() {
+            document.getElementById('mt-name').value = '';
+            document.getElementById('mt-leader').checked = true;
+            const chips = document.getElementById('existing-types-chips');
+            chips.innerHTML = db.memberTypes.map(t =>
+                `<span class="text-[11px] font-bold bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg">${esc(t.type_name)}</span>`
+            ).join('');
+            document.getElementById('type-modal').classList.remove('hidden');
+        }
+
+        async function submitMemberType(e) {
+            e.preventDefault();
+            const typeName = document.getElementById('mt-name').value.trim();
+            const isLeader = document.getElementById('mt-leader').checked;
+            if (!typeName) return;
+
+            const { error } = await sb.from('member_types').insert([{
+                type_name: typeName,
+                is_leader: isLeader
+            }]);
+            if (error) return toast('Could not save type: ' + error.message);
+
+            closeModal('type-modal');
+            toast(`Added member type "${typeName}"!`);
+            await refreshData();
+            document.getElementById('m-type').value = typeName;
+        }
+
+        // Ideas & Suggestions
         function renderIdeas() {
             const wall = document.getElementById('ideas-wall');
             const isAdmin = profile?.role === 'admin';
@@ -974,18 +1229,23 @@
             }).join('');
         }
 
+        function renderAvatar(name, photoUrl, sizeClass = 'w-12 h-12 text-lg') {
+            if (photoUrl) {
+                return `<img src="${esc(photoUrl)}" alt="${esc(name)}" class="${sizeClass} rounded-2xl object-cover border border-slate-200 shrink-0">`;
+            }
+            return `<div class="${sizeClass} rounded-2xl bg-teal-700 text-white font-extrabold flex items-center justify-center shrink-0">${esc((name || 'A').charAt(0).toUpperCase())}</div>`;
+        }
+
         function renderInstructor() {
             const box = document.getElementById('instructor-box');
             const i = db.instructor;
             if (!i) {
-                box.innerHTML = '<div class="glass-card p-8 text-center text-xs text-slate-500">ATL Instructor details not added yet. Admin can add them after logging in.</div>';
+                box.innerHTML = '<div class="glass-card p-8 text-center text-xs text-slate-500">ATL Facilitator / In-Charge details not added yet. Admin can add them after logging in.</div>';
                 return;
             }
             box.innerHTML = `
                 <div class="glass-card p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-center">
-                    <div class="w-20 h-20 rounded-2xl bg-teal-700 text-white font-extrabold text-3xl flex items-center justify-center shrink-0">
-                        ${esc(i.name.charAt(0).toUpperCase())}
-                    </div>
+                    ${renderAvatar(i.name, i.photo_url, 'w-24 h-24 text-3xl')}
                     <div class="flex-1 text-center md:text-left">
                         <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-teal-50 text-teal-800">${esc(i.qualification)}</span>
                         <h3 class="text-xl font-extrabold text-slate-900 mt-1">${esc(i.name)}</h3>
@@ -1000,52 +1260,82 @@
                 </div>`;
         }
 
+        function getMemberTypeLabel(m) {
+            if (m.member_type) return m.member_type;
+            return m.is_group_leader ? 'Group Leader' : 'Student Member';
+        }
+
+        function isFeaturedLeadershipType(typeName) {
+            const match = db.memberTypes.find(t => t.type_name === typeName);
+            if (match) return !!match.is_leader;
+            const lower = (typeName || '').toLowerCase();
+            return lower.includes('leader') || lower.includes('chairman') || lower.includes('treasur') || lower.includes('head') || lower.includes('captain');
+        }
+
         function renderLeaders() {
             const grid = document.getElementById('leaders-grid');
-            const leaders = db.members.filter(m => m.is_group_leader);
+            const leaders = db.members.filter(m => m.is_group_leader || isFeaturedLeadershipType(getMemberTypeLabel(m)));
             if (!leaders.length) {
-                grid.innerHTML = '<div class="col-span-full glass-card p-6 text-center text-xs text-slate-500">No squad group leaders assigned yet.</div>';
+                grid.innerHTML = '<div class="col-span-full glass-card p-6 text-center text-xs text-slate-500">No leadership roles assigned yet. Add members with types like ATL Chairman, ATL Treasury, or Group Leader.</div>';
                 return;
             }
-            grid.innerHTML = leaders.map(l => `
+            grid.innerHTML = leaders.map(l => {
+                const typeLabel = getMemberTypeLabel(l);
+                return `
                 <div class="glass-card p-5 border-t-4 border-t-amber-400">
-                    <span class="text-[10px] font-extrabold uppercase text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Group Leader</span>
-                    <h3 class="font-bold text-slate-900 text-base mt-2">${esc(l.full_name)}</h3>
-                    <p class="text-xs text-slate-500">${esc(l.class_section)} • ${esc(l.atl_id)}</p>
-                    <p class="text-xs font-semibold text-teal-700 mt-2">${esc(l.squad)}</p>
-                </div>
-            `).join('');
+                    <span class="text-[10px] font-extrabold uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded">${esc(typeLabel)}</span>
+                    <div class="flex items-center gap-3 mt-3">
+                        ${renderAvatar(l.full_name, l.photo_url, 'w-12 h-12 text-base')}
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base leading-tight">${esc(l.full_name)}</h3>
+                            <p class="text-xs text-slate-500">${esc(l.class_section)} • ${esc(l.atl_id)}</p>
+                        </div>
+                    </div>
+                    <p class="text-xs font-semibold text-teal-700 mt-3">${esc(l.squad)}</p>
+                </div>`;
+            }).join('');
         }
 
         function renderMembers() {
             const tbody = document.getElementById('members-tbody');
             const q = document.getElementById('search-input').value.toLowerCase().trim();
-            const squad = document.getElementById('squad-select').value;
+            const typeFilter = document.getElementById('type-filter-select').value;
             const canEdit = profile?.role === 'admin' || profile?.role === 'group_leader';
 
             const list = db.members.filter(m => {
+                const mType = getMemberTypeLabel(m);
                 const skills = Array.isArray(m.skills) ? m.skills : [];
-                const okSquad = squad === 'All' || m.squad === squad;
-                const okSearch = !q || m.full_name.toLowerCase().includes(q) || m.atl_id.toLowerCase().includes(q) || skills.some(s => s.toLowerCase().includes(q));
-                return okSquad && okSearch;
+                const okType = typeFilter === 'All' || mType === typeFilter;
+                const okSearch = !q ||
+                    m.full_name.toLowerCase().includes(q) ||
+                    m.atl_id.toLowerCase().includes(q) ||
+                    mType.toLowerCase().includes(q) ||
+                    skills.some(s => s.toLowerCase().includes(q));
+                return okType && okSearch;
             });
 
             if (!list.length) {
-                tbody.innerHTML = '<tr><td colspan="7" class="py-10 text-center text-xs text-slate-400">No student members found.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-xs text-slate-400">No ATL members found.</td></tr>';
                 return;
             }
 
-            tbody.innerHTML = list.map(m => `
+            tbody.innerHTML = list.map(m => {
+                const mType = getMemberTypeLabel(m);
+                return `
                 <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4">${renderAvatar(m.full_name, m.photo_url, 'w-9 h-9 text-xs')}</td>
                     <td class="py-3 px-4 font-mono text-xs font-bold text-slate-600">${esc(m.atl_id)}</td>
-                    <td class="py-3 px-4 font-bold text-slate-900">${esc(m.full_name)}</td>
+                    <td class="py-3 px-4">
+                        <div class="font-bold text-slate-900">${esc(m.full_name)}</div>
+                        <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-teal-50 text-teal-800 mt-0.5">${esc(mType)}</span>
+                    </td>
                     <td class="py-3 px-4 text-xs text-slate-600">${esc(m.class_section)}</td>
                     <td class="py-3 px-4 text-xs font-semibold text-slate-700">${esc(m.squad)}</td>
                     <td class="py-3 px-4 text-xs text-teal-700 font-medium">${esc(m.project_title || '—')}</td>
                     <td class="py-3 px-4 text-xs text-slate-600">${(m.skills || []).join(', ')}</td>
                     ${canEdit ? `<td class="py-3 px-4 text-right"><button onclick="deleteMember('${m.id}')" class="text-xs font-bold text-rose-600 hover:underline">Remove</button></td>` : ''}
-                </tr>
-            `).join('');
+                </tr>`;
+            }).join('');
         }
 
         function extractStoragePath(publicUrl) {
@@ -1115,6 +1405,8 @@
             const i = db.instructor || {};
             document.getElementById('i-name').value = i.name || '';
             document.getElementById('i-desig').value = i.designation || '';
+            document.getElementById('i-photo-file').value = '';
+            document.getElementById('i-photo-url').value = i.photo_url || '';
             document.getElementById('i-qual').value = i.qualification || '';
             document.getElementById('i-spec').value = i.specialization || '';
             document.getElementById('i-email').value = i.email || '';
@@ -1126,8 +1418,11 @@
 
         function openMemberModal() {
             const nextNum = String(db.members.length + 1).padStart(2, '0');
+            syncMemberTypeDropdowns();
             document.getElementById('m-id').value = `JNVC-ATL-${nextNum}`;
             document.getElementById('m-username').value = `jnvc_atl${nextNum}`;
+            document.getElementById('m-photo-file').value = '';
+            document.getElementById('m-photo-url').value = '';
             genPass();
             document.getElementById('provision-box').classList.toggle('hidden', profile?.role !== 'admin');
             document.getElementById('member-modal').classList.remove('hidden');
@@ -1207,7 +1502,15 @@
             const btn = document.getElementById('m-submit');
             btn.disabled = true;
             try {
-                const isLeader = document.getElementById('m-leader').checked;
+                const mType = document.getElementById('m-type').value;
+                const isLeader = isFeaturedLeadershipType(mType);
+
+                const photoFile = document.getElementById('m-photo-file').files[0];
+                let photoUrl = document.getElementById('m-photo-url').value.trim();
+                if (photoFile) {
+                    photoUrl = await uploadToBucket(photoFile, 'avatars');
+                }
+
                 const payload = {
                     atl_id: document.getElementById('m-id').value.trim(),
                     full_name: document.getElementById('m-name').value.trim(),
@@ -1215,10 +1518,14 @@
                     squad: document.getElementById('m-squad').value,
                     project_title: document.getElementById('m-project').value.trim(),
                     skills: document.getElementById('m-skills').value.split(',').map(s => s.trim()).filter(Boolean),
-                    is_group_leader: isLeader
+                    is_group_leader: isLeader,
+                    photo_url: photoUrl || null
                 };
 
-                const { error } = await sb.from('members').insert([payload]);
+                let { error } = await sb.from('members').insert([{ ...payload, member_type: mType }]);
+                if (error && error.message.includes('member_type')) {
+                    ({ error } = await sb.from('members').insert([payload]));
+                }
                 if (error) throw error;
 
                 if (profile?.role === 'admin' && document.getElementById('m-make-login').checked) {
@@ -1242,7 +1549,7 @@
                     if (authErr) throw new Error('Member added, but login failed: ' + authErr.message);
 
                     closeModal('member-modal');
-                    alert(`Member Login Created!\n\nName: ${payload.full_name}\nUsername: ${rawUsername}\nPassword: ${password}\nRole: ${role}`);
+                    alert(`Member Login Created!\n\nName: ${payload.full_name}\nType: ${mType}\nUsername: ${rawUsername}\nPassword: ${password}\nRole: ${role}`);
                     await refreshData();
                     return;
                 }
@@ -1259,21 +1566,36 @@
 
         async function submitInstructor(e) {
             e.preventDefault();
-            const { error } = await sb.from('instructor').upsert({
-                id: 1,
-                name: document.getElementById('i-name').value.trim(),
-                designation: document.getElementById('i-desig').value.trim(),
-                qualification: document.getElementById('i-qual').value.trim(),
-                specialization: document.getElementById('i-spec').value.trim(),
-                email: document.getElementById('i-email').value.trim(),
-                phone: document.getElementById('i-phone').value.trim(),
-                office_hours: document.getElementById('i-hours').value.trim(),
-                bio: document.getElementById('i-bio').value.trim()
-            });
-            if (error) return toast(error.message);
-            closeModal('instructor-modal');
-            toast('Instructor updated!');
-            await refreshData();
+            const btn = document.getElementById('i-submit');
+            btn.disabled = true;
+            try {
+                const photoFile = document.getElementById('i-photo-file').files[0];
+                let photoUrl = document.getElementById('i-photo-url').value.trim();
+                if (photoFile) {
+                    photoUrl = await uploadToBucket(photoFile, 'avatars');
+                }
+
+                const { error } = await sb.from('instructor').upsert({
+                    id: 1,
+                    name: document.getElementById('i-name').value.trim(),
+                    designation: document.getElementById('i-desig').value.trim(),
+                    photo_url: photoUrl || null,
+                    qualification: document.getElementById('i-qual').value.trim(),
+                    specialization: document.getElementById('i-spec').value.trim(),
+                    email: document.getElementById('i-email').value.trim(),
+                    phone: document.getElementById('i-phone').value.trim(),
+                    office_hours: document.getElementById('i-hours').value.trim(),
+                    bio: document.getElementById('i-bio').value.trim()
+                });
+                if (error) throw error;
+                closeModal('instructor-modal');
+                toast('Facilitator profile saved!');
+                await refreshData();
+            } catch (err) {
+                toast(err.message);
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         async function submitNotice(e) {
@@ -1352,7 +1674,7 @@
         }
 
         function esc(s) {
-            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
         }
 
         boot();
