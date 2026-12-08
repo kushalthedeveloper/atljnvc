@@ -171,7 +171,7 @@
         </div>
     </section>
 
-    <!-- Hackathons & Ideathons Board (No Code Changes Required) -->
+    <!-- Hackathons & Ideathons Board -->
     <section id="events-hub" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
@@ -438,7 +438,7 @@
         </div>
     </div>
 
-    <!-- Add Custom Member Type Modal (Admin) -->
+    <!-- Add Custom Member Type Modal -->
     <div id="type-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
@@ -523,7 +523,6 @@
                 </div>
                 <input type="text" id="m-name" required placeholder="Member Full Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
 
-                <!-- Member Type Selector + Quick Add Type Button -->
                 <div class="grid grid-cols-12 gap-2 items-center">
                     <div class="col-span-8">
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Member Type / Role *</label>
@@ -534,7 +533,6 @@
                     </div>
                 </div>
 
-                <!-- Member Profile Picture -->
                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
                     <label class="block text-xs font-bold text-slate-700">Member Profile Picture</label>
                     <input type="file" id="m-photo-file" accept="image/*" class="w-full text-xs">
@@ -575,7 +573,7 @@
         </div>
     </div>
 
-    <!-- ATL In-Charge / Facilitator Modal (With Profile Photo Upload) -->
+    <!-- ATL In-Charge / Facilitator Modal -->
     <div id="instructor-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl my-6">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
@@ -913,7 +911,6 @@
             renderMembers();
         }
 
-        // Hackathons & Ideathons
         function setEventFilter(type, btn) {
             eventFilter = type;
             document.querySelectorAll('.ev-pill').forEach(b => {
@@ -998,7 +995,6 @@
             await refreshData();
         }
 
-        // Custom Member Types (e.g., ATL Chairman, ATL Treasury)
         function openTypeModal() {
             document.getElementById('mt-name').value = '';
             document.getElementById('mt-leader').checked = true;
@@ -1027,7 +1023,6 @@
             document.getElementById('m-type').value = typeName;
         }
 
-        // Ideas & Suggestions
         function renderIdeas() {
             const wall = document.getElementById('ideas-wall');
             const isAdmin = profile?.role === 'admin';
@@ -1674,7 +1669,7 @@
         }
 
         function esc(s) {
-            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
         boot();
