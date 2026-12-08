@@ -27,12 +27,8 @@ async function boot() {
     const noticeBox = document.getElementById('notices-box');
     try {
         const cfg = window.ATL_CONFIG;
-        if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_ANON_KEY.includes('PASTE_YOUR')) {
-            if (noticeBox) {
-                noticeBox.innerHTML = '<p class="py-6 text-center text-xs text-rose-600 font-semibold">Missing Supabase key in supabase-config.js.</p>';
-            }
-            renderAll();
-            return;
+        if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
+            throw new Error('supabase-config.js could not be loaded.');
         }
 
         sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
@@ -57,12 +53,16 @@ async function boot() {
         });
 
         await refreshData();
+
+        if (new URLSearchParams(window.location.search).get('login') === '1' && !user) {
+            openLoginModal();
+        }
     } catch (err) {
         console.error('Boot error:', err);
         if (noticeBox) {
-            noticeBox.innerHTML = `<p class="py-6 text-center text-xs text-rose-600 font-semibold">Database error: ${esc(err.message)}</p>`;
+            noticeBox.innerHTML = `<p class="py-6 text-center text-xs text-rose-600 font-semibold">${esc(err.message)}</p>`;
         }
-        renderAll();
+        renderAll(true);
     }
 }
 
@@ -101,7 +101,7 @@ async function refreshData() {
 
     if (n.error) {
         const box = document.getElementById('notices-box');
-        if (box) box.innerHTML = `<p class="py-6 text-center text-xs text-rose-600">Table error: ${esc(n.error.message)}</p>`;
+        if (box) box.innerHTML = `<p class="py-6 text-center text-xs text-rose-600">${esc(n.error.message)}</p>`;
     }
 
     db.notices = n.data || [];
@@ -113,16 +113,11 @@ async function refreshData() {
 }
 
 function openLoginModal() {
-    const modal = document.getElementById('login-modal');
-    if (modal) {
-        document.getElementById('login-msg')?.classList.add('hidden');
-        modal.classList.remove('hidden');
-    } else {
-        window.location.href = './login.html';
-    }
+    document.getElementById('login-msg')?.classList.add('hidden');
+    document.getElementById('login-modal')?.classList.remove('hidden');
 }
 
-function selectLoginTab(_role, btn) {
+function selectLoginTab(btn) {
     document.querySelectorAll('.role-tab').forEach(b => {
         b.classList.remove('active');
         b.classList.add('text-slate-700');
@@ -382,10 +377,10 @@ function renderMembers() {
     `).join('');
 }
 
-// ==================== DELETE HANDLERS (DB + STORAGE) ====================
 function extractStoragePath(publicUrl) {
     if (!publicUrl) return null;
-    const marker = `/object/public/${window.ATL_CONFIG.BUCKET}/`;
+    const bucket = window.ATL_CONFIG.BUCKET;
+    const marker = `/object/public/${bucket}/`;
     const idx = publicUrl.indexOf(marker);
     if (idx === -1) return null;
     return decodeURIComponent(publicUrl.slice(idx + marker.length));
@@ -434,7 +429,6 @@ async function deleteMember(id) {
     await refreshData();
 }
 
-// ==================== UPLOAD & CREATE HANDLERS ====================
 function triggerPhotoUpload() {
     if (!user) {
         toast('Please log in first to upload a photo.');
@@ -625,7 +619,6 @@ async function submitNotice(e) {
     await refreshData();
 }
 
-// ==================== MEDIA VIEWER & HELPERS ====================
 function viewPhoto(id) {
     const p = db.photos.find(x => x.id === id);
     if (!p) return;
