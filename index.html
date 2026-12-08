@@ -6,6 +6,7 @@
     <title>Atal Tinkering Lab (ATL) | PM SHRI JNV Chittoor</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -425,7 +426,7 @@
 
     <!-- ==================== MODALS ==================== -->
 
-    <!-- 1. Role-Based Login Modal (Admin-Provisioned Accounts Only) -->
+    <!-- 1. Role-Based Login Modal -->
     <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
             <div class="bg-slate-900 p-6 text-white flex items-center justify-between">
@@ -462,7 +463,7 @@
         </div>
     </div>
 
-    <!-- 2. Photo Upload Modal (Uploads to Supabase Storage 'atl-media') -->
+    <!-- 2. Photo Upload Modal -->
     <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
             <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
@@ -550,7 +551,7 @@
         </div>
     </div>
 
-    <!-- 5. Add Video Modal (Admin / Group Leader) -->
+    <!-- 5. Add Video Modal -->
     <div id="video-upload-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
             <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
@@ -808,18 +809,11 @@
         <span id="toast-msg"></span>
     </div>
 
-    <!-- ==================== SUPABASE BACKEND & APPLICATION LOGIC ==================== -->
+    <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
-        // =========================================================================
-        // DIRECT SUPABASE CONNECTION (PM SHRI JNV CHITTOOR ATL)
-        // =========================================================================
-        const SUPABASE_CONFIG = {
-            URL: 'https://vzhsptgkkucbjoioyuhn.supabase.co',
-            ANON_KEY: 'sb_publishable_y1ZHXueq9U00zTJqToX62Q_Z3gywYBy',
-            STORAGE_BUCKET: 'atl-media'
-        };
+        const sb = window.supabaseClient;
+        const STORAGE_BUCKET = window.SUPABASE_CONFIG?.STORAGE_BUCKET || 'atl-media';
 
-        let sb = null;
         let currentUser = null;
         let currentProfile = null;
         let currentPhotoFilter = 'All';
@@ -833,20 +827,20 @@
             profiles: []
         };
 
-        // Initialize Supabase Client Directly
-        async function initSupabase() {
+        async function initApp() {
+            if (!sb) {
+                console.error('supabase-config.js did not load.');
+                renderAll();
+                return;
+            }
             try {
-                sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
-
-                // Restore existing user session if logged in
                 const { data: { session } } = await sb.auth.getSession();
                 if (session?.user) {
                     currentUser = session.user;
                     await fetchCurrentProfile();
                 }
 
-                // Listen for auth state changes
-                sb.auth.onAuthStateChange(async (event, session) => {
+                sb.auth.onAuthStateChange(async (event) => {
                     if (event === 'SIGNED_OUT') {
                         currentUser = null;
                         currentProfile = null;
@@ -906,7 +900,7 @@
             }
         }
 
-        // ==================== AUTHENTICATION & ADMIN ACCOUNT PROVISIONING ====================
+        // ==================== AUTHENTICATION ====================
         function openLoginModal() {
             document.getElementById('login-error').classList.add('hidden');
             document.getElementById('login-modal').classList.remove('hidden');
@@ -1004,7 +998,7 @@
             el.classList.toggle('hidden', !show);
         }
 
-        // ==================== RENDERING FUNCTIONS ====================
+        // ==================== RENDERING ====================
         function renderAll() {
             renderNotices();
             renderPhotos();
@@ -1283,7 +1277,7 @@
             }).join('');
         }
 
-        // ==================== SUPABASE STORAGE & DATABASE MUTATIONS ====================
+        // ==================== SUPABASE STORAGE & MUTATIONS ====================
         function handleUploadClick() {
             if (!currentUser) {
                 showToast('Please log in with your ATL Student, Leader, or Admin account to upload photos.');
@@ -1319,13 +1313,13 @@
             const ext = file.name.split('.').pop();
             const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
             const { error } = await sb.storage
-                .from(SUPABASE_CONFIG.STORAGE_BUCKET)
+                .from(STORAGE_BUCKET)
                 .upload(fileName, file, { cacheControl: '3600', upsert: false });
 
             if (error) throw error;
 
             const { data: pubData } = sb.storage
-                .from(SUPABASE_CONFIG.STORAGE_BUCKET)
+                .from(STORAGE_BUCKET)
                 .getPublicUrl(fileName);
 
             return pubData.publicUrl;
@@ -1397,7 +1391,6 @@
             document.getElementById('lightbox-modal').classList.remove('hidden');
         }
 
-        // Videos
         function openVideoUploadModal() {
             document.getElementById('vid-title').value = '';
             document.getElementById('vid-team').value = '';
@@ -1496,7 +1489,6 @@
             closeModal('video-player-modal');
         }
 
-        // Members & Admin Password Provisioning
         function toggleProvisionFields() {
             const checked = document.getElementById('mem-create-login').checked;
             document.getElementById('provision-fields').classList.toggle('hidden', !checked);
@@ -1590,7 +1582,6 @@
             submitBtn.textContent = 'Saving...';
 
             try {
-                // 1. Save member record in public.members
                 let error;
                 if (editId) {
                     ({ error } = await sb.from('members').update(payload).eq('id', editId));
@@ -1599,15 +1590,18 @@
                 }
                 if (error) throw error;
 
-                // 2. Provision Supabase Auth Login using isolated secondary client so Admin stays logged in
                 if (shouldCreateLogin) {
-                    const tempClient = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY, {
-                        auth: {
-                            persistSession: false,
-                            autoRefreshToken: false,
-                            detectSessionInUrl: false
+                    const tempClient = window.supabase.createClient(
+                        window.SUPABASE_CONFIG.URL,
+                        window.SUPABASE_CONFIG.ANON_KEY,
+                        {
+                            auth: {
+                                persistSession: false,
+                                autoRefreshToken: false,
+                                detectSessionInUrl: false
+                            }
                         }
-                    });
+                    );
 
                     const effectiveRole = isLeader && loginRole === 'student' ? 'group_leader' : loginRole;
                     const { error: signUpError } = await tempClient.auth.signUp({
@@ -1651,7 +1645,6 @@
             await loadAllDatabaseRecords();
         }
 
-        // Instructor Profile (Upsert ID=1)
         function openInstructorModal() {
             const inst = state.instructor || {};
             document.getElementById('inst-name').value = inst.name || '';
@@ -1691,7 +1684,6 @@
             await loadAllDatabaseRecords();
         }
 
-        // Notices
         function openNoticeModal() {
             document.getElementById('notice-title').value = '';
             document.getElementById('notice-desc').value = '';
@@ -1721,7 +1713,6 @@
             await loadAllDatabaseRecords();
         }
 
-        // Admin User Roles Management
         async function openManageUsersModal() {
             if (!sb || getUserRole() !== 'admin') return;
             const tbody = document.getElementById('users-roles-tbody');
@@ -1802,8 +1793,7 @@
                 .replace(/'/g, ''');
         }
 
-        // Boot Application
-        initSupabase();
+        initApp();
     </script>
 </body>
 </html>
