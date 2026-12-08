@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ATL Portal & Innovative Hub | PM SHRI JNV Chittoor</title>
+    <title>atlinnovators | ATL Portal & Innovative Hub — PM SHRI JNV Chittoor</title>
+    <meta name="description" content="atlinnovators — Official Atal Tinkering Lab (ATL) & Innovative Hub of PM SHRI School Jawahar Navodaya Vidyalaya (JNV) Chittoor. Follow for latest events, hackathons, ideathons, activities, photos, and global ideas.">
+    <meta name="keywords" content="atlinnovators, ATL innovators, Atal Tinkering Lab, JNV Chittoor, PM SHRI JNV Chittoor, innovative hub, hackathons, ideathons">
+    <link rel="canonical" href="https://atlinnovators.vercel.app/">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +36,7 @@
             color: #ffffff;
             border-color: #0f766e;
         }
-        .filter-pill.active {
+        .filter-pill.active, .ev-pill.active {
             background-color: #0f172a;
             color: #ffffff;
         }
@@ -49,22 +52,26 @@
                     ATL
                 </div>
                 <div>
-                    <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-none">PM SHRI JNV Chittoor</h1>
-                    <p class="text-[11px] font-medium text-teal-700 mt-0.5">Atal Tinkering Lab • Innovative Hub</p>
+                    <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-none">atlinnovators</h1>
+                    <p class="text-[11px] font-medium text-teal-700 mt-0.5">PM SHRI JNV Chittoor • Innovative Hub</p>
                 </div>
             </a>
 
             <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600">
                 <a href="#home" class="hover:text-teal-700 transition">Home</a>
-                <a href="#events-hub" class="hover:text-teal-700 transition">Hackathons & Ideathons</a>
+                <a href="#events-hub" class="hover:text-teal-700 transition">Events</a>
                 <a href="#photos" class="hover:text-teal-700 transition">Photos</a>
                 <a href="#videos" class="hover:text-teal-700 transition">Videos</a>
-                <a href="#innovative-hub" class="hover:text-teal-700 transition">Innovative Hub</a>
-                <a href="#suggestion-box" class="hover:text-teal-700 transition">Suggestion Box</a>
+                <a href="#innovative-hub" class="hover:text-teal-700 transition">Ideas Hub</a>
+                <a href="#follow-section" class="hover:text-teal-700 transition">Follow</a>
                 <a href="#team" class="hover:text-teal-700 transition">Team</a>
             </nav>
 
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2">
+                <a href="#follow-section" class="hidden sm:inline-flex bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
+                    🔔 Follow
+                </a>
+
                 <div id="user-pill" class="hidden items-center gap-2 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-full">
                     <span class="w-2 h-2 rounded-full bg-teal-600"></span>
                     <span id="nav-user-label" class="text-xs font-bold text-teal-900"></span>
@@ -104,11 +111,17 @@
                 <button id="act-type" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Member Type
                 </button>
-                <button id="act-instructor" onclick="openInstructorModal()" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                <button id="act-incharge" onclick="openRoleProfileModal('incharge')" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                    Edit ATL In-Charge
+                </button>
+                <button id="act-facilitator" onclick="openRoleProfileModal('facilitator')" class="hidden bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     Edit Facilitator
                 </button>
                 <button id="act-notice" onclick="openNoticeModal()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Post Notice
+                </button>
+                <button id="act-social" onclick="openSocialModal()" class="hidden bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                    Manage Follow Pages
                 </button>
             </div>
         </div>
@@ -119,17 +132,17 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 space-y-5">
                 <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-teal-200 border border-white/15">
-                    Atal Tinkering Lab • Chittoor, Andhra Pradesh
+                    atlinnovators • PM SHRI JNV Chittoor, Andhra Pradesh
                 </span>
                 <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
                     Where Young Minds Build Real-World Prototypes.
                 </h2>
                 <p class="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
-                    Explore student robotics, IoT automation, 3D printing, hackathons, ideathons, and global innovation ideas at PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor.
+                    Welcome to <strong>atlinnovators</strong>—the Atal Tinkering Lab & Innovative Hub of PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor. Follow our page for reminders on latest events, activities, and photos, or share your ideas from anywhere in the world.
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="#events-hub" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition">
-                        Hackathons & Ideathons
+                    <a href="#follow-section" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition">
+                        Follow for Reminders
                     </a>
                     <a href="#innovative-hub" class="bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition">
                         Submit an Idea
@@ -143,7 +156,7 @@
             <!-- Notice Board & Live Counters -->
             <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 shadow-xl">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <h3 class="font-extrabold text-slate-900 text-base">ATL Notice Board</h3>
+                    <h3 class="font-extrabold text-slate-900 text-base">ATL Notice Board & Reminders</h3>
                     <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Live Updates</span>
                 </div>
                 <div id="notices-box" class="divide-y divide-slate-100 my-2 max-h-52 overflow-y-auto">
@@ -151,8 +164,8 @@
                 </div>
                 <div class="grid grid-cols-4 gap-2 pt-3 border-t border-slate-100 text-center">
                     <div class="bg-slate-50 rounded-xl p-2">
-                        <p id="count-members" class="text-lg font-extrabold text-teal-700">0</p>
-                        <p class="text-[10px] text-slate-500 font-medium">Members</p>
+                        <p id="count-followers" class="text-lg font-extrabold text-teal-700">0</p>
+                        <p class="text-[10px] text-slate-500 font-medium">Followers</p>
                     </div>
                     <div class="bg-slate-50 rounded-xl p-2">
                         <p id="count-events" class="text-lg font-extrabold text-amber-600">0</p>
@@ -167,6 +180,74 @@
                         <p class="text-[10px] text-slate-500 font-medium">Ideas</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Follow Page & Notification Reminders + Social Pages -->
+    <section id="follow-section" class="py-16 bg-teal-950 text-white border-b border-teal-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 bg-white text-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-amber-100 text-amber-900">Stay Updated</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Follow atlinnovators for Reminders</h2>
+                    </div>
+                    <span class="text-xs font-extrabold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-xl">
+                        <span id="follower-badge-count">0</span> Followers
+                    </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Get reminders and updates whenever we post new hackathons, ideathons, lab activities, notices, or photos.
+                </p>
+
+                <form onsubmit="submitFollow(event)" class="space-y-3">
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <input type="text" id="fol-name" required placeholder="Your Name *" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                        <input type="email" id="fol-email" required placeholder="Email for Reminders *" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                    </div>
+                    <div class="flex flex-wrap gap-4 text-xs font-semibold text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="checkbox" id="fol-events" checked> Events & Hackathons
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="checkbox" id="fol-photos" checked> New Photos & Activities
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="checkbox" id="fol-ideas" checked> Ideas & Notices
+                        </label>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="submit" id="fol-submit-btn" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm py-2.5 px-4 rounded-xl transition">
+                            🔔 Follow & Get Reminders
+                        </button>
+                        <button type="button" onclick="enableBrowserReminders()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl transition">
+                            Browser Alerts
+                        </button>
+                    </div>
+                </form>
+
+                <div id="admin-followers-box" class="hidden pt-3 border-t border-slate-200">
+                    <p class="text-xs font-extrabold text-slate-800 mb-2">Subscribed Followers (Admin View)</p>
+                    <div id="followers-list" class="max-h-36 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Official Social Pages</span>
+                        <h3 class="text-2xl font-extrabold text-white mt-0.5">Follow Us on Social Platforms</h3>
+                    </div>
+                    <button id="sec-social-btn" onclick="openSocialModal()" class="hidden bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        ✏️ Edit Insta ID / Add Page
+                    </button>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300">
+                    Follow our Instagram, YouTube, and other official pages for reels, prototype demos, and event highlights. Admins can edit the Instagram ID or add any page anytime.
+                </p>
+
+                <div id="social-links-grid" class="grid sm:grid-cols-2 gap-4"></div>
             </div>
         </div>
     </section>
@@ -315,16 +396,30 @@
         </div>
     </section>
 
-    <!-- ATL Facilitator, Leadership & Members -->
+    <!-- Separate ATL In-Charge & Separate ATL Facilitator + Leadership & Members -->
     <section id="team" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        <div>
-            <div class="flex items-center justify-between mb-5">
-                <h2 class="text-2xl font-extrabold text-slate-900">ATL In-Charge & Facilitator</h2>
-                <button id="sec-inst-btn" onclick="openInstructorModal()" class="hidden bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl">
-                    Edit Facilitator
-                </button>
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Separate Card 1: ATL In-Charge -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-extrabold text-slate-900">ATL In-Charge</h2>
+                    <button id="sec-incharge-btn" onclick="openRoleProfileModal('incharge')" class="hidden bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                        Edit ATL In-Charge
+                    </button>
+                </div>
+                <div id="incharge-box"></div>
             </div>
-            <div id="instructor-box"></div>
+
+            <!-- Separate Card 2: ATL Facilitator -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-extrabold text-slate-900">ATL Facilitator</h2>
+                    <button id="sec-facilitator-btn" onclick="openRoleProfileModal('facilitator')" class="hidden bg-cyan-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                        Edit Facilitator
+                    </button>
+                </div>
+                <div id="facilitator-box"></div>
+            </div>
         </div>
 
         <div>
@@ -371,9 +466,48 @@
 
     <!-- Footer -->
     <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs">
-        <p class="font-bold text-white">Atal Tinkering Lab & Innovative Hub • PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor</p>
-        <p class="mt-1">JNV Chittoor, Andhra Pradesh</p>
+        <p class="font-bold text-white">atlinnovators • PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor</p>
+        <p class="mt-1">Atal Tinkering Lab & Innovative Hub • Chittoor, Andhra Pradesh</p>
     </footer>
+
+    <!-- Admin Social Follow Pages Modal -->
+    <div id="social-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl my-6">
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-base">Manage Follow Pages & Instagram ID</h3>
+                    <p class="text-[11px] text-slate-400">Edit Instagram handle/link or add YouTube / any other page</p>
+                </div>
+                <button onclick="closeModal('social-modal')">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <form onsubmit="submitSocialLink(event)" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Platform *</label>
+                            <input type="text" id="soc-platform" required placeholder="Instagram, YouTube, LinkedIn..." class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Instagram ID / Handle / Label *</label>
+                            <input type="text" id="soc-handle" required placeholder="@your_insta_id" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Page URL (auto-built for Instagram if left blank)</label>
+                        <input type="url" id="soc-url" placeholder="https://instagram.com/your_insta_id" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl">
+                    </div>
+                    <button type="submit" id="soc-submit-btn" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs py-2.5 rounded-xl">
+                        Save / Add Follow Page
+                    </button>
+                </form>
+
+                <div>
+                    <p class="text-xs font-extrabold text-slate-800 mb-2">Current Follow Pages</p>
+                    <div id="admin-social-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Username Login Modal -->
     <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
@@ -381,7 +515,7 @@
             <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
                 <div>
                     <h3 class="font-extrabold text-lg">ATL Portal Sign In</h3>
-                    <p class="text-xs text-slate-400">PM SHRI JNV Chittoor</p>
+                    <p class="text-xs text-slate-400">atlinnovators • PM SHRI JNV Chittoor</p>
                 </div>
                 <button onclick="closeModal('login-modal')" class="text-slate-400 hover:text-white text-lg">✕</button>
             </div>
@@ -573,32 +707,33 @@
         </div>
     </div>
 
-    <!-- ATL In-Charge / Facilitator Modal -->
-    <div id="instructor-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <!-- Separate Modal for Either ATL In-Charge (id=1) OR ATL Facilitator (id=2) -->
+    <div id="role-profile-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl my-6">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <h3 class="font-bold text-base">ATL In-Charge / Facilitator Profile</h3>
-                <button onclick="closeModal('instructor-modal')">✕</button>
+                <h3 id="rp-modal-title" class="font-bold text-base">Edit Role Profile</h3>
+                <button onclick="closeModal('role-profile-modal')">✕</button>
             </div>
-            <form onsubmit="submitInstructor(event)" class="p-5 space-y-3">
-                <input type="text" id="i-name" required placeholder="Facilitator Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                <input type="text" id="i-desig" required placeholder="Designation (e.g. ATL In-Charge & Facilitator)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            <form onsubmit="submitRoleProfile(event)" class="p-5 space-y-3">
+                <input type="hidden" id="rp-key" value="incharge">
+                <input type="text" id="rp-name" required placeholder="Full Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <input type="text" id="rp-desig" required placeholder="Designation *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-                    <label class="block text-xs font-bold text-slate-700">Facilitator Profile Picture</label>
-                    <input type="file" id="i-photo-file" accept="image/*" class="w-full text-xs">
-                    <input type="url" id="i-photo-url" placeholder="Or paste profile photo URL (optional)" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
+                    <label class="block text-xs font-bold text-slate-700">Profile Picture</label>
+                    <input type="file" id="rp-photo-file" accept="image/*" class="w-full text-xs">
+                    <input type="url" id="rp-photo-url" placeholder="Or paste profile photo URL (optional)" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <input type="text" id="i-qual" required placeholder="Qualification" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                    <input type="text" id="i-spec" required placeholder="Specialization" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="rp-qual" required placeholder="Qualification" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="rp-spec" required placeholder="Specialization" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <input type="email" id="i-email" required placeholder="Email" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                    <input type="text" id="i-phone" required placeholder="Phone" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="email" id="rp-email" required placeholder="Email" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="rp-phone" required placeholder="Phone" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
-                <input type="text" id="i-hours" required placeholder="Lab Hours (e.g. Mon-Sat 3:30-5:30 PM)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                <textarea id="i-bio" rows="2" required placeholder="Short bio" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
-                <button type="submit" id="i-submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Save Facilitator</button>
+                <input type="text" id="rp-hours" required placeholder="Lab Hours (e.g. Mon-Sat 3:30-5:30 PM)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <textarea id="rp-bio" rows="2" required placeholder="Short bio" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+                <button type="submit" id="rp-submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Save Profile</button>
             </form>
         </div>
     </div>
@@ -664,16 +799,24 @@
             { type_name: 'Student Member', is_leader: false }
         ];
 
+        const DEFAULT_SOCIALS = [
+            { id: 'default-ig', platform: 'Instagram', handle_or_label: '@atlinnovators', url: 'https://www.instagram.com/atlinnovators/' },
+            { id: 'default-yt', platform: 'YouTube', handle_or_label: 'ATL Innovators Channel', url: 'https://www.youtube.com/@atlinnovators' }
+        ];
+
         const db = {
             notices: [],
             photos: [],
             videos: [],
-            instructor: null,
+            incharge: null,
+            facilitator: null,
             members: [],
             memberTypes: [...DEFAULT_TYPES],
             events: [],
             ideas: [],
-            suggestions: []
+            suggestions: [],
+            followers: [],
+            socialLinks: [...DEFAULT_SOCIALS]
         };
 
         function usernameToAuthEmail(input) {
@@ -751,15 +894,17 @@
 
         async function refreshData() {
             if (!sb) return;
-            const [n, p, v, i, m, mt, ev, hub] = await Promise.all([
+            const [n, p, v, rolesRes, m, mt, ev, hub, fol, soc] = await Promise.all([
                 sb.from('notices').select('*').order('created_at', { ascending: false }),
                 sb.from('photos').select('*').order('created_at', { ascending: false }),
                 sb.from('videos').select('*').order('created_at', { ascending: false }),
-                sb.from('instructor').select('*').eq('id', 1).maybeSingle(),
+                sb.from('instructor').select('*').in('id', [1, 2]),
                 sb.from('members').select('*').order('created_at', { ascending: true }),
                 sb.from('member_types').select('*').order('created_at', { ascending: true }),
                 sb.from('atl_events').select('*').order('created_at', { ascending: false }),
-                sb.from('ideas_suggestions').select('*').order('created_at', { ascending: false })
+                sb.from('ideas_suggestions').select('*').order('created_at', { ascending: false }),
+                sb.from('atl_followers').select('*').order('created_at', { ascending: false }),
+                sb.from('social_links').select('*').order('sort_order', { ascending: true })
             ]);
 
             if (n.error) {
@@ -770,10 +915,16 @@
             db.notices = n.data || [];
             db.photos = p.data || [];
             db.videos = v.data || [];
-            db.instructor = i.data || null;
+
+            const roleRows = rolesRes.data || [];
+            db.incharge = roleRows.find(r => Number(r.id) === 1) || null;
+            db.facilitator = roleRows.find(r => Number(r.id) === 2) || null;
+
             db.members = m.data || [];
             db.memberTypes = (mt.data && mt.data.length) ? mt.data : [...DEFAULT_TYPES];
             db.events = ev.data || [];
+            db.followers = fol.data || [];
+            db.socialLinks = (soc.data && soc.data.length) ? soc.data : [...DEFAULT_SOCIALS];
 
             const allHub = hub.data || [];
             db.ideas = allHub.filter(x => x.kind === 'idea');
@@ -872,9 +1023,9 @@
                 document.getElementById('nav-user-label').textContent = `${displayUser} (${role})`;
                 document.getElementById('role-badge').textContent = role.replace('_', ' ');
                 const hints = {
-                    admin: 'Full Admin: Manage Hackathons/Ideathons, Member Types (Chairman, Treasury), Profile Photos, Logins & Media.',
+                    admin: 'Full Admin: Manage ATL In-Charge & Facilitator separately, Events, Member Types, Follow Pages, Logins & Media.',
                     group_leader: 'Group Leader: Upload/delete photos & videos, add members & events.',
-                    student: 'Student Member: Upload lab & project photos, join hackathons/ideathons & submit ideas.'
+                    student: 'Student Member: Upload lab & project photos, join events & submit ideas.'
                 };
                 document.getElementById('role-hint').textContent = hints[role] || '';
             }
@@ -890,27 +1041,201 @@
             show('th-actions', isLeaderOrAdmin);
             show('act-type', isAdmin);
             show('sec-type-btn', isAdmin);
-            show('act-instructor', isAdmin);
-            show('sec-inst-btn', isAdmin);
+            show('act-incharge', isAdmin);
+            show('sec-incharge-btn', isAdmin);
+            show('act-facilitator', isAdmin);
+            show('sec-facilitator-btn', isAdmin);
             show('act-notice', isAdmin);
+            show('act-social', isAdmin);
+            show('sec-social-btn', isAdmin);
+            show('admin-followers-box', isAdmin);
         }
 
         function renderAll(skipNoticesOnError = false) {
-            document.getElementById('count-members').textContent = db.members.length;
+            document.getElementById('count-followers').textContent = db.followers.length;
+            document.getElementById('follower-badge-count').textContent = db.followers.length;
             document.getElementById('count-events').textContent = db.events.length;
             document.getElementById('count-photos').textContent = db.photos.length;
             document.getElementById('count-ideas').textContent = db.ideas.length;
             if (!skipNoticesOnError) renderNotices();
+            renderFollowers();
+            renderSocialLinks();
             renderEvents();
             renderPhotos();
             renderVideos();
             renderIdeas();
             renderSuggestions();
-            renderInstructor();
+            renderRoleCard('incharge-box', db.incharge, 'ATL In-Charge', 'incharge');
+            renderRoleCard('facilitator-box', db.facilitator, 'ATL Facilitator', 'facilitator');
             renderLeaders();
             renderMembers();
         }
 
+        // Followers & Reminders
+        async function submitFollow(e) {
+            e.preventDefault();
+            if (!sb) return toast('Database not connected.');
+            const btn = document.getElementById('fol-submit-btn');
+            btn.disabled = true;
+            try {
+                const payload = {
+                    name: document.getElementById('fol-name').value.trim(),
+                    email: document.getElementById('fol-email').value.trim().toLowerCase(),
+                    notify_events: document.getElementById('fol-events').checked,
+                    notify_photos: document.getElementById('fol-photos').checked,
+                    notify_ideas: document.getElementById('fol-ideas').checked
+                };
+                const { error } = await sb.from('atl_followers').upsert(payload, { onConflict: 'email' });
+                if (error) throw error;
+                e.target.reset();
+                toast('You are now following atlinnovators for reminders!');
+                await refreshData();
+            } catch (err) {
+                toast(err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function enableBrowserReminders() {
+            if (!('Notification' in window)) {
+                return toast('Browser notifications are not supported in this browser.');
+            }
+            Notification.requestPermission().then(perm => {
+                if (perm === 'granted') {
+                    new Notification('atlinnovators Reminders Active', {
+                        body: 'You will get browser reminders for PM SHRI JNV Chittoor ATL events & updates.'
+                    });
+                    toast('Browser reminders enabled!');
+                } else {
+                    toast('Please allow notifications in your browser settings.');
+                }
+            });
+        }
+
+        function renderFollowers() {
+            const box = document.getElementById('followers-list');
+            if (!box) return;
+            if (!db.followers.length) {
+                box.innerHTML = '<p class="py-2 text-slate-400">No followers yet.</p>';
+                return;
+            }
+            box.innerHTML = db.followers.map(f => `
+                <div class="py-1.5 flex items-center justify-between gap-2">
+                    <span class="font-semibold text-slate-800">${esc(f.name || 'Follower')}</span>
+                    <span class="text-slate-500">${esc(f.email)}</span>
+                </div>
+            `).join('');
+        }
+
+        // Social Follow Links (Editable Instagram ID + Custom Pages)
+        function buildSocialUrl(platform, handleOrUrl, explicitUrl) {
+            if (explicitUrl) return explicitUrl;
+            const cleanHandle = (handleOrUrl || '').trim().replace(/^@/, '');
+            if (platform.toLowerCase().includes('insta')) {
+                return `https://www.instagram.com/${encodeURIComponent(cleanHandle)}/`;
+            }
+            if (platform.toLowerCase().includes('yt') || platform.toLowerCase().includes('youtube')) {
+                return cleanHandle.startsWith('http') ? cleanHandle : `https://www.youtube.com/@${encodeURIComponent(cleanHandle)}`;
+            }
+            return handleOrUrl.startsWith('http') ? handleOrUrl : `https://${cleanHandle}`;
+        }
+
+        function renderSocialLinks() {
+            const grid = document.getElementById('social-links-grid');
+            const isAdmin = profile?.role === 'admin';
+            if (!grid) return;
+
+            grid.innerHTML = db.socialLinks.map(s => {
+                const isDbRow = !String(s.id).startsWith('default-');
+                return `
+                <div class="bg-slate-900/90 border border-teal-700/50 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">${esc(s.platform)}</span>
+                            <h4 class="font-bold text-white text-base mt-2">${esc(s.handle_or_label)}</h4>
+                        </div>
+                        ${isAdmin && isDbRow ? `<button onclick="deleteSocialLink('${s.id}')" class="text-xs text-rose-400 font-bold hover:underline">Remove</button>` : ''}
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+                        <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl transition">
+                            Follow ${esc(s.platform)} →
+                        </a>
+                        ${isAdmin ? `<button onclick="prefillSocialForm('${esc(s.platform)}', '${esc(s.handle_or_label)}', '${esc(s.url)}')" class="text-[11px] text-teal-300 font-bold hover:underline">Edit</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openSocialModal() {
+            document.getElementById('soc-platform').value = 'Instagram';
+            const currentInsta = db.socialLinks.find(x => x.platform.toLowerCase().includes('insta'));
+            document.getElementById('soc-handle').value = currentInsta?.handle_or_label || '@atlinnovators';
+            document.getElementById('soc-url').value = currentInsta?.url || 'https://www.instagram.com/atlinnovators/';
+            renderAdminSocialList();
+            document.getElementById('social-modal').classList.remove('hidden');
+        }
+
+        function prefillSocialForm(platform, handle, url) {
+            openSocialModal();
+            document.getElementById('soc-platform').value = platform;
+            document.getElementById('soc-handle').value = handle;
+            document.getElementById('soc-url').value = url;
+        }
+
+        function renderAdminSocialList() {
+            const list = document.getElementById('admin-social-list');
+            if (!list) return;
+            list.innerHTML = db.socialLinks.map(s => {
+                const isDbRow = !String(s.id).startsWith('default-');
+                return `
+                <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                    <div>
+                        <span class="font-bold text-slate-900">${esc(s.platform)}:</span>
+                        <span class="text-teal-700 font-semibold">${esc(s.handle_or_label)}</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="prefillSocialForm('${esc(s.platform)}', '${esc(s.handle_or_label)}', '${esc(s.url)}')" class="text-indigo-600 font-bold hover:underline">Edit</button>
+                        ${isDbRow ? `<button type="button" onclick="deleteSocialLink('${s.id}')" class="text-rose-600 font-bold hover:underline">Delete</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        async function submitSocialLink(e) {
+            e.preventDefault();
+            const platform = document.getElementById('soc-platform').value.trim();
+            const handle = document.getElementById('soc-handle').value.trim();
+            const explicitUrl = document.getElementById('soc-url').value.trim();
+            const finalUrl = buildSocialUrl(platform, handle, explicitUrl);
+
+            const existing = db.socialLinks.find(x => !String(x.id).startsWith('default-') && x.platform.toLowerCase() === platform.toLowerCase());
+            let error;
+            if (existing) {
+                ({ error } = await sb.from('social_links').update({ handle_or_label: handle, url: finalUrl }).eq('id', existing.id));
+            } else {
+                ({ error } = await sb.from('social_links').insert([{
+                    platform,
+                    handle_or_label: handle,
+                    url: finalUrl,
+                    sort_order: db.socialLinks.length + 1
+                }]));
+            }
+            if (error) return toast('Save failed: ' + error.message);
+            toast(`${platform} follow link saved!`);
+            await refreshData();
+            renderAdminSocialList();
+        }
+
+        async function deleteSocialLink(id) {
+            const { error } = await sb.from('social_links').delete().eq('id', id);
+            if (error) return toast('Delete failed: ' + error.message);
+            toast('Follow link removed.');
+            await refreshData();
+            renderAdminSocialList();
+        }
+
+        // Hackathons & Ideathons
         function setEventFilter(type, btn) {
             eventFilter = type;
             document.querySelectorAll('.ev-pill').forEach(b => {
@@ -948,7 +1273,7 @@
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                         <span>📅 ${esc(ev.event_date)} • 📍 ${esc(ev.venue_or_mode)}</span>
-                        ${ev.link_url ? `<a href="${esc(ev.link_url)}" target="_blank" rel="noopener" class="font-bold text-teal-700 hover:underline">Open →</a>` : ''}
+                        ${ev.link_url ? `<a href="${esc(ev.link_url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-700 hover:underline">Open →</a>` : ''}
                     </div>
                 </div>`;
             }).join('');
@@ -995,6 +1320,7 @@
             await refreshData();
         }
 
+        // Custom Member Types
         function openTypeModal() {
             document.getElementById('mt-name').value = '';
             document.getElementById('mt-leader').checked = true;
@@ -1020,9 +1346,11 @@
             closeModal('type-modal');
             toast(`Added member type "${typeName}"!`);
             await refreshData();
-            document.getElementById('m-type').value = typeName;
+            const mTypeSel = document.getElementById('m-type');
+            if (mTypeSel) mTypeSel.value = typeName;
         }
 
+        // Ideas & Suggestions
         function renderIdeas() {
             const wall = document.getElementById('ideas-wall');
             const isAdmin = profile?.role === 'admin';
@@ -1224,35 +1552,92 @@
             }).join('');
         }
 
-        function renderAvatar(name, photoUrl, sizeClass = 'w-12 h-12 text-lg') {
+        function renderAvatar(name, photoUrl, sizeClass = 'w-12 h-12 text-lg', bgClass = 'bg-teal-700') {
             if (photoUrl) {
                 return `<img src="${esc(photoUrl)}" alt="${esc(name)}" class="${sizeClass} rounded-2xl object-cover border border-slate-200 shrink-0">`;
             }
-            return `<div class="${sizeClass} rounded-2xl bg-teal-700 text-white font-extrabold flex items-center justify-center shrink-0">${esc((name || 'A').charAt(0).toUpperCase())}</div>`;
+            return `<div class="${sizeClass} rounded-2xl ${bgClass} text-white font-extrabold flex items-center justify-center shrink-0">${esc((name || 'A').charAt(0).toUpperCase())}</div>`;
         }
 
-        function renderInstructor() {
-            const box = document.getElementById('instructor-box');
-            const i = db.instructor;
-            if (!i) {
-                box.innerHTML = '<div class="glass-card p-8 text-center text-xs text-slate-500">ATL Facilitator / In-Charge details not added yet. Admin can add them after logging in.</div>';
+        // Separate Cards for ATL In-Charge (id=1) and ATL Facilitator (id=2)
+        function renderRoleCard(containerId, person, roleHeading, roleKey) {
+            const box = document.getElementById(containerId);
+            if (!box) return;
+            if (!person) {
+                box.innerHTML = `<div class="glass-card p-6 text-center text-xs text-slate-500">${esc(roleHeading)} details not added yet. Admin can add them after logging in.</div>`;
                 return;
             }
+            const avatarBg = roleKey === 'facilitator' ? 'bg-cyan-700' : 'bg-teal-700';
+            const badgeBg = roleKey === 'facilitator' ? 'bg-cyan-50 text-cyan-800' : 'bg-teal-50 text-teal-800';
             box.innerHTML = `
-                <div class="glass-card p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-center">
-                    ${renderAvatar(i.name, i.photo_url, 'w-24 h-24 text-3xl')}
-                    <div class="flex-1 text-center md:text-left">
-                        <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-teal-50 text-teal-800">${esc(i.qualification)}</span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mt-1">${esc(i.name)}</h3>
-                        <p class="text-sm font-semibold text-teal-700">${esc(i.designation)} • ${esc(i.specialization)}</p>
-                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(i.bio)}</p>
-                        <div class="flex flex-wrap justify-center md:justify-start gap-4 mt-3 text-xs font-semibold text-slate-700">
-                            <span>📧 ${esc(i.email)}</span>
-                            <span>📞 ${esc(i.phone)}</span>
-                            <span>🕒 ${esc(i.office_hours)}</span>
+                <div class="glass-card p-6 flex flex-col sm:flex-row gap-5 items-center h-full">
+                    ${renderAvatar(person.name, person.photo_url, 'w-20 h-20 text-2xl', avatarBg)}
+                    <div class="flex-1 text-center sm:text-left">
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded ${badgeBg}">${esc(roleHeading)} • ${esc(person.qualification)}</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1">${esc(person.name)}</h3>
+                        <p class="text-xs font-semibold text-teal-700">${esc(person.designation)} • ${esc(person.specialization)}</p>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(person.bio)}</p>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-3 mt-3 text-[11px] font-semibold text-slate-700">
+                            <span>📧 ${esc(person.email)}</span>
+                            <span>📞 ${esc(person.phone)}</span>
+                            <span>🕒 ${esc(person.office_hours)}</span>
                         </div>
                     </div>
                 </div>`;
+        }
+
+        function openRoleProfileModal(roleKey) {
+            const isFac = roleKey === 'facilitator';
+            const person = (isFac ? db.facilitator : db.incharge) || {};
+            document.getElementById('rp-key').value = roleKey;
+            document.getElementById('rp-modal-title').textContent = isFac ? 'Edit ATL Facilitator Profile' : 'Edit ATL In-Charge Profile';
+            document.getElementById('rp-name').value = person.name || '';
+            document.getElementById('rp-desig').value = person.designation || (isFac ? 'ATL Facilitator & Mentor' : 'ATL In-Charge');
+            document.getElementById('rp-photo-file').value = '';
+            document.getElementById('rp-photo-url').value = person.photo_url || '';
+            document.getElementById('rp-qual').value = person.qualification || '';
+            document.getElementById('rp-spec').value = person.specialization || '';
+            document.getElementById('rp-email').value = person.email || '';
+            document.getElementById('rp-phone').value = person.phone || '';
+            document.getElementById('rp-hours').value = person.office_hours || '';
+            document.getElementById('rp-bio').value = person.bio || '';
+            document.getElementById('role-profile-modal').classList.remove('hidden');
+        }
+
+        async function submitRoleProfile(e) {
+            e.preventDefault();
+            const btn = document.getElementById('rp-submit');
+            btn.disabled = true;
+            try {
+                const roleKey = document.getElementById('rp-key').value;
+                const recordId = roleKey === 'facilitator' ? 2 : 1;
+                const photoFile = document.getElementById('rp-photo-file').files[0];
+                let photoUrl = document.getElementById('rp-photo-url').value.trim();
+                if (photoFile) {
+                    photoUrl = await uploadToBucket(photoFile, 'avatars');
+                }
+
+                const { error } = await sb.from('instructor').upsert({
+                    id: recordId,
+                    name: document.getElementById('rp-name').value.trim(),
+                    designation: document.getElementById('rp-desig').value.trim(),
+                    photo_url: photoUrl || null,
+                    qualification: document.getElementById('rp-qual').value.trim(),
+                    specialization: document.getElementById('rp-spec').value.trim(),
+                    email: document.getElementById('rp-email').value.trim(),
+                    phone: document.getElementById('rp-phone').value.trim(),
+                    office_hours: document.getElementById('rp-hours').value.trim(),
+                    bio: document.getElementById('rp-bio').value.trim()
+                });
+                if (error) throw error;
+                closeModal('role-profile-modal');
+                toast(recordId === 2 ? 'ATL Facilitator profile saved!' : 'ATL In-Charge profile saved!');
+                await refreshData();
+            } catch (err) {
+                toast(err.message);
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         function getMemberTypeLabel(m) {
@@ -1395,21 +1780,6 @@
         function openPhotoModal() { document.getElementById('photo-modal').classList.remove('hidden'); }
         function openVideoModal() { document.getElementById('video-modal').classList.remove('hidden'); }
         function openNoticeModal() { document.getElementById('notice-modal').classList.remove('hidden'); }
-
-        function openInstructorModal() {
-            const i = db.instructor || {};
-            document.getElementById('i-name').value = i.name || '';
-            document.getElementById('i-desig').value = i.designation || '';
-            document.getElementById('i-photo-file').value = '';
-            document.getElementById('i-photo-url').value = i.photo_url || '';
-            document.getElementById('i-qual').value = i.qualification || '';
-            document.getElementById('i-spec').value = i.specialization || '';
-            document.getElementById('i-email').value = i.email || '';
-            document.getElementById('i-phone').value = i.phone || '';
-            document.getElementById('i-hours').value = i.office_hours || '';
-            document.getElementById('i-bio').value = i.bio || '';
-            document.getElementById('instructor-modal').classList.remove('hidden');
-        }
 
         function openMemberModal() {
             const nextNum = String(db.members.length + 1).padStart(2, '0');
@@ -1559,40 +1929,6 @@
             }
         }
 
-        async function submitInstructor(e) {
-            e.preventDefault();
-            const btn = document.getElementById('i-submit');
-            btn.disabled = true;
-            try {
-                const photoFile = document.getElementById('i-photo-file').files[0];
-                let photoUrl = document.getElementById('i-photo-url').value.trim();
-                if (photoFile) {
-                    photoUrl = await uploadToBucket(photoFile, 'avatars');
-                }
-
-                const { error } = await sb.from('instructor').upsert({
-                    id: 1,
-                    name: document.getElementById('i-name').value.trim(),
-                    designation: document.getElementById('i-desig').value.trim(),
-                    photo_url: photoUrl || null,
-                    qualification: document.getElementById('i-qual').value.trim(),
-                    specialization: document.getElementById('i-spec').value.trim(),
-                    email: document.getElementById('i-email').value.trim(),
-                    phone: document.getElementById('i-phone').value.trim(),
-                    office_hours: document.getElementById('i-hours').value.trim(),
-                    bio: document.getElementById('i-bio').value.trim()
-                });
-                if (error) throw error;
-                closeModal('instructor-modal');
-                toast('Facilitator profile saved!');
-                await refreshData();
-            } catch (err) {
-                toast(err.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
         async function submitNotice(e) {
             e.preventDefault();
             const { error } = await sb.from('notices').insert([{
@@ -1669,7 +2005,7 @@
         }
 
         function esc(s) {
-            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
         }
 
         boot();
