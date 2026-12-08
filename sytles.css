@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #f59e0b;
+    --dark: #0f172a;
+    --bg: #f8fafc;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: #1e293b;
+}
+
+.hero-gradient {
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #0f766e 100%);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid #e2e8f0;
+    border-radius: 1.25rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.12);
+}
+
+.role-tab.active {
+    background-color: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+}
+
+.filter-pill.active {
+    background-color: #0f172a;
+    color: #ffffff;
+}
