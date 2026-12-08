@@ -8,7 +8,9 @@ const db = {
     photos: [],
     videos: [],
     instructor: null,
-    members: []
+    members: [],
+    ideas: [],
+    suggestions: []
 };
 
 function usernameToAuthEmail(input) {
@@ -91,12 +93,13 @@ async function loadProfile() {
 
 async function refreshData() {
     if (!sb) return;
-    const [n, p, v, i, m] = await Promise.all([
+    const [n, p, v, i, m, hub] = await Promise.all([
         sb.from('notices').select('*').order('created_at', { ascending: false }),
         sb.from('photos').select('*').order('created_at', { ascending: false }),
         sb.from('videos').select('*').order('created_at', { ascending: false }),
         sb.from('instructor').select('*').eq('id', 1).maybeSingle(),
-        sb.from('members').select('*').order('created_at', { ascending: true })
+        sb.from('members').select('*').order('created_at', { ascending: true }),
+        sb.from('ideas_suggestions').select('*').order('created_at', { ascending: false })
     ]);
 
     if (n.error) {
@@ -109,6 +112,11 @@ async function refreshData() {
     db.videos = v.data || [];
     db.instructor = i.data || null;
     db.members = m.data || [];
+
+    const allHub = hub.data || [];
+    db.ideas = allHub.filter(x => x.kind === 'idea');
+    db.suggestions = allHub.filter(x => x.kind === 'suggestion');
+
     renderAll(!!n.error);
 }
 
@@ -204,12 +212,125 @@ function renderAll(skipNoticesOnError = false) {
     document.getElementById('count-members').textContent = db.members.length;
     document.getElementById('count-photos').textContent = db.photos.length;
     document.getElementById('count-videos').textContent = db.videos.length;
+    document.getElementById('count-ideas').textContent = db.ideas.length;
     if (!skipNoticesOnError) renderNotices();
     renderPhotos();
     renderVideos();
+    renderIdeas();
+    renderSuggestions();
     renderInstructor();
     renderLeaders();
     renderMembers();
+}
+
+function renderIdeas() {
+    const wall = document.getElementById('ideas-wall');
+    const isAdmin = profile?.role === 'admin';
+
+    if (!db.ideas.length) {
+        wall.innerHTML = `
+            <p class="col-span-full py-10 text-center text-xs text-slate-400 bg-slate-800/60 rounded-2xl border border-slate-700">
+                No innovation ideas submitted yet. Be the first from anywhere in the world to share an idea!
+            </p>`;
+        return;
+    }
+
+    wall.innerHTML = db.ideas.map(item => `
+        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-amber-400/20 text-amber-300">${esc(item.category || 'Innovation')}</span>
+                    ${isAdmin ? `<button onclick="deleteHubItem('${item.id}')" class="text-[11px] text-rose-400 font-bold hover:underline">Delete</button>` : ''}
+                </div>
+                <h4 class="font-bold text-white text-base mt-2">${esc(item.title)}</h4>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${esc(item.details)}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/80 text-[11px] text-teal-300 font-semibold flex justify-between">
+                <span>${esc(item.contributor_name)}</span>
+                <span>🌍 ${esc(item.location_or_role || 'Worldwide')}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderSuggestions() {
+    const list = document.getElementById('suggestions-list');
+    const isAdmin = profile?.role === 'admin';
+
+    if (!db.suggestions.length) {
+        list.innerHTML = '<p class="py-8 text-center text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-300">No suggestions submitted yet.</p>';
+        return;
+    }
+
+    list.innerHTML = db.suggestions.map(s => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-start justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <h4 class="font-bold text-slate-900 text-sm">${esc(s.title)}</h4>
+                    <span class="text-[11px] text-teal-700 font-semibold">• ${esc(s.contributor_name)}</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">${esc(s.details)}</p>
+            </div>
+            ${isAdmin ? `<button onclick="deleteHubItem('${s.id}')" class="text-xs text-rose-600 font-bold hover:underline shrink-0">Delete</button>` : ''}
+        </div>
+    `).join('');
+}
+
+async function submitIdea(e) {
+    e.preventDefault();
+    if (!sb) return toast('Database not connected.');
+    const btn = document.getElementById('idea-submit-btn');
+    btn.disabled = true;
+    try {
+        const { error } = await sb.from('ideas_suggestions').insert([{
+            kind: 'idea',
+            contributor_name: document.getElementById('idea-name').value.trim(),
+            location_or_role: document.getElementById('idea-location').value.trim(),
+            category: document.getElementById('idea-domain').value,
+            title: document.getElementById('idea-title').value.trim(),
+            details: document.getElementById('idea-desc').value.trim()
+        }]);
+        if (error) throw error;
+        e.target.reset();
+        toast('Your idea has been added to the Innovative Hub!');
+        await refreshData();
+    } catch (err) {
+        toast(err.message);
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function submitSuggestion(e) {
+    e.preventDefault();
+    if (!sb) return toast('Database not connected.');
+    const btn = document.getElementById('sug-submit-btn');
+    btn.disabled = true;
+    try {
+        const { error } = await sb.from('ideas_suggestions').insert([{
+            kind: 'suggestion',
+            contributor_name: document.getElementById('sug-name').value.trim(),
+            location_or_role: 'Suggestion Box',
+            category: 'Feedback',
+            title: document.getElementById('sug-subject').value.trim(),
+            details: document.getElementById('sug-text').value.trim()
+        }]);
+        if (error) throw error;
+        e.target.reset();
+        toast('Suggestion submitted!');
+        await refreshData();
+    } catch (err) {
+        toast(err.message);
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function deleteHubItem(id) {
+    const { error } = await sb.from('ideas_suggestions').delete().eq('id', id);
+    if (error) return toast('Delete failed: ' + error.message);
+    toast('Entry removed.');
+    await refreshData();
 }
 
 function renderNotices() {
@@ -682,7 +803,7 @@ function toast(msg) {
 }
 
 function esc(s) {
-    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
 }
 
 if (document.readyState === 'loading') {
