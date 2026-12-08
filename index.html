@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ATL Portal | PM SHRI JNV Chittoor</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body class="antialiased">
@@ -47,7 +47,7 @@
         </div>
     </header>
 
-    <!-- Active Role Action Bar -->
+    <!-- Active Role Workspace Bar -->
     <div id="workspace-bar" class="hidden bg-slate-900 text-white border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2 text-xs">
@@ -104,7 +104,7 @@
                     <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Live Updates</span>
                 </div>
                 <div id="notices-box" class="divide-y divide-slate-100 my-2 max-h-52 overflow-y-auto">
-                    <p class="py-6 text-center text-xs text-slate-400">Connecting to ATL database...</p>
+                    <p class="py-6 text-center text-xs text-slate-400">Loading announcements...</p>
                 </div>
                 <div class="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-100 text-center">
                     <div class="bg-slate-50 rounded-xl p-2.5">
@@ -236,9 +236,9 @@
                 <div>
                     <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1.5">Select Your Portal Role</label>
                     <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="selectLoginTab('student', this)" class="role-tab active py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold transition">Student</button>
-                        <button type="button" onclick="selectLoginTab('group_leader', this)" class="role-tab py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 transition">Group Leader</button>
-                        <button type="button" onclick="selectLoginTab('admin', this)" class="role-tab py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 transition">Admin</button>
+                        <button type="button" onclick="selectLoginTab(this)" class="role-tab active py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold transition">Student</button>
+                        <button type="button" onclick="selectLoginTab(this)" class="role-tab py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 transition">Group Leader</button>
+                        <button type="button" onclick="selectLoginTab(this)" class="role-tab py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 transition">Admin</button>
                     </div>
                 </div>
 
