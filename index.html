@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atal Tinkering Lab (ATL) | Innovation & STEM Portal</title>
+    <title>JNV Chittoor — Atal Tinkering Lab (ATL) | Innovation & STEM Portal</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Space Grotesk -->
@@ -84,10 +84,10 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">ATAL TINKERING LAB</span>
-                            <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">AIM • NITI Aayog</span>
+                            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">JNV CHITTOOR • ATL</span>
+                            <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">PM SHRI • NITI Aayog</span>
                         </div>
-                        <p class="text-xs text-slate-400 hidden sm:block">School Innovation & STEM Workspace</p>
+                        <p class="text-xs text-slate-400 hidden sm:block">Jawahar Navodaya Vidyalaya, Chittoor (A.P.)</p>
                     </div>
                 </a>
 
@@ -100,13 +100,8 @@
                     <a href="#team" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 transition-colors">ATL Team</a>
                 </nav>
 
-                <!-- Supabase Config Badge, Auth Button + Mobile Menu Trigger -->
+                <!-- Auth Button + Mobile Menu Trigger -->
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <button onclick="openSupabaseModal()" id="dbStatusBtn" title="Configure Supabase Database" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-700 text-xs font-semibold text-slate-200 transition cursor-pointer">
-                        <span id="dbStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-                        <span id="dbStatusText" class="hidden md:inline">Supabase Setup</span>
-                        <i data-lucide="database" class="w-3.5 h-3.5 text-teal-400 md:hidden"></i>
-                    </button>
                     <div id="navAuthArea">
                         <button onclick="openLoginModal()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-navy-950 font-semibold text-sm shadow-md shadow-teal-500/20 transition-all cursor-pointer">
                             <i data-lucide="log-in" class="w-4 h-4"></i>
@@ -127,9 +122,6 @@
             <a href="#photos" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800">Photo Gallery</a>
             <a href="#videos" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800">Video Gallery</a>
             <a href="#team" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800">Team (Instructor, Leaders & Members)</a>
-            <button onclick="toggleMobileMenu(); openSupabaseModal();" class="w-full text-left px-3 py-2.5 rounded-xl text-base font-medium text-teal-300 hover:bg-navy-800 flex items-center gap-2">
-                <i data-lucide="database" class="w-4 h-4"></i> Supabase Database Config & SQL
-            </button>
         </div>
     </header>
 
@@ -146,7 +138,7 @@
                             <h2 id="dashWelcome" class="font-display font-bold text-lg sm:text-xl text-white">Welcome</h2>
                             <span id="dashRoleBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">Role</span>
                         </div>
-                        <p id="dashPermissionsText" class="text-xs sm:text-sm text-slate-300 mt-0.5">Connected to Supabase Backend.</p>
+                        <p id="dashPermissionsText" class="text-xs sm:text-sm text-slate-300 mt-0.5">PM SHRI JNV Chittoor Innovation Workspace</p>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -157,7 +149,7 @@
                         <i data-lucide="video" class="w-4 h-4"></i> Add Video
                     </button>
                     <button id="dashAddMemberBtn" onclick="openMemberModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 font-semibold text-xs sm:text-sm transition cursor-pointer">
-                        <i data-lucide="user-plus" class="w-4 h-4"></i> Add ATL Member
+                        <i data-lucide="user-plus" class="w-4 h-4"></i> Add Member & Login
                     </button>
                     <button id="dashManageRolesBtn" onclick="openManageRolesModal()" class="hidden flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 font-semibold text-xs sm:text-sm transition cursor-pointer">
                         <i data-lucide="user-cog" class="w-4 h-4"></i> User Roles
@@ -182,15 +174,15 @@
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-teal-500/30 text-teal-300 text-xs sm:text-sm font-medium">
                         <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
-                        <span>Atal Innovation Mission • NITI Aayog Initiative</span>
+                        <span>PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor • AIM NITI Aayog</span>
                     </div>
 
                     <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-                        Cultivating One Million Children in India as <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-300 to-amber-300">Neoteric Innovators</span>
+                        JNV Chittoor <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-300 to-amber-300">Atal Tinkering Lab</span> & STEM Hub
                     </h1>
 
                     <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-                        Welcome to our school's dedicated innovation workspace—where young minds tinker with Robotics, IoT, 3D Rapid Prototyping, Artificial Intelligence, and Drone Technology to solve real-world community problems.
+                        Welcome to the official innovation workspace of PM SHRI Jawahar Navodaya Vidyalaya, Chittoor (Andhra Pradesh)—empowering Navodayan minds to tinker with Robotics, IoT, 3D Rapid Prototyping, AI, and Drone Technology.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
@@ -200,11 +192,7 @@
                         </a>
                         <button onclick="openLoginModal()" class="px-6 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-slate-700 font-semibold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer">
                             <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
-                            <span>Student / Leader Login</span>
-                        </button>
-                        <button onclick="openSupabaseModal()" class="px-5 py-3.5 rounded-xl bg-navy-900/90 hover:bg-navy-800 text-teal-300 border border-teal-500/30 font-semibold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer">
-                            <i data-lucide="database" class="w-4 h-4"></i>
-                            <span>Database Setup</span>
+                            <span>Member / Admin Login</span>
                         </button>
                     </div>
 
@@ -216,7 +204,7 @@
                         </div>
                         <div class="p-3.5 rounded-2xl bg-navy-900/80 border border-slate-800">
                             <div id="statMembers" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">0</div>
-                            <div class="text-xs text-slate-400 mt-0.5">Registered Innovators</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Navodayan Innovators</div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-navy-900/80 border border-slate-800">
                             <div id="statVideos" class="font-display text-2xl sm:text-3xl font-bold text-cyan-400">0</div>
@@ -238,19 +226,19 @@
                                     <i data-lucide="bell-ring" class="w-5 h-5"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-display font-bold text-lg text-white">ATL Notice Board</h3>
-                                    <p class="text-xs text-slate-400">Live updates from Supabase</p>
+                                    <h3 class="font-display font-bold text-lg text-white">JNV Chittoor ATL Notice Board</h3>
+                                    <p class="text-xs text-slate-400">Latest schedules, marathons & lab circulars</p>
                                 </div>
                             </div>
-                            <span id="noticeLiveBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">OFFLINE</span>
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/30">BULLETIN</span>
                         </div>
 
                         <div id="announcementsList" class="space-y-3.5 max-h-[340px] overflow-y-auto pr-1">
-                            <!-- Populated dynamically from Supabase -->
+                            <!-- Populated dynamically -->
                         </div>
 
                         <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                            <span>Synced via Supabase PostgreSQL</span>
+                            <span>PM SHRI JNV Chittoor • Valasapalle, A.P.</span>
                             <a href="#team" class="text-teal-400 hover:underline font-medium">Meet Squads →</a>
                         </div>
                     </div>
@@ -467,7 +455,7 @@
 
                     <button onclick="handleAddMemberClick()" class="self-start md:self-auto flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
                         <i data-lucide="user-plus" class="w-4 h-4"></i>
-                        <span>Register New Member</span>
+                        <span>Add Member & Login</span>
                     </button>
                 </div>
 
@@ -479,10 +467,10 @@
                     </div>
                     <select id="memberSquadFilter" onchange="renderMembersDirectory()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-teal-500">
                         <option value="All">All Innovation Squads</option>
-                        <option value="RoboTech Pioneers">RoboTech Pioneers (Robotics)</option>
-                        <option value="IoT & Smart Systems">IoT & Smart Systems</option>
-                        <option value="3D Fab & Design">3D Fab & Design</option>
-                        <option value="AeroDrone & AI">AeroDrone & AI</option>
+                        <option value="Robotics & Automation">Robotics & Automation</option>
+                        <option value="3D Printing & CAD">3D Printing & CAD</option>
+                        <option value="IoT & Embedded Systems">IoT & Embedded Systems</option>
+                        <option value="AeroDrones & Space">AeroDrones & Space</option>
                     </select>
                 </div>
 
@@ -502,13 +490,13 @@
                                 </tr>
                             </thead>
                             <tbody id="membersTableBody" class="divide-y divide-slate-100 text-sm">
-                                <!-- Rendered dynamically from Supabase -->
+                                <!-- Rendered dynamically -->
                             </tbody>
                         </table>
                     </div>
                     <div id="emptyMembersState" class="py-12 text-center text-slate-500 px-4">
                         <i data-lucide="users" class="w-10 h-10 mx-auto text-slate-300 mb-2"></i>
-                        <p class="font-medium">No ATL student members yet — connect Supabase or add records.</p>
+                        <p class="font-medium">No JNV Chittoor ATL student members registered yet.</p>
                     </div>
                 </div>
             </div>
@@ -524,8 +512,8 @@
                     <i data-lucide="cpu" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <p class="font-display font-bold text-white text-sm">ATAL TINKERING LAB • SCHOOL INNOVATION PORTAL</p>
-                    <p class="text-xs text-slate-500">Supported by Atal Innovation Mission (AIM), NITI Aayog • Powered by Supabase</p>
+                    <p class="font-display font-bold text-white text-sm">PM SHRI SCHOOL JAWAHAR NAVODAYA VIDYALAYA, CHITTOOR • ATL PORTAL</p>
+                    <p class="text-xs text-slate-500">Supported by Atal Innovation Mission (AIM), NITI Aayog • Chittoor District, Andhra Pradesh</p>
                 </div>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-6 text-xs">
@@ -534,59 +522,59 @@
                 <a href="#photos" class="hover:text-teal-400 transition">Photo Gallery</a>
                 <a href="#videos" class="hover:text-teal-400 transition">Video Gallery</a>
                 <a href="#team" class="hover:text-teal-400 transition">ATL Directory</a>
-                <button onclick="openSupabaseModal()" class="text-teal-400 hover:underline cursor-pointer">Database Config</button>
             </div>
         </div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODALS (SUPABASE CONFIG, AUTH LOGIN, PHOTO/VIDEO UPLOAD, TEAM CRUD)   -->
+    <!-- MODALS (AUTH LOGIN, PHOTO/VIDEO UPLOAD, ADMIN MEMBER & LOGIN CREATOR) -->
     <!-- ===================================================================== -->
 
-    <!-- 0. SUPABASE DATABASE CONFIG & SQL SCHEMA MODAL -->
-    <div id="supabaseModal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fade-in">
-            <button onclick="closeModal('supabaseModal')" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+    <!-- 1. PORTAL LOGIN MODAL (Admin-Provisioned Accounts Only — No Public Self-Signup) -->
+    <div id="loginModal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fade-in">
+            <button onclick="closeModal('loginModal')" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
-            <div class="flex items-center gap-3 mb-5">
-                <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center">
-                    <i data-lucide="database" class="w-6 h-6"></i>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-11 h-11 rounded-2xl bg-navy-900 text-teal-400 flex items-center justify-center">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
                 </div>
                 <div>
-                    <h3 class="font-display font-bold text-xl text-navy-900">Supabase Database Configuration</h3>
-                    <p class="text-xs text-slate-500">Connect your live Supabase PostgreSQL database & Storage bucket (<code class="text-teal-700 font-semibold">atl-media</code>)</p>
+                    <h3 class="font-display font-bold text-xl text-navy-900">JNV Chittoor ATL Login</h3>
+                    <p class="text-xs text-slate-500">Sign in with credentials issued by your ATL In-Charge</p>
                 </div>
             </div>
 
-            <!-- Connection Status Banner -->
-            <div id="modalConnBanner" class="mb-5 p-3.5 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-between gap-3 text-xs">
-                <div class="flex items-center gap-2.5">
-                    <span id="modalConnDot" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                    <span id="modalConnMsg" class="font-semibold text-slate-700">Not connected. Enter your Supabase Project URL & Anon Public Key below.</span>
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Portal Email ID *</label>
+                    <input type="email" id="loginUserId" required placeholder="atl01@jnvchittoor.edu.in" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
                 </div>
-                <button type="button" onclick="clearSupabaseConfig()" class="text-red-600 hover:underline font-semibold shrink-0 cursor-pointer">Reset</button>
-            </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Password *</label>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" required minlength="6" placeholder="••••••••" class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <button type="button" onclick="togglePasswordVisibility('loginPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer" aria-label="Toggle Password">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
 
-            <form onsubmit="handleSaveSupabaseConfig(event)" class="space-y-4 mb-6">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Supabase Project URL *</label>
-                    <input type="url" id="sbUrlInput" required placeholder="https://your-project-id.supabase.co" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-2">
+                    <i data-lucide="lock" class="w-4 h-4 text-teal-600 shrink-0 mt-0.5"></i>
+                    <span>Student & Group Leader accounts are created exclusively by the <strong>ATL In-Charge / Admin</strong> of PM SHRI JNV Chittoor.</span>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Supabase Anon Public Key *</label>
-                    <input type="text" id="sbAnonKeyInput" required placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500">
-                </div>
-                <div class="flex flex-wrap items-center gap-3">
-                    <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-lg transition cursor-pointer">
-                        Save & Connect Live Database
-                    </button>
-                    <button type="button" onclick="testSupabaseConnection()" class="py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm shadow transition cursor-pointer">
-                        Test Connection
-                    </button>
-                </div>
+
+                <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-lg transition cursor-pointer">
+                    Sign In to ATL Portal
+                </button>
             </form>
+        </div>
+    </div>
+
+    <!-- 2. PHOTO UPLOAD MODAL -->
 
             <!-- One-Click SQL Schema Setup Guide -->
             <div class="border-t border-slate-200 pt-5">
@@ -757,102 +745,102 @@
             </div>
             <div class="p-5 bg-navy-900 text-slate-300 text-sm flex flex-wrap items-center justify-between gap-2">
                 <p id="playerVideoDesc" class="max-w-2xl"></p>
-                <span id="playerVideoTeam" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300"></span>
-            </div>
-        </div>
-    </div>
-
-    <!-- 5. ADD VIDEO MODAL (YouTube URL or Video File Upload to Supabase Storage) -->
-    <div id="videoUploadModal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fade-in">
-            <button onclick="closeModal('videoUploadModal')" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <h3 class="font-display font-bold text-xl text-navy-900 mb-1">Add Project / Tutorial Video</h3>
-            <p class="text-xs text-slate-500 mb-5">Paste a YouTube link or upload an MP4 video to <code class="text-teal-700">atl-media</code></p>
-
-            <form onsubmit="handleVideoUploadSubmit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Video Title *</label>
-                    <input type="text" id="videoTitleInput" required placeholder="e.g., Smart Irrigation IoT System Demo" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">YouTube Video URL</label>
-                    <input type="url" id="videoUrlInput" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Or Upload MP4/WebM Video File</label>
-                    <input type="file" id="videoFileInput" accept="video/*" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-600 file:text-white hover:file:bg-cyan-500 cursor-pointer">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Squad / Team *</label>
-                        <input type="text" id="videoTeamInput" required placeholder="e.g., RoboTech Pioneers" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Duration</label>
-                        <input type="text" id="videoDurationInput" placeholder="03:45" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Summary *</label>
-                    <textarea id="videoDescInput" rows="2" required placeholder="What does this video demonstrate?" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
-                </div>
-                <button type="submit" id="videoSubmitBtn" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-lg transition cursor-pointer">
-                    Save Video to Supabase
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- 6. ADD / EDIT STUDENT MEMBER & GROUP LEADER MODAL -->
+    <!-- 6. ADD / EDIT STUDENT MEMBER & CREATE LOGIN CREDENTIALS MODAL -->
     <div id="memberModal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fade-in">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fade-in">
             <button onclick="closeModal('memberModal')" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
-            <h3 id="memberModalTitle" class="font-display font-bold text-xl text-navy-900 mb-1">Register ATL Member</h3>
-            <p class="text-xs text-slate-500 mb-5">Save student innovator or squad leader record in Supabase <code class="text-teal-700">members</code> table</p>
+            <h3 id="memberModalTitle" class="font-display font-bold text-xl text-navy-900 mb-1">Add JNV Chittoor Member & Login</h3>
+            <p id="memberModalSubtitle" class="text-xs text-slate-500 mb-5">Register innovator profile and generate portal login email & password</p>
 
             <form onsubmit="handleMemberSubmit(event)" class="space-y-3.5">
                 <input type="hidden" id="memRecordDbId">
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">ATL ID *</label>
-                        <input type="text" id="memAtlIdInput" required placeholder="ATL-2026-01" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">ATL Student ID *</label>
+                        <input type="text" id="memAtlIdInput" oninput="autoSuggestMemberEmail()" required placeholder="JNV-ATL-01" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Class / Sec *</label>
-                        <input type="text" id="memGradeInput" required placeholder="IX - B" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Class & Section *</label>
+                        <input type="text" id="memGradeInput" required placeholder="Class 11 MPC" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Full Student Name *</label>
-                    <input type="text" id="memNameInput" required placeholder="Full student name" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <input type="text" id="memNameInput" required placeholder="e.g., K. Sai Charan" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Assigned Squad *</label>
-                    <select id="memSquadInput" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-                        <option value="RoboTech Pioneers">RoboTech Pioneers</option>
-                        <option value="IoT & Smart Systems">IoT & Smart Systems</option>
-                        <option value="3D Fab & Design">3D Fab & Design</option>
-                        <option value="AeroDrone & AI">AeroDrone & AI</option>
-                    </select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Assigned Squad *</label>
+                        <select id="memSquadInput" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <option value="Robotics & Automation">Robotics & Automation</option>
+                            <option value="3D Printing & CAD">3D Printing & CAD</option>
+                            <option value="IoT & Embedded Systems">IoT & Embedded Systems</option>
+                            <option value="AeroDrones & Space">AeroDrones & Space</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Portal Role *</label>
+                        <select id="memRoleInput" onchange="syncLeaderCheckboxWithRole()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <option value="student">Student Member</option>
+                            <option value="group_leader">Group Leader (Squad Captain)</option>
+                            <option value="admin">ATL Admin / Co-Incharge</option>
+                        </select>
+                    </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Active Project Title / Domain</label>
-                    <input type="text" id="memProjectInput" placeholder="e.g., Smart Irrigation Controller" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <input type="text" id="memProjectInput" placeholder="e.g., Smart Drip Irrigation for Chittoor Farmers" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Core Technical Skills (comma-separated) *</label>
-                    <input type="text" id="memSkillsInput" required placeholder="Arduino, C++, Tinkercad" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <input type="text" id="memSkillsInput" required placeholder="Arduino, Python, Fusion 360, IoT" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
                 </div>
+
+                <!-- Admin-Created Login Credentials Box (Shown when adding a new member) -->
+                <div id="memberLoginCredentialsSection" class="p-4 rounded-2xl bg-navy-950 text-white space-y-3 border border-teal-500/30">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-400 flex items-center gap-1.5">
+                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Member Portal Login Credentials
+                        </span>
+                        <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+                            <input type="checkbox" id="memCreateAuthToggle" checked onchange="toggleCredentialFields()" class="rounded text-teal-500">
+                            <span>Create Login</span>
+                        </label>
+                    </div>
+
+                    <div id="credentialInputsWrapper" class="space-y-2.5">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Login Email ID *</label>
+                            <input type="email" id="memLoginEmailInput" placeholder="jnv-atl-01@jnvchittoor.edu.in" class="w-full px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-700 text-sm text-white font-mono focus:outline-none focus:border-teal-400">
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="block text-[11px] font-semibold text-slate-300">Initial Password (min 6 chars) *</label>
+                                <button type="button" onclick="generateRandomMemberPassword()" class="text-[11px] font-semibold text-amber-400 hover:text-amber-300 cursor-pointer">
+                                    ⚡ Generate Password
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="memLoginPasswordInput" minlength="6" placeholder="e.g., JnvAtl@2026" class="w-full px-3.5 py-2 pr-10 rounded-xl bg-navy-900 border border-slate-700 text-sm text-teal-300 font-mono focus:outline-none focus:border-teal-400">
+                                <button type="button" onclick="copyMemberPassword()" title="Copy Password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Creates the student's login account immediately without signing you out. Share this Email & Password with the student.
+                        </p>
+                    </div>
+                </div>
+
                 <label class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200/80 cursor-pointer">
-                    <input type="checkbox" id="memIsLeaderInput" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500">
-                    <span class="text-xs font-semibold text-amber-900">Designate as Squad Group Leader (<code class="text-amber-800">is_group_leader = true</code>)</span>
+                    <input type="checkbox" id="memIsLeaderInput" onchange="syncRoleWithLeaderCheckbox()" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500">
+                    <span class="text-xs font-semibold text-amber-900">Feature as Squad Group Leader on Team Directory</span>
                 </label>
                 <button type="submit" id="memberSubmitBtn" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm shadow-lg transition cursor-pointer">
-                    Save Member Record
+                    Create Member & Login Account
                 </button>
             </form>
         </div>
@@ -966,161 +954,16 @@
     <!-- APPLICATION LOGIC & LIVE SUPABASE CLIENT -->
     <script>
         // =========================================================================
-        // 1. SUPABASE CONFIGURATION (Hardcode here OR configure via UI Modal)
+        // 1. DIRECT SUPABASE CONFIGURATION (PASTE YOUR SUPABASE KEYS HERE)
         // =========================================================================
-        const CONFIG = {
-            SUPABASE_URL: localStorage.getItem('atl_supabase_url') || '',
-            SUPABASE_ANON_KEY: localStorage.getItem('atl_supabase_anon_key') || '',
+        // Replace 'YOUR_SUPABASE_URL' and 'YOUR_SUPABASE_ANON_KEY' below with your
+        // actual credentials from Supabase Dashboard -> Project Settings -> API.
+        // The website connects automatically and never exposes setup UI to users.
+        const SUPABASE_CONFIG = {
+            URL: 'YOUR_SUPABASE_URL',
+            ANON_KEY: 'YOUR_SUPABASE_ANON_KEY',
             STORAGE_BUCKET: 'atl-media'
         };
-
-        // Complete SQL Schema provided in the Setup Modal
-        const SUPABASE_SQL_SCHEMA = `-- 1. Enable UUID extension
-create extension if not exists "uuid-ossp";
-
--- 2. PROFILES TABLE (Maps Supabase Auth users to roles: admin, group_leader, student)
-create table if not exists public.profiles (
-  id uuid references auth.users on delete cascade primary key,
-  email text,
-  full_name text,
-  role text not null default 'student' check (role in ('admin', 'group_leader', 'student')),
-  squad text,
-  created_at timestamptz default now()
-);
-
--- Automatically create profile on user signup (First user becomes 'admin')
-create or replace function public.handle_new_user()
-returns trigger as $$
-declare
-  user_count int;
-begin
-  select count(*) into user_count from public.profiles;
-  insert into public.profiles (id, email, full_name, role)
-  values (
-    new.id,
-    new.email,
-    coalesce(new.raw_user_meta_data->>'full_name', split_part(new.email, '@', 1)),
-    case when user_count = 0 then 'admin' else 'student' end
-  );
-  return new;
-end;
-$$ language plpgsql security definer;
-
-drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created
-  after insert on auth.users
-  for each row execute procedure public.handle_new_user();
-
--- 3. NOTICES TABLE
-create table if not exists public.notices (
-  id uuid default uuid_generate_v4() primary key,
-  title text not null,
-  tag text not null default 'Update',
-  description text not null,
-  created_at timestamptz default now()
-);
-
--- 4. PHOTOS TABLE
-create table if not exists public.photos (
-  id uuid default uuid_generate_v4() primary key,
-  title text not null,
-  category text not null,
-  image_url text not null,
-  description text,
-  uploaded_by text,
-  created_at timestamptz default now()
-);
-
--- 5. VIDEOS TABLE
-create table if not exists public.videos (
-  id uuid default uuid_generate_v4() primary key,
-  title text not null,
-  team text not null,
-  duration text default '03:00',
-  video_url text not null,
-  thumbnail_url text,
-  description text,
-  created_at timestamptz default now()
-);
-
--- 6. INSTRUCTOR TABLE (Single ATL In-Charge Profile)
-create table if not exists public.instructor (
-  id int primary key default 1,
-  name text not null,
-  designation text not null,
-  qualification text not null,
-  specialization text not null,
-  email text not null,
-  phone text not null,
-  office_hours text not null,
-  bio text not null,
-  photo_url text,
-  updated_at timestamptz default now()
-);
-
--- 7. MEMBERS TABLE (Group Leaders & Student Members)
-create table if not exists public.members (
-  id uuid default uuid_generate_v4() primary key,
-  atl_id text not null,
-  full_name text not null,
-  class_section text not null,
-  squad text not null,
-  project_title text,
-  skills text[] default '{}',
-  is_group_leader boolean default false,
-  created_at timestamptz default now()
-);
-
--- 8. ROW LEVEL SECURITY (RLS) POLICIES
-alter table public.profiles enable row level security;
-alter table public.notices enable row level security;
-alter table public.photos enable row level security;
-alter table public.videos enable row level security;
-alter table public.instructor enable row level security;
-alter table public.members enable row level security;
-
--- Public Read Access for All Visitors
-create policy "Public read profiles" on public.profiles for select using (true);
-create policy "Public read notices" on public.notices for select using (true);
-create policy "Public read photos" on public.photos for select using (true);
-create policy "Public read videos" on public.videos for select using (true);
-create policy "Public read instructor" on public.instructor for select using (true);
-create policy "Public read members" on public.members for select using (true);
-
--- Authenticated Insert/Update/Delete Policies (Enforced cleanly with role checks)
-create policy "Admins manage profiles" on public.profiles for update using (
-  exists (select 1 from public.profiles where id = auth.uid() and role = 'admin')
-);
-
-create policy "Admins manage notices" on public.notices for all using (
-  exists (select 1 from public.profiles where id = auth.uid() and role = 'admin')
-);
-
-create policy "Authenticated users upload photos" on public.photos for insert with check (auth.role() = 'authenticated');
-create policy "Admins delete photos" on public.photos for delete using (
-  exists (select 1 from public.profiles where id = auth.uid() and role = 'admin')
-);
-
-create policy "Admins & Leaders manage videos" on public.videos for all using (
-  exists (select 1 from public.profiles where id = auth.uid() and role in ('admin', 'group_leader'))
-);
-
-create policy "Admins manage instructor" on public.instructor for all using (
-  exists (select 1 from public.profiles where id = auth.uid() and role = 'admin')
-);
-
-create policy "Admins & Leaders manage members" on public.members for all using (
-  exists (select 1 from public.profiles where id = auth.uid() and role in ('admin', 'group_leader'))
-);
-
--- 9. SUPABASE STORAGE BUCKET ('atl-media')
-insert into storage.buckets (id, name, public)
-values ('atl-media', 'atl-media', true)
-on conflict (id) do nothing;
-
-create policy "Public view atl-media" on storage.objects for select using (bucket_id = 'atl-media');
-create policy "Authenticated upload atl-media" on storage.objects for insert with check (bucket_id = 'atl-media' and auth.role() = 'authenticated');
-create policy "Admins delete atl-media" on storage.objects for delete using (bucket_id = 'atl-media');`;
 
         // =========================================================================
         // 2. CLEAN INITIAL APPLICATION STATE (ZERO FAKE / HARDCODED DATA)
@@ -1137,26 +980,31 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
         };
 
         let currentUser = null; // { id, email, full_name, role: 'admin' | 'group_leader' | 'student' }
-        let authMode = 'signin'; // 'signin' | 'signup'
         let activePhotoCategory = 'All';
         let selectedPhotoFile = null;
+
+        function hasValidSupabaseCredentials() {
+            return (
+                SUPABASE_CONFIG.URL &&
+                SUPABASE_CONFIG.ANON_KEY &&
+                !SUPABASE_CONFIG.URL.includes('YOUR_SUPABASE_URL') &&
+                !SUPABASE_CONFIG.ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY') &&
+                SUPABASE_CONFIG.URL.startsWith('http')
+            );
+        }
 
         // =========================================================================
         // 3. SUPABASE INITIALIZATION & LIVE DATA FETCHING
         // =========================================================================
         async function initSupabase() {
-            document.getElementById('sqlSchemaBox').value = SUPABASE_SQL_SCHEMA;
-            document.getElementById('sbUrlInput').value = CONFIG.SUPABASE_URL;
-            document.getElementById('sbAnonKeyInput').value = CONFIG.SUPABASE_ANON_KEY;
-
-            if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY) {
-                updateConnectionStatusUI(false, 'Not Connected');
+            if (!hasValidSupabaseCredentials()) {
+                isSupabaseConnected = false;
                 renderAll();
                 return;
             }
 
             try {
-                supabaseClient = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+                supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
 
                 // Check existing auth session
                 const { data: { session } } = await supabaseClient.auth.getSession();
@@ -1177,11 +1025,9 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
 
                 await fetchAllSupabaseData();
                 isSupabaseConnected = true;
-                updateConnectionStatusUI(true, 'Supabase Live');
             } catch (err) {
                 console.error('Supabase initialization failed:', err);
                 isSupabaseConnected = false;
-                updateConnectionStatusUI(false, 'Connection Error');
                 renderAll();
             }
         }
@@ -1224,107 +1070,14 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
                 appState.members = membersRes.data || [];
 
                 isSupabaseConnected = true;
-                updateConnectionStatusUI(true, 'Supabase Live');
                 renderAll();
             } catch (err) {
                 console.error('Error fetching tables:', err);
-                showToast(`Database query error: ${err.message}. Have you run the SQL schema?`, 'error');
-            }
-        }
-
-        function updateConnectionStatusUI(connected, label) {
-            const dot = document.getElementById('dbStatusDot');
-            const text = document.getElementById('dbStatusText');
-            const noticeBadge = document.getElementById('noticeLiveBadge');
-            const modalDot = document.getElementById('modalConnDot');
-            const modalMsg = document.getElementById('modalConnMsg');
-
-            if (connected) {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-                text.textContent = label;
-                noticeBadge.textContent = 'LIVE SYNC';
-                noticeBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/30';
-                modalDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
-                modalMsg.textContent = `Connected to ${CONFIG.SUPABASE_URL}`;
-            } else {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
-                text.textContent = label;
-                noticeBadge.textContent = 'DISCONNECTED';
-                noticeBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
-                modalDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
-                modalMsg.textContent = 'Not connected. Paste your Supabase Project URL & Anon Key below.';
             }
         }
 
         // =========================================================================
-        // 4. SUPABASE CONFIG & SQL MODAL ACTIONS
-        // =========================================================================
-        window.openSupabaseModal = function() {
-            document.getElementById('supabaseModal').classList.remove('hidden');
-        };
-
-        window.handleSaveSupabaseConfig = async function(e) {
-            e.preventDefault();
-            const url = document.getElementById('sbUrlInput').value.trim().replace(/\/$/, '');
-            const key = document.getElementById('sbAnonKeyInput').value.trim();
-
-            localStorage.setItem('atl_supabase_url', url);
-            localStorage.setItem('atl_supabase_anon_key', key);
-            CONFIG.SUPABASE_URL = url;
-            CONFIG.SUPABASE_ANON_KEY = key;
-
-            showToast('Connecting to Supabase...', 'success');
-            await initSupabase();
-            if (isSupabaseConnected) {
-                closeModal('supabaseModal');
-                showToast('Connected to live Supabase database!', 'success');
-            }
-        };
-
-        window.testSupabaseConnection = async function() {
-            const url = document.getElementById('sbUrlInput').value.trim().replace(/\/$/, '');
-            const key = document.getElementById('sbAnonKeyInput').value.trim();
-            if (!url || !key) {
-                showToast('Please enter both Project URL and Anon Key first.', 'warning');
-                return;
-            }
-            try {
-                const tempClient = window.supabase.createClient(url, key);
-                const { error } = await tempClient.from('notices').select('id').limit(1);
-                if (error) throw error;
-                showToast('Connection successful! All tables verified.', 'success');
-            } catch (err) {
-                showToast(`Connection check failed: ${err.message}`, 'error');
-            }
-        };
-
-        window.clearSupabaseConfig = function() {
-            localStorage.removeItem('atl_supabase_url');
-            localStorage.removeItem('atl_supabase_anon_key');
-            CONFIG.SUPABASE_URL = '';
-            CONFIG.SUPABASE_ANON_KEY = '';
-            supabaseClient = null;
-            isSupabaseConnected = false;
-            currentUser = null;
-            appState = { instructor: null, notices: [], photos: [], videos: [], members: [] };
-            document.getElementById('sbUrlInput').value = '';
-            document.getElementById('sbAnonKeyInput').value = '';
-            updateConnectionStatusUI(false, 'Not Connected');
-            updateAuthUI();
-            renderAll();
-            showToast('Supabase configuration cleared.', 'warning');
-        };
-
-        window.copySqlSchema = function() {
-            const box = document.getElementById('sqlSchemaBox');
-            box.select();
-            box.setSelectionRange(0, 99999);
-            document.execCommand('copy');
-            showToast('SQL Schema copied to clipboard! Paste into Supabase SQL Editor.', 'success');
-        };
-
-        // =========================================================================
-        // 5. TOAST NOTIFICATIONS (NO ALERT())
+        // 4. TOAST NOTIFICATIONS & PASSWORD VISIBILITY HELPERS
         // =========================================================================
         window.showToast = function(message, type = 'success') {
             const container = document.getElementById('toastContainer');
@@ -1350,15 +1103,24 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
                 toast.style.transform = 'translateY(8px)';
                 toast.style.transition = 'all 0.3s ease';
                 setTimeout(() => toast.remove(), 300);
-            }, 3800);
+            }, 4200);
+        };
+
+        window.togglePasswordVisibility = function(inputId, btnEl) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            btnEl.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+            lucide.createIcons();
         };
 
         // =========================================================================
-        // 6. RENDER FUNCTIONS (WITH CLEAN EMPTY STATES)
+        // 5. RENDER FUNCTIONS (WITH CLEAN EMPTY STATES)
         // =========================================================================
         function formatDate(isoStr) {
             if (!isoStr) return '';
-            return new Date(isoStr).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+            return new Date(isoStr).toLocaleDateString('en-IN', { month: 'short', day: '2-digit', year: 'numeric' });
         }
 
         function renderAnnouncements() {
@@ -1367,8 +1129,8 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
                 container.innerHTML = `
                     <div class="p-6 rounded-2xl bg-navy-800/50 border border-dashed border-slate-700 text-center text-slate-400">
                         <i data-lucide="bell-off" class="w-8 h-8 mx-auto text-slate-500 mb-2"></i>
-                        <p class="text-sm font-medium text-slate-300">No notices yet</p>
-                        <p class="text-xs mt-1">${isSupabaseConnected ? 'Admin can post official lab announcements here.' : 'Connect Supabase to load or post live notices.'}</p>
+                        <p class="text-sm font-medium text-slate-300">No notices published yet</p>
+                        <p class="text-xs mt-1">Official JNV Chittoor ATL circulars and hackathon dates will appear here.</p>
                     </div>
                 `;
                 return;
@@ -1417,8 +1179,8 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
                 grid.innerHTML = `
                     <div class="col-span-full py-14 px-4 text-center bg-white rounded-3xl border border-dashed border-slate-300">
                         <i data-lucide="image" class="w-10 h-10 mx-auto text-slate-300 mb-2"></i>
-                        <p class="text-slate-700 font-semibold">No photos yet — connect Supabase or upload project snapshots.</p>
-                        <p class="text-xs text-slate-500 mt-1">Authenticated students, group leaders, and admins can upload real project photos directly to Supabase Storage.</p>
+                        <p class="text-slate-700 font-semibold">No project photos uploaded yet.</p>
+                        <p class="text-xs text-slate-500 mt-1">Logged-in JNV Chittoor students, squad leaders, and mentors can upload project snapshots.</p>
                     </div>
                 `;
                 lucide.createIcons();
@@ -1470,8 +1232,8 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
                 grid.innerHTML = `
                     <div class="col-span-full py-14 px-4 text-center bg-navy-900/70 rounded-3xl border border-dashed border-slate-700">
                         <i data-lucide="video" class="w-10 h-10 mx-auto text-slate-500 mb-2"></i>
-                        <p class="text-slate-200 font-semibold">No project videos yet — connect Supabase or add demo videos.</p>
-                        <p class="text-xs text-slate-400 mt-1">Admins and Group Leaders can embed YouTube links or upload MP4 videos to Supabase Storage.</p>
+                        <p class="text-slate-200 font-semibold">No project demonstration videos uploaded yet.</p>
+                        <p class="text-xs text-slate-400 mt-1">ATL Admin and Squad Leaders can publish prototype videos and tutorials here.</p>
                     </div>
                 `;
                 lucide.createIcons();
@@ -1522,24 +1284,28 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
                         <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
                             <i data-lucide="user-cog" class="w-7 h-7"></i>
                         </div>
-                        <h4 class="font-display font-bold text-lg text-navy-900">No ATL Instructor Details Configured Yet</h4>
+                        <h4 class="font-display font-bold text-lg text-navy-900">ATL In-Charge Profile Pending</h4>
                         <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                            ${isSupabaseConnected
-                                ? 'Log in as Admin and click "Edit Instructor Details" to publish your school’s ATL In-Charge profile.'
-                                : 'Connect your Supabase database and log in as Admin to enter your ATL In-Charge details.'}
+                            The ATL In-Charge / Admin of PM SHRI JNV Chittoor can sign in and update faculty mentor details here.
                         </p>
                     </div>
                 `;
                 lucide.createIcons();
                 return;
             }
-
-            card.innerHTML = `
-                <div class="grid grid-cols-1 lg:grid-cols-12">
-                    <div class="lg:col-span-4 bg-navy-900 p-6 sm:p-8 text-white flex flex-col items-center text-center justify-center relative">
-                        <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl overflow-hidden border-4 border-teal-400/40 shadow-xl mb-4 bg-navy-800 flex items-center justify-center">
-                            <img src="${inst.photo_url || 'https://placehold.co/400x400/0a1628/2dd4bf?text=ATL+Mentor'}" alt="${inst.name}" onerror="this.src='https://placehold.co/400x400/0a1628/2dd4bf?text=ATL+Mentor'" class="w-full h-full object-cover">
-                        </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="memberSearchInput" oninput="renderMembersDirectory()" placeholder="Search by Name, ATL ID, Project Title, or Skill..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                </div>
+                <select id="memberSquadFilter" onchange="renderMembersDirectory()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="All">All Innovation Squads</option>
+                    <option value="Robotics & Automation">Robotics & Automation</option>
+                    <option value="3D Printing & CAD">3D Printing & CAD</option>
+                    <option value="IoT & Embedded Systems">IoT & Embedded Systems</option>
+                    <option value="AeroDrones & Space">AeroDrones & Space</option>
+                </select>
+            </div>
                         <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/30">
                             ${inst.designation}
                         </span>
@@ -1709,75 +1475,40 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
         }
 
         // =========================================================================
-        // 7. SUPABASE AUTHENTICATION (SIGN IN, SIGN UP, SIGN OUT & ROLE SYNC)
+        // 6. AUTHENTICATION (SIGN IN & SIGN OUT — ADMIN-CREATED ACCOUNTS ONLY)
         // =========================================================================
         window.openLoginModal = function() {
-            if (!isSupabaseConnected) {
-                showToast('Please configure your Supabase Project URL & Anon Key first.', 'warning');
-                openSupabaseModal();
+            if (!hasValidSupabaseCredentials()) {
+                showToast('Backend not configured yet: paste your Supabase URL & Anon Key inside SUPABASE_CONFIG in index.html.', 'warning');
                 return;
             }
-            switchAuthMode('signin');
             document.getElementById('loginModal').classList.remove('hidden');
-        };
-
-        window.switchAuthMode = function(mode) {
-            authMode = mode;
-            const signInTab = document.getElementById('authTab-signin');
-            const signUpTab = document.getElementById('authTab-signup');
-            const nameField = document.getElementById('signupNameField');
-            const submitBtn = document.getElementById('authSubmitBtn');
-
-            if (mode === 'signin') {
-                signInTab.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer';
-                signUpTab.className = 'py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition cursor-pointer';
-                nameField.classList.add('hidden');
-                submitBtn.textContent = 'Sign In with Supabase';
-            } else {
-                signUpTab.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer';
-                signInTab.className = 'py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition cursor-pointer';
-                nameField.classList.remove('hidden');
-                submitBtn.textContent = 'Create Account';
-            }
         };
 
         window.handleAuthSubmit = async function(e) {
             e.preventDefault();
-            if (!supabaseClient) return;
+            if (!supabaseClient) {
+                showToast('Supabase client unavailable. Check SUPABASE_CONFIG in index.html.', 'error');
+                return;
+            }
 
             const email = document.getElementById('loginUserId').value.trim();
             const password = document.getElementById('loginPassword').value;
-            const fullName = document.getElementById('authFullName').value.trim();
             const btn = document.getElementById('authSubmitBtn');
             btn.disabled = true;
+            btn.textContent = 'Signing In...';
 
             try {
-                if (authMode === 'signin') {
-                    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-                    if (error) throw error;
-                    await loadUserProfile(data.user);
-                    closeModal('loginModal');
-                    showToast(`Welcome back, ${currentUser.full_name} (${currentUser.role})!`, 'success');
-                } else {
-                    const { data, error } = await supabaseClient.auth.signUp({
-                        email,
-                        password,
-                        options: { data: { full_name: fullName || email.split('@')[0] } }
-                    });
-                    if (error) throw error;
-                    if (data.session) {
-                        await loadUserProfile(data.user);
-                        closeModal('loginModal');
-                        showToast(`Account created! Assigned role: ${currentUser.role}`, 'success');
-                    } else {
-                        closeModal('loginModal');
-                        showToast('Account created! Please check your email to confirm or sign in.', 'success');
-                    }
-                }
+                const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+                if (error) throw error;
+                await loadUserProfile(data.user);
+                closeModal('loginModal');
+                showToast(`Welcome, ${currentUser.full_name} (${currentUser.role})!`, 'success');
             } catch (err) {
-                showToast(err.message || 'Authentication failed', 'error');
+                showToast(err.message || 'Invalid email or password', 'error');
             } finally {
                 btn.disabled = false;
+                btn.textContent = 'Sign In to ATL Portal';
             }
         };
 
@@ -1788,7 +1519,7 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
             currentUser = null;
             updateAuthUI();
             renderAll();
-            showToast('Signed out of ATL Portal', 'warning');
+            showToast('Signed out of JNV Chittoor ATL Portal', 'warning');
         };
 
         function updateAuthUI() {
@@ -1839,7 +1570,7 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
             const manageRolesBtn = document.getElementById('dashManageRolesBtn');
 
             if (currentUser.role === 'admin') {
-                document.getElementById('dashPermissionsText').textContent = 'Full Admin Access: Manage Photos, Videos, Instructor Profile, Squad Members, User Roles & Notices.';
+                document.getElementById('dashPermissionsText').textContent = 'Full Admin Access: Create Member Logins & Passwords, Manage Photos, Videos, Instructor Profile & Notices.';
                 addVideoBtn.classList.remove('hidden');
                 addMemberBtn.classList.remove('hidden');
                 addNoticeBtn.classList.remove('hidden');
@@ -1849,14 +1580,14 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
                     editInstBtn.classList.add('inline-flex');
                 }
             } else if (currentUser.role === 'group_leader') {
-                document.getElementById('dashPermissionsText').textContent = 'Group Leader Access: Upload Squad Photos, Publish Demo Videos & Manage Squad Members.';
+                document.getElementById('dashPermissionsText').textContent = 'Group Leader Access: Upload Squad Photos, Publish Demo Videos & Register Squad Members.';
                 addVideoBtn.classList.remove('hidden');
                 addMemberBtn.classList.remove('hidden');
                 addNoticeBtn.classList.add('hidden');
                 manageRolesBtn.classList.add('hidden');
                 if (editInstBtn) editInstBtn.classList.add('hidden');
             } else {
-                document.getElementById('dashPermissionsText').textContent = 'Student Access: Upload Project Photos & Workshop Snapshots to Supabase Storage.';
+                document.getElementById('dashPermissionsText').textContent = 'Student Innovator Access: Upload Project Photos & Workshop Snapshots.';
                 addVideoBtn.classList.add('hidden');
                 addMemberBtn.classList.add('hidden');
                 addNoticeBtn.classList.add('hidden');
@@ -1867,7 +1598,7 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
         }
 
         // =========================================================================
-        // 8. SUPABASE STORAGE & TABLE CRUD OPERATIONS
+        // 7. SUPABASE STORAGE & TABLE CRUD OPERATIONS
         // =========================================================================
         window.closeModal = function(modalId) {
             document.getElementById(modalId).classList.add('hidden');
@@ -1878,18 +1609,18 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
         };
 
         async function uploadFileToSupabaseStorage(file, folder = 'uploads') {
-            if (!supabaseClient) throw new Error('Supabase not connected');
+            if (!supabaseClient) throw new Error('Database not connected');
             const ext = file.name.split('.').pop();
             const fileName = `${folder}/${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
 
             const { error: uploadError } = await supabaseClient.storage
-                .from(CONFIG.STORAGE_BUCKET)
+                .from(SUPABASE_CONFIG.STORAGE_BUCKET)
                 .upload(fileName, file, { cacheControl: '3600', upsert: false });
 
             if (uploadError) throw uploadError;
 
             const { data } = supabaseClient.storage
-                .from(CONFIG.STORAGE_BUCKET)
+                .from(SUPABASE_CONFIG.STORAGE_BUCKET)
                 .getPublicUrl(fileName);
 
             return data.publicUrl;
@@ -1897,13 +1628,8 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
 
         // --- PHOTOS ---
         window.handlePhotoUploadClick = function() {
-            if (!isSupabaseConnected) {
-                showToast('Please connect your Supabase database first.', 'warning');
-                openSupabaseModal();
-                return;
-            }
             if (!currentUser) {
-                showToast('Please sign in to upload photos to Supabase Storage.', 'warning');
+                showToast('Please sign in with your JNV Chittoor ATL account to upload photos.', 'warning');
                 openLoginModal();
                 return;
             }
@@ -1999,11 +1725,6 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
 
         // --- VIDEOS ---
         window.handleVideoUploadClick = function() {
-            if (!isSupabaseConnected) {
-                showToast('Please connect your Supabase database first.', 'warning');
-                openSupabaseModal();
-                return;
-            }
             if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'group_leader')) {
                 showToast('Only ATL Admin or Group Leaders can add project videos.', 'warning');
                 openLoginModal();
@@ -2011,153 +1732,109 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
             }
             openVideoUploadModal();
         };
-
-        window.openVideoUploadModal = function() {
-            document.getElementById('videoTitleInput').value = '';
-            document.getElementById('videoUrlInput').value = '';
-            document.getElementById('videoFileInput').value = '';
-            document.getElementById('videoTeamInput').value = '';
-            document.getElementById('videoDurationInput').value = '';
-            document.getElementById('videoDescInput').value = '';
-            document.getElementById('videoUploadModal').classList.remove('hidden');
-        };
-
-        function parseVideoUrl(url) {
-            try {
-                if (url.includes('youtube.com/embed/')) {
-                    const id = url.split('youtube.com/embed/')[1].split('?')[0];
-                    return { embedUrl: url, thumb: `https://img.youtube.com/vi/${id}/hqdefault.jpg` };
-                }
-                const urlObj = new URL(url);
-                if (urlObj.hostname.includes('youtu.be')) {
-                    const id = urlObj.pathname.slice(1);
-                    return { embedUrl: `https://www.youtube.com/embed/${id}`, thumb: `https://img.youtube.com/vi/${id}/hqdefault.jpg` };
-                }
-                const vParam = urlObj.searchParams.get('v');
-                if (vParam) {
-                    return { embedUrl: `https://www.youtube.com/embed/${vParam}`, thumb: `https://img.youtube.com/vi/${vParam}/hqdefault.jpg` };
-                }
-            } catch (e) {}
-            return { embedUrl: url, thumb: 'https://placehold.co/800x450/0a1628/2dd4bf?text=ATL+Video+Demo' };
-        }
-
-        window.handleVideoUploadSubmit = async function(e) {
-            e.preventDefault();
-            if (!supabaseClient) return;
-
-            const title = document.getElementById('videoTitleInput').value.trim();
-            const rawUrl = document.getElementById('videoUrlInput').value.trim();
-            const videoFile = document.getElementById('videoFileInput').files[0];
-            const team = document.getElementById('videoTeamInput').value.trim();
-            const duration = document.getElementById('videoDurationInput').value.trim() || '03:00';
-            const description = document.getElementById('videoDescInput').value.trim();
-            const btn = document.getElementById('videoSubmitBtn');
-
-            if (!rawUrl && !videoFile) {
-                showToast('Please provide a YouTube URL or choose a video file.', 'warning');
-                return;
-            }
-
-            btn.disabled = true;
-            btn.textContent = 'Saving Video...';
-
-            try {
-                let finalVideoUrl = rawUrl;
-                let thumbnailUrl = 'https://placehold.co/800x450/0a1628/2dd4bf?text=ATL+Video+Demo';
-
-                if (videoFile) {
-                    finalVideoUrl = await uploadFileToSupabaseStorage(videoFile, 'videos');
-                } else {
-                    const parsed = parseVideoUrl(rawUrl);
-                    finalVideoUrl = parsed.embedUrl;
-                    thumbnailUrl = parsed.thumb;
-                }
-
-                const { error } = await supabaseClient.from('videos').insert([{
-                    title,
-                    team,
-                    duration,
-                    video_url: finalVideoUrl,
-                    thumbnail_url: thumbnailUrl,
-                    description
-                }]);
-
-                if (error) throw error;
-
-                closeModal('videoUploadModal');
-                await fetchAllSupabaseData();
-                showToast('Project video saved to Supabase!', 'success');
-            } catch (err) {
-                showToast(`Video save failed: ${err.message}`, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Save Video to Supabase';
-            }
-        };
-
-        window.deleteVideo = async function(videoId) {
-            if (!supabaseClient) return;
-            const { error } = await supabaseClient.from('videos').delete().eq('id', videoId);
-            if (error) {
-                showToast(`Remove failed: ${error.message}`, 'error');
-                return;
-            }
-            await fetchAllSupabaseData();
-            showToast('Video removed.', 'warning');
-        };
-
-        window.openVideoPlayer = function(videoId) {
-            const video = appState.videos.find(v => v.id === videoId);
-            if (!video) return;
-            document.getElementById('playerVideoTitle').textContent = video.title;
-            document.getElementById('playerVideoDesc').textContent = video.description || '';
-            document.getElementById('playerVideoTeam').textContent = video.team;
-
-            const container = document.getElementById('playerMediaContainer');
-            if (video.video_url.includes('youtube.com/embed/')) {
-                container.innerHTML = `<iframe class="w-full h-full" src="${video.video_url}" title="${video.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-            } else {
-                container.innerHTML = `<video class="w-full h-full" src="${video.video_url}" controls autoplay></video>`;
-            }
-            document.getElementById('videoPlayerModal').classList.remove('hidden');
-        };
-
-        window.closeVideoPlayer = function() {
-            document.getElementById('playerMediaContainer').innerHTML = '';
-            closeModal('videoPlayerModal');
-        };
-
-        // --- MEMBERS & GROUP LEADERS ---
+        // --- MEMBERS, GROUP LEADERS & ADMIN LOGIN ACCOUNT PROVISIONING ---
         window.handleAddMemberClick = function() {
-            if (!isSupabaseConnected) {
-                showToast('Please connect your Supabase database first.', 'warning');
-                openSupabaseModal();
-                return;
-            }
             if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'group_leader')) {
-                showToast('Please sign in as Admin or Group Leader to register members.', 'warning');
+                showToast('Please sign in as ATL Admin or Group Leader to add members.', 'warning');
                 openLoginModal();
                 return;
             }
             openMemberModal();
         };
 
+        window.autoSuggestMemberEmail = function() {
+            const dbId = document.getElementById('memRecordDbId').value;
+            if (dbId) return; // Don't overwrite when editing
+            const atlId = document.getElementById('memAtlIdInput').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+            const emailInput = document.getElementById('memLoginEmailInput');
+            if (atlId) {
+                emailInput.value = `${atlId}@jnvchittoor.edu.in`;
+            }
+        };
+
+        window.generateRandomMemberPassword = function() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+            let pass = 'Jnv@';
+            for (let i = 0; i < 6; i++) {
+                pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('memLoginPasswordInput').value = pass;
+        };
+
+        window.copyMemberPassword = function() {
+            const email = document.getElementById('memLoginEmailInput').value.trim();
+            const pass = document.getElementById('memLoginPasswordInput').value.trim();
+            if (!pass) return;
+            const textToCopy = `JNV Chittoor ATL Login\nEmail: ${email}\nPassword: ${pass}`;
+            const temp = document.createElement('textarea');
+            temp.value = textToCopy;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Login Email & Password copied to clipboard!', 'success');
+        };
+
+        window.toggleCredentialFields = function() {
+            const checked = document.getElementById('memCreateAuthToggle').checked;
+            const wrapper = document.getElementById('credentialInputsWrapper');
+            if (checked) {
+                wrapper.classList.remove('hidden');
+            } else {
+                wrapper.classList.add('hidden');
+            }
+        };
+
+        window.syncLeaderCheckboxWithRole = function() {
+            const role = document.getElementById('memRoleInput').value;
+            document.getElementById('memIsLeaderInput').checked = (role === 'group_leader');
+        };
+
+        window.syncRoleWithLeaderCheckbox = function() {
+            const isLeader = document.getElementById('memIsLeaderInput').checked;
+            const roleSelect = document.getElementById('memRoleInput');
+            if (isLeader && roleSelect.value === 'student') {
+                roleSelect.value = 'group_leader';
+            } else if (!isLeader && roleSelect.value === 'group_leader') {
+                roleSelect.value = 'student';
+            }
+        };
+
         window.openMemberModal = function() {
-            document.getElementById('memberModalTitle').textContent = 'Register ATL Member';
+            document.getElementById('memberModalTitle').textContent = 'Add JNV Chittoor Member & Login';
+            document.getElementById('memberModalSubtitle').textContent = 'Register innovator profile and generate portal login email & password';
             document.getElementById('memRecordDbId').value = '';
             document.getElementById('memAtlIdInput').value = '';
             document.getElementById('memGradeInput').value = '';
             document.getElementById('memNameInput').value = '';
             document.getElementById('memProjectInput').value = '';
             document.getElementById('memSkillsInput').value = '';
+            document.getElementById('memRoleInput').value = 'student';
             document.getElementById('memIsLeaderInput').checked = false;
+
+            // Show login creation section only for Admin when adding a new member
+            const credSection = document.getElementById('memberLoginCredentialsSection');
+            if (currentUser && currentUser.role === 'admin') {
+                credSection.classList.remove('hidden');
+                document.getElementById('memCreateAuthToggle').checked = true;
+                toggleCredentialFields();
+                document.getElementById('memLoginEmailInput').value = '';
+                generateRandomMemberPassword();
+                document.getElementById('memberSubmitBtn').textContent = 'Create Member & Login Account';
+            } else {
+                credSection.classList.add('hidden');
+                document.getElementById('memberSubmitBtn').textContent = 'Register Member';
+            }
+
             document.getElementById('memberModal').classList.remove('hidden');
+            lucide.createIcons();
         };
 
         window.openEditMemberModal = function(dbId) {
             const m = appState.members.find(item => item.id === dbId);
             if (!m) return;
             document.getElementById('memberModalTitle').textContent = 'Edit ATL Member';
+            document.getElementById('memberModalSubtitle').textContent = 'Update student squad, project details, or leadership status';
             document.getElementById('memRecordDbId').value = m.id;
             document.getElementById('memAtlIdInput').value = m.atl_id;
             document.getElementById('memGradeInput').value = m.class_section;
@@ -2165,7 +1842,10 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
             document.getElementById('memSquadInput').value = m.squad;
             document.getElementById('memProjectInput').value = m.project_title || '';
             document.getElementById('memSkillsInput').value = (m.skills || []).join(', ');
+            document.getElementById('memRoleInput').value = m.is_group_leader ? 'group_leader' : 'student';
             document.getElementById('memIsLeaderInput').checked = !!m.is_group_leader;
+            document.getElementById('memberLoginCredentialsSection').classList.add('hidden');
+            document.getElementById('memberSubmitBtn').textContent = 'Save Member Changes';
             document.getElementById('memberModal').classList.remove('hidden');
         };
 
@@ -2174,6 +1854,9 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
             if (!supabaseClient) return;
 
             const dbId = document.getElementById('memRecordDbId').value;
+            const selectedRole = document.getElementById('memRoleInput').value;
+            const isLeader = document.getElementById('memIsLeaderInput').checked || selectedRole === 'group_leader';
+
             const payload = {
                 atl_id: document.getElementById('memAtlIdInput').value.trim(),
                 class_section: document.getElementById('memGradeInput').value.trim(),
@@ -2181,11 +1864,13 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
                 squad: document.getElementById('memSquadInput').value,
                 project_title: document.getElementById('memProjectInput').value.trim(),
                 skills: document.getElementById('memSkillsInput').value.split(',').map(s => s.trim()).filter(Boolean),
-                is_group_leader: document.getElementById('memIsLeaderInput').checked
+                is_group_leader: isLeader
             };
 
             const btn = document.getElementById('memberSubmitBtn');
             btn.disabled = true;
+            const originalText = btn.textContent;
+            btn.textContent = 'Saving...';
 
             try {
                 if (dbId) {
@@ -2193,16 +1878,68 @@ create policy "Admins delete atl-media" on storage.objects for delete using (buc
                     if (error) throw error;
                     showToast('Member record updated!', 'success');
                 } else {
+                    // 1. If Admin enabled "Create Login", provision Supabase Auth account using a secondary non-persisting client
+                    // so the Admin's own active session is NEVER overwritten!
+                    const shouldCreateAuth = currentUser && currentUser.role === 'admin' && document.getElementById('memCreateAuthToggle').checked;
+                    let createdLoginMsg = '';
+
+                    if (shouldCreateAuth) {
+                        const loginEmail = document.getElementById('memLoginEmailInput').value.trim();
+                        const loginPassword = document.getElementById('memLoginPasswordInput').value.trim();
+
+                        if (!loginEmail || loginPassword.length < 6) {
+                            throw new Error('Please provide a valid login email and a password of at least 6 characters.');
+                        }
+
+                        const secondaryClient = window.supabase.createClient(
+                            SUPABASE_CONFIG.URL,
+                            SUPABASE_CONFIG.ANON_KEY,
+                            { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
+                        );
+
+                        const { data: signUpData, error: signUpError } = await secondaryClient.auth.signUp({
+                            email: loginEmail,
+                            password: loginPassword,
+                            options: {
+                                data: {
+                                    full_name: payload.full_name,
+                                    role: selectedRole,
+                                    squad: payload.squad,
+                                    atl_id: payload.atl_id
+                                }
+                            }
+                        });
+
+                        if (signUpError) throw signUpError;
+
+                        // Ensure profile role & squad are updated by the logged-in Admin
+                        if (signUpData?.user?.id) {
+                            await supabaseClient.from('profiles').upsert({
+                                id: signUpData.user.id,
+                                email: loginEmail,
+                                full_name: payload.full_name,
+                                role: selectedRole,
+                                squad: payload.squad
+                            });
+                        }
+
+                        createdLoginMsg = ` Login created (${loginEmail}).`;
+                    }
+
+                    // 2. Insert into public.members directory
                     const { error } = await supabaseClient.from('members').insert([payload]);
                     if (error) throw error;
-                    showToast(`${payload.full_name} registered in Supabase!`, 'success');
+
+                    showToast(`${payload.full_name} added to JNV Chittoor ATL!${createdLoginMsg}`, 'success');
                 }
+
                 closeModal('memberModal');
                 await fetchAllSupabaseData();
             } catch (err) {
-                showToast(`Save failed: ${err.message}`, 'error');
+                showToast(`Error: ${err.message}`, 'error');
             } finally {
                 btn.disabled = false;
+                btn.textContent = originalText;
             }
         };
 
