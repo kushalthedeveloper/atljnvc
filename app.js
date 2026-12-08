@@ -11,6 +11,18 @@ const db = {
     members: []
 };
 
+function usernameToAuthEmail(input) {
+    const clean = input.trim().toLowerCase();
+    if (clean.includes('@')) return clean;
+    if (clean === 'mpunith678') return 'mpunith678@gmail.com';
+    return `${clean.replace(/[^a-z0-9._-]/g, '')}@jnvchittoor.local`;
+}
+
+function getDisplayUsername(emailOrName) {
+    if (!emailOrName) return 'member';
+    return emailOrName.includes('@') ? emailOrName.split('@')[0] : emailOrName;
+}
+
 async function boot() {
     const noticeBox = document.getElementById('notices-box');
     try {
@@ -63,14 +75,14 @@ async function loadProfile() {
         profile = data || {
             id: user.id,
             email: user.email,
-            full_name: user.user_metadata?.full_name || user.email.split('@')[0],
+            full_name: user.user_metadata?.full_name || getDisplayUsername(user.email),
             role: user.user_metadata?.role || 'admin'
         };
     } catch (_e) {
         profile = {
             id: user.id,
             email: user.email,
-            full_name: user.email.split('@')[0],
+            full_name: getDisplayUsername(user.email),
             role: 'admin'
         };
     }
@@ -125,7 +137,8 @@ async function submitLogin(e) {
     const btn = document.getElementById('login-btn');
     if (!sb) return;
 
-    const email = document.getElementById('login-email').value.trim();
+    const rawUsername = document.getElementById('login-username').value.trim();
+    const email = usernameToAuthEmail(rawUsername);
     const password = document.getElementById('login-password').value;
 
     msg.classList.add('hidden');
@@ -145,7 +158,7 @@ async function submitLogin(e) {
     user = data.user;
     await loadProfile();
     closeModal('login-modal');
-    toast(`Logged in as ${profile.full_name} (${profile.role})`);
+    toast(`Welcome, ${getDisplayUsername(rawUsername)}!`);
     await refreshData();
 }
 
@@ -169,11 +182,12 @@ function updateRoleUI() {
     document.getElementById('workspace-bar')?.classList.toggle('hidden', !logged);
 
     if (logged) {
-        document.getElementById('nav-user-label').textContent = `${profile.full_name} (${role})`;
+        const displayUser = getDisplayUsername(user.email);
+        document.getElementById('nav-user-label').textContent = `${displayUser} (${role})`;
         document.getElementById('role-badge').textContent = role.replace('_', ' ');
         const hints = {
-            admin: 'Full Admin Control: Add members & passwords, edit instructor, post notices, upload photos & videos.',
-            group_leader: 'Group Leader Control: Upload photos, add project videos, and register squad members.',
+            admin: 'Full Admin Control: Add members & usernames, edit instructor, post notices, upload & delete photos/videos.',
+            group_leader: 'Group Leader Control: Upload & delete photos/videos, and register squad members.',
             student: 'Student Member Control: Upload lab & project photos.'
         };
         document.getElementById('role-hint').textContent = hints[role] || '';
@@ -217,7 +231,7 @@ function renderNotices() {
                 <p class="text-xs font-bold text-slate-900 mt-1">${esc(n.title)}</p>
                 <p class="text-[11px] text-slate-500">${esc(n.description)}</p>
             </div>
-            ${isAdmin ? `<button onclick="delRecord('notices','${n.id}')" class="text-xs text-rose-500 font-bold">✕</button>` : ''}
+            ${isAdmin ? `<button onclick="deleteNotice('${n.id}')" class="text-xs text-rose-500 font-bold">✕</button>` : ''}
         </div>
     `).join('');
 }
@@ -235,7 +249,7 @@ function setPhotoFilter(cat, btn) {
 
 function renderPhotos() {
     const grid = document.getElementById('photos-grid');
-    const isAdmin = profile?.role === 'admin';
+    const canDelete = profile?.role === 'admin' || profile?.role === 'group_leader';
     const items = photoFilter === 'All' ? db.photos : db.photos.filter(p => p.category === photoFilter);
 
     if (!items.length) {
@@ -248,14 +262,17 @@ function renderPhotos() {
             <div onclick="viewPhoto('${p.id}')" class="relative h-52 bg-slate-900 cursor-pointer overflow-hidden">
                 <img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
                 <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 text-white">${esc(p.category)}</span>
-                ${isAdmin ? `<button onclick="event.stopPropagation(); delRecord('photos','${p.id}')" class="absolute top-3 right-3 bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Delete</button>` : ''}
+                ${canDelete ? `<button onclick="event.stopPropagation(); deletePhoto('${p.id}')" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Delete</button>` : ''}
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between">
                 <div>
                     <h3 class="font-bold text-slate-900 text-sm">${esc(p.title)}</h3>
                     <p class="text-xs text-slate-500 mt-1">${esc(p.description || '')}</p>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-3 pt-2 border-t border-slate-100">By ${esc(p.uploaded_by || 'ATL Member')}</p>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mt-3 pt-2 border-t border-slate-100">
+                    <span>By ${esc(p.uploaded_by || 'ATL Member')}</span>
+                    ${canDelete ? `<button onclick="deletePhoto('${p.id}')" class="text-rose-600 font-bold hover:underline">Delete</button>` : ''}
+                </div>
             </div>
         </div>
     `).join('');
@@ -263,7 +280,7 @@ function renderPhotos() {
 
 function renderVideos() {
     const grid = document.getElementById('videos-grid');
-    const canDel = profile?.role === 'admin' || profile?.role === 'group_leader';
+    const canDelete = profile?.role === 'admin' || profile?.role === 'group_leader';
 
     if (!db.videos.length) {
         grid.innerHTML = '<div class="col-span-full py-12 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-xs text-slate-500">No project videos added yet.</div>';
@@ -277,12 +294,15 @@ function renderVideos() {
             <div onclick="viewVideo('${v.id}')" class="relative h-48 bg-slate-900 cursor-pointer flex items-center justify-center group">
                 <img src="${esc(thumb)}" class="w-full h-full object-cover opacity-80">
                 <div class="absolute w-12 h-12 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-lg group-hover:scale-110 transition">▶</div>
-                ${canDel ? `<button onclick="event.stopPropagation(); delRecord('videos','${v.id}')" class="absolute top-3 right-3 bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Delete</button>` : ''}
+                ${canDelete ? `<button onclick="event.stopPropagation(); deleteVideo('${v.id}')" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Delete</button>` : ''}
             </div>
-            <div class="p-4">
-                <span class="text-[10px] font-extrabold uppercase text-indigo-600">${esc(v.team)}</span>
-                <h3 class="font-bold text-slate-900 text-sm mt-0.5">${esc(v.title)}</h3>
-                <p class="text-xs text-slate-500 mt-1">${esc(v.description || '')}</p>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase text-indigo-600">${esc(v.team)}</span>
+                    <h3 class="font-bold text-slate-900 text-sm mt-0.5">${esc(v.title)}</h3>
+                    <p class="text-xs text-slate-500 mt-1">${esc(v.description || '')}</p>
+                </div>
+                ${canDelete ? `<div class="mt-3 pt-2 border-t border-slate-100 text-right"><button onclick="deleteVideo('${v.id}')" class="text-[11px] text-rose-600 font-bold hover:underline">Delete Video</button></div>` : ''}
             </div>
         </div>`;
     }).join('');
@@ -357,11 +377,64 @@ function renderMembers() {
             <td class="py-3 px-4 text-xs font-semibold text-slate-700">${esc(m.squad)}</td>
             <td class="py-3 px-4 text-xs text-teal-700 font-medium">${esc(m.project_title || '—')}</td>
             <td class="py-3 px-4 text-xs text-slate-600">${(m.skills || []).join(', ')}</td>
-            ${canEdit ? `<td class="py-3 px-4 text-right"><button onclick="delRecord('members','${m.id}')" class="text-xs font-bold text-rose-600">Remove</button></td>` : ''}
+            ${canEdit ? `<td class="py-3 px-4 text-right"><button onclick="deleteMember('${m.id}')" class="text-xs font-bold text-rose-600 hover:underline">Remove</button></td>` : ''}
         </tr>
     `).join('');
 }
 
+// ==================== DELETE HANDLERS (DB + STORAGE) ====================
+function extractStoragePath(publicUrl) {
+    if (!publicUrl) return null;
+    const marker = `/object/public/${window.ATL_CONFIG.BUCKET}/`;
+    const idx = publicUrl.indexOf(marker);
+    if (idx === -1) return null;
+    return decodeURIComponent(publicUrl.slice(idx + marker.length));
+}
+
+async function deletePhoto(id) {
+    if (!confirm('Delete this photo permanently?')) return;
+    const item = db.photos.find(p => p.id === id);
+    const { error } = await sb.from('photos').delete().eq('id', id);
+    if (error) return toast('Delete failed: ' + error.message);
+
+    const storagePath = extractStoragePath(item?.image_url);
+    if (storagePath) {
+        await sb.storage.from(window.ATL_CONFIG.BUCKET).remove([storagePath]);
+    }
+    toast('Photo deleted.');
+    await refreshData();
+}
+
+async function deleteVideo(id) {
+    if (!confirm('Delete this video permanently?')) return;
+    const item = db.videos.find(v => v.id === id);
+    const { error } = await sb.from('videos').delete().eq('id', id);
+    if (error) return toast('Delete failed: ' + error.message);
+
+    const storagePath = extractStoragePath(item?.video_url);
+    if (storagePath) {
+        await sb.storage.from(window.ATL_CONFIG.BUCKET).remove([storagePath]);
+    }
+    toast('Video deleted.');
+    await refreshData();
+}
+
+async function deleteNotice(id) {
+    const { error } = await sb.from('notices').delete().eq('id', id);
+    if (error) return toast('Delete failed: ' + error.message);
+    toast('Notice deleted.');
+    await refreshData();
+}
+
+async function deleteMember(id) {
+    if (!confirm('Remove this member from the ATL directory?')) return;
+    const { error } = await sb.from('members').delete().eq('id', id);
+    if (error) return toast('Remove failed: ' + error.message);
+    toast('Member removed.');
+    await refreshData();
+}
+
+// ==================== UPLOAD & CREATE HANDLERS ====================
 function triggerPhotoUpload() {
     if (!user) {
         toast('Please log in first to upload a photo.');
@@ -390,7 +463,7 @@ function openInstructorModal() {
 function openMemberModal() {
     const nextNum = String(db.members.length + 1).padStart(2, '0');
     document.getElementById('m-id').value = `JNVC-ATL-${nextNum}`;
-    document.getElementById('m-email').value = `jnvc.atl${nextNum}@jnvchittoor.edu.in`;
+    document.getElementById('m-username').value = `jnvc_atl${nextNum}`;
     genPass();
     document.getElementById('provision-box').classList.toggle('hidden', profile?.role !== 'admin');
     document.getElementById('member-modal').classList.remove('hidden');
@@ -423,7 +496,7 @@ async function submitPhoto(e) {
             category: document.getElementById('p-cat').value,
             image_url: url,
             description: document.getElementById('p-desc').value.trim(),
-            uploaded_by: profile?.full_name || user.email
+            uploaded_by: profile?.full_name || getDisplayUsername(user.email)
         }]);
         if (error) throw error;
         closeModal('photo-modal');
@@ -485,7 +558,10 @@ async function submitMember(e) {
         if (error) throw error;
 
         if (profile?.role === 'admin' && document.getElementById('m-make-login').checked) {
-            const email = document.getElementById('m-email').value.trim();
+            const rawUsername = document.getElementById('m-username').value.trim();
+            if (!rawUsername) throw new Error('Please enter a username.');
+
+            const email = usernameToAuthEmail(rawUsername);
             const password = document.getElementById('m-pass').value;
             const role = isLeader ? 'group_leader' : document.getElementById('m-role').value;
 
@@ -502,7 +578,7 @@ async function submitMember(e) {
             if (authErr) throw new Error('Member added, but login failed: ' + authErr.message);
 
             closeModal('member-modal');
-            alert(`Login Created!\n\nName: ${payload.full_name}\nEmail: ${email}\nPassword: ${password}\nRole: ${role}`);
+            alert(`Member Login Created!\n\nName: ${payload.full_name}\nUsername: ${rawUsername}\nPassword: ${password}\nRole: ${role}`);
             await refreshData();
             return;
         }
@@ -549,13 +625,7 @@ async function submitNotice(e) {
     await refreshData();
 }
 
-async function delRecord(table, id) {
-    const { error } = await sb.from(table).delete().eq('id', id);
-    if (error) return toast(error.message);
-    toast('Deleted.');
-    await refreshData();
-}
-
+// ==================== MEDIA VIEWER & HELPERS ====================
 function viewPhoto(id) {
     const p = db.photos.find(x => x.id === id);
     if (!p) return;
@@ -619,7 +689,7 @@ function toast(msg) {
 }
 
 function esc(s) {
-    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
 }
 
 if (document.readyState === 'loading') {
