@@ -3,1797 +3,431 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atal Tinkering Lab (ATL) | PM SHRI JNV Chittoor</title>
+    <title>ATL Portal | PM SHRI JNV Chittoor</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="./supabase-config.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        atl: {
-                            navy: '#0B192C',
-                            blue: '#1E3E62',
-                            teal: '#0D9488',
-                            amber: '#F59E0B',
-                            surface: '#F8FAFC'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .glass-nav {
-            background: rgba(11, 25, 44, 0.94);
-            backdrop-filter: blur(12px);
-        }
-        .card-hover {
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px -8px rgba(11, 25, 44, 0.14);
-        }
-        .circuit-bg {
-            background-color: #0B192C;
-            background-image: radial-gradient(rgba(13, 148, 136, 0.2) 1px, transparent 1px),
-                              radial-gradient(rgba(245, 158, 11, 0.14) 1px, #0B192C 1px);
-            background-size: 36px 36px;
-            background-position: 0 0, 18px 18px;
-        }
-    </style>
+    <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="bg-atl-surface text-slate-800 antialiased selection:bg-teal-500 selection:text-white">
+<body class="antialiased">
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 glass-nav border-b border-slate-800 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Brand -->
-                <a href="#home" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-teal-500/20">
-                        <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-display font-bold text-lg tracking-tight text-white">ATAL TINKERING LAB</span>
-                            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">AIM • NITI AAYOG</span>
-                        </div>
-                        <p class="text-[11px] text-slate-400 leading-none">PM SHRI JNV Chittoor • Innovation Workspace</p>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
-                    <a href="#home" class="hover:text-teal-400 transition">Home</a>
-                    <a href="#equipment" class="hover:text-teal-400 transition">Lab & Equipment</a>
-                    <a href="#photos" class="hover:text-teal-400 transition">Photo Gallery</a>
-                    <a href="#videos" class="hover:text-teal-400 transition">Video Gallery</a>
-                    <a href="#team" class="hover:text-teal-400 transition">ATL Team</a>
-                </nav>
-
-                <!-- Auth / Role Status Controls -->
-                <div class="flex items-center gap-2.5">
-                    <div id="user-badge" class="hidden items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-lg">
-                        <span id="role-dot" class="w-2 h-2 rounded-full bg-teal-400"></span>
-                        <div class="text-left">
-                            <p id="logged-user-name" class="text-xs font-semibold text-white leading-none"></p>
-                            <p id="logged-user-role" class="text-[10px] text-teal-400 uppercase tracking-wider font-bold mt-0.5"></p>
-                        </div>
-                    </div>
-
-                    <button id="login-btn" onclick="openLoginModal()" class="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition shadow-md shadow-teal-500/20">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
-                        <span>Portal Login</span>
-                    </button>
-
-                    <button id="logout-btn" onclick="logoutUser()" class="hidden items-center gap-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-medium text-xs px-3 py-2 rounded-lg transition">
-                        Logout
-                    </button>
-
-                    <!-- Mobile Menu Toggle -->
-                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    </button>
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-700 text-white font-extrabold flex items-center justify-center shadow-sm">
+                    ATL
                 </div>
-            </div>
+                <div>
+                    <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-none">PM SHRI JNV Chittoor</h1>
+                    <p class="text-[11px] font-medium text-teal-700 mt-0.5">Atal Tinkering Lab • NITI Aayog</p>
+                </div>
+            </a>
 
-            <!-- Mobile Drawer -->
-            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800 space-y-2 text-sm text-slate-300">
-                <a href="#home" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-teal-400">Home</a>
-                <a href="#equipment" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-teal-400">Lab & Equipment</a>
-                <a href="#photos" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-teal-400">Photo Gallery</a>
-                <a href="#videos" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-teal-400">Video Gallery</a>
-                <a href="#team" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-teal-400">ATL Team</a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                <a href="#home" class="hover:text-teal-700 transition">Home</a>
+                <a href="#photos" class="hover:text-teal-700 transition">Photos</a>
+                <a href="#videos" class="hover:text-teal-700 transition">Videos</a>
+                <a href="#team" class="hover:text-teal-700 transition">Instructor & Team</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <div id="user-pill" class="hidden items-center gap-2 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+                    <span id="nav-user-label" class="text-xs font-bold text-teal-900"></span>
+                </div>
+
+                <button id="open-login-btn" onclick="openLoginModal()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
+                    Login
+                </button>
+
+                <button id="logout-btn" onclick="logoutUser()" class="hidden bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                    Logout
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Role-Based Active Control Bar (Visible when logged in) -->
-    <div id="role-control-bar" class="hidden bg-slate-900 border-b border-teal-500/30 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2 text-xs sm:text-sm">
-                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30 font-semibold" id="active-role-pill">Authenticated Session</span>
-                <span class="text-slate-300" id="role-permission-desc">You have active portal permissions.</span>
+    <!-- Active Role Action Bar (Shows after Login) -->
+    <div id="workspace-bar" class="hidden bg-slate-900 text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs">
+                <span id="role-badge" class="px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 font-extrabold uppercase"></span>
+                <span id="role-hint" class="text-slate-300"></span>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openPhotoUploadModal()" class="inline-flex items-center gap-1.5 bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                    Upload Photo
+            <div class="flex flex-wrap gap-2">
+                <button onclick="openPhotoModal()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                    + Upload Photo
                 </button>
-                <button id="btn-add-video" onclick="openVideoUploadModal()" class="hidden inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                <button id="act-video" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Add Video
                 </button>
-                <button id="btn-add-member" onclick="openMemberModal()" class="hidden inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                    + Add Member & Login
+                <button id="act-member" onclick="openMemberModal()" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                    + Add Member & Password
                 </button>
-                <button id="btn-edit-instructor" onclick="openInstructorModal()" class="hidden inline-flex items-center gap-1.5 bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                    Edit ATL In-Charge
+                <button id="act-instructor" onclick="openInstructorModal()" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                    Edit Instructor
                 </button>
-                <button id="btn-manage-users" onclick="openManageUsersModal()" class="hidden inline-flex items-center gap-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                    Manage Logins
+                <button id="act-notice" onclick="openNoticeModal()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                    + Post Notice
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Hero Section -->
-    <section id="home" class="circuit-bg text-white relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-xs font-semibold tracking-wide">
-                        <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                        PM SHRI SCHOOL JAWAHAR NAVODAYA VIDYALAYA, CHITTOOR
-                    </div>
-                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-                        Ideate. Prototype. <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-emerald-300 to-amber-300">Tinker the Future.</span>
-                    </h1>
-                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-                        Welcome to the official Atal Tinkering Lab (ATL) portal of <strong>PM SHRI JNV Chittoor, Andhra Pradesh</strong>—a dedicated makerspace fostering curiosity, robotics, IoT, 3D rapid prototyping, and design thinking among young innovators.
-                    </p>
-                    <div class="flex flex-wrap gap-3 pt-2">
-                        <a href="#photos" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm px-6 py-3 rounded-xl transition shadow-lg shadow-teal-500/25">
-                            Explore Lab Gallery
-                        </a>
-                        <a href="#team" class="bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm px-6 py-3 rounded-xl transition">
-                            Meet ATL Squad & Mentors
-                        </a>
-                        <button onclick="openLoginModal()" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 font-semibold text-sm px-5 py-3 rounded-xl transition">
-                            Member & Admin Login
-                        </button>
-                    </div>
+    <!-- Hero Banner -->
+    <section id="home" class="hero-gradient text-white py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-teal-200 border border-white/15">
+                    Innovation Hub • Chittoor, Andhra Pradesh
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    Where Young Minds Build Real-World Prototypes.
+                </h2>
+                <p class="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
+                    Explore student robotics, IoT automation, 3D printing, and hackathon projects at PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="#photos" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition">
+                        View Lab Gallery
+                    </a>
+                    <button onclick="openLoginModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm px-6 py-3 rounded-xl transition">
+                        Student / Leader / Admin Login
+                    </button>
                 </div>
+            </div>
 
-                <!-- Live Notice & Quick Metrics Card -->
-                <div class="lg:col-span-5">
-                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-6 shadow-2xl backdrop-blur">
-                        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                                <h2 class="font-display font-bold text-base tracking-wide text-white">ATL JNV Chittoor Notice Board</h2>
-                            </div>
-                            <button id="btn-add-notice" onclick="openNoticeModal()" class="hidden text-xs bg-teal-500/20 text-teal-300 border border-teal-500/30 px-2.5 py-1 rounded-md hover:bg-teal-500/30">
-                                + Post Notice
-                            </button>
-                        </div>
-
-                        <div id="notice-list" class="divide-y divide-slate-800 my-2 max-h-60 overflow-y-auto pr-1">
-                            <div class="py-8 text-center text-xs text-slate-400">
-                                Loading announcements...
-                            </div>
-                        </div>
-
-                        <!-- Dynamic Live Metrics -->
-                        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800 text-center">
-                            <div class="bg-slate-800/70 rounded-xl p-3">
-                                <p id="stat-members" class="font-display text-2xl font-bold text-teal-400">0</p>
-                                <p class="text-[11px] text-slate-400 mt-0.5">ATL Members</p>
-                            </div>
-                            <div class="bg-slate-800/70 rounded-xl p-3">
-                                <p id="stat-photos" class="font-display text-2xl font-bold text-amber-400">0</p>
-                                <p class="text-[11px] text-slate-400 mt-0.5">Lab Photos</p>
-                            </div>
-                            <div class="bg-slate-800/70 rounded-xl p-3">
-                                <p id="stat-videos" class="font-display text-2xl font-bold text-indigo-400">0</p>
-                                <p class="text-[11px] text-slate-400 mt-0.5">Project Demos</p>
-                            </div>
-                        </div>
+            <!-- Notice Board & Live Counters -->
+            <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 shadow-xl">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <h3 class="font-extrabold text-slate-900 text-base">ATL Notice Board</h3>
+                    <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Live Updates</span>
+                </div>
+                <div id="notices-box" class="divide-y divide-slate-100 my-2 max-h-52 overflow-y-auto">
+                    <p class="py-6 text-center text-xs text-slate-400">Connecting to ATL database...</p>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-100 text-center">
+                    <div class="bg-slate-50 rounded-xl p-2.5">
+                        <p id="count-members" class="text-xl font-extrabold text-teal-700">0</p>
+                        <p class="text-[11px] text-slate-500 font-medium">Members</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-2.5">
+                        <p id="count-photos" class="text-xl font-extrabold text-amber-600">0</p>
+                        <p class="text-[11px] text-slate-500 font-medium">Photos</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-2.5">
+                        <p id="count-videos" class="text-xl font-extrabold text-indigo-600">0</p>
+                        <p class="text-[11px] text-slate-500 font-medium">Videos</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ATL Equipment & Focus Areas -->
-    <section id="equipment" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+    <!-- Photo Gallery -->
+    <section id="photos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-teal-600">NITI Aayog Standard Packages</span>
-                <h2 class="font-display text-3xl font-bold text-slate-900 mt-1">ATL Lab Infrastructure & Zones</h2>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ATL Photo Gallery</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Snapshots of workshops, hardware builds, and exhibitions.</p>
             </div>
-            <p class="text-sm text-slate-600 max-w-md">Equipped with industry-grade microcontrollers, rapid prototyping machines, sensors, and precision fabrication tools for JNV Chittoor students.</p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
-                <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap gap-1 bg-slate-200/70 p-1 rounded-xl">
+                    <button onclick="setPhotoFilter('All', this)" class="filter-pill active px-3 py-1.5 rounded-lg text-xs font-bold">All</button>
+                    <button onclick="setPhotoFilter('Robotics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Robotics</button>
+                    <button onclick="setPhotoFilter('3D Printing', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">3D Printing</button>
+                    <button onclick="setPhotoFilter('IoT & Electronics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">IoT</button>
+                    <button onclick="setPhotoFilter('Hackathons', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Events</button>
                 </div>
-                <h3 class="font-display font-bold text-lg text-slate-900">Electronics & IoT</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Arduino Uno/Mega/Nano, ESP32, Raspberry Pi 4, NodeMCU, LoRa modules, and 40+ environmental & biometric sensor kits.</p>
-            </div>
-
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
-                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
-                </div>
-                <h3 class="font-display font-bold text-lg text-slate-900">3D Rapid Prototyping</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Dual-extruder FDM 3D Printers, PLA/ABS/PETG filaments, 3D modeling with Tinkercad & Fusion 360, and 3D Pens.</p>
-            </div>
-
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
-                <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                </div>
-                <h3 class="font-display font-bold text-lg text-slate-900">Robotics & Drones</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Quadcopter drone chassis, brushless motors, ESCs, servo actuators, LiPo battery stations, and autonomous rover kits.</p>
-            </div>
-
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
-                <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/></svg>
-                </div>
-                <h3 class="font-display font-bold text-lg text-slate-900">Mechanical & Safety</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Digital soldering stations, Dremel rotary tools, bench drill press, hot glue guns, digital multimeters, and PPE safety gear.</p>
+                <button onclick="triggerPhotoUpload()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                    + Upload Photo
+                </button>
             </div>
         </div>
+        <div id="photos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- Photo Gallery Section with Upload System -->
-    <section id="photos" class="py-16 bg-white border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+    <!-- Video Gallery -->
+    <section id="videos" class="py-16 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between mb-8">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Innovation in Action</span>
-                    <h2 class="font-display text-3xl font-bold text-slate-900 mt-1">ATL Photo Gallery</h2>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ATL Video Gallery</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Working prototype demonstrations by JNV Chittoor innovators.</p>
                 </div>
-
-                <div class="flex flex-wrap items-center gap-2">
-                    <!-- Category Filters -->
-                    <div id="photo-filters" class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl">
-                        <button onclick="filterPhotos('All')" class="photo-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">All</button>
-                        <button onclick="filterPhotos('Robotics')" class="photo-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Robotics</button>
-                        <button onclick="filterPhotos('3D Printing')" class="photo-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">3D Printing</button>
-                        <button onclick="filterPhotos('IoT & Electronics')" class="photo-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">IoT & Electronics</button>
-                        <button onclick="filterPhotos('Hackathons')" class="photo-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Hackathons</button>
-                    </div>
-
-                    <!-- Upload Button -->
-                    <button onclick="handleUploadClick()" class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                        Upload Lab Photo
-                    </button>
-                </div>
+                <button id="sec-video-btn" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+                    + Add Video
+                </button>
             </div>
-
-            <!-- Photo Grid -->
-            <div id="photo-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Populated dynamically from Supabase -->
-            </div>
+            <div id="videos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
-    <!-- Video Gallery Section -->
-    <section id="videos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Prototypes & Tutorials</span>
-                <h2 class="font-display text-3xl font-bold text-slate-900 mt-1">ATL Video Gallery</h2>
+    <!-- ATL Instructor, Group Leaders & Members -->
+    <section id="team" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <!-- Instructor -->
+        <div>
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-2xl font-extrabold text-slate-900">ATL In-Charge & Instructor</h2>
+                <button id="sec-inst-btn" onclick="openInstructorModal()" class="hidden bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl">
+                    Edit Details
+                </button>
             </div>
-            <button id="section-add-video-btn" onclick="openVideoUploadModal()" class="hidden inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                Add Project Video
-            </button>
+            <div id="instructor-box"></div>
         </div>
 
-        <div id="video-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Populated dynamically from Supabase -->
+        <!-- Group Leaders -->
+        <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-5">Student Group Leaders</h2>
+            <div id="leaders-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
         </div>
-    </section>
 
-    <!-- ATL Team Directory: Instructor, Group Leaders & Student Members -->
-    <section id="team" class="py-16 bg-slate-100 border-t border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-
-            <!-- 1. ATL Instructor / In-Charge Card -->
-            <div>
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Faculty Leadership</span>
-                        <h2 class="font-display text-3xl font-bold text-slate-900 mt-1">ATL In-Charge & Instructor</h2>
-                    </div>
-                    <button id="card-edit-instructor-btn" onclick="openInstructorModal()" class="hidden inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
-                        Edit Instructor Details
-                    </button>
-                </div>
-
-                <div id="instructor-container">
-                    <!-- Populated dynamically from Supabase -->
-                </div>
-            </div>
-
-            <!-- 2. Group Leaders (Squad Captains) -->
-            <div>
-                <div class="flex items-center justify-between mb-6">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Student Leadership</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">ATL Student Group Leaders (Squad Captains)</h2>
-                    </div>
-                    <span class="hidden sm:inline-block text-xs font-medium text-slate-500">1 Captain per Innovation Squad</span>
-                </div>
-
-                <div id="group-leaders-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <!-- Populated dynamically from Supabase -->
-                </div>
-            </div>
-
-            <!-- 3. All ATL Members Directory -->
-            <div>
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Student Innovators Roster</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Registered ATL Student Members</h2>
-                        <p class="text-xs text-slate-500 mt-1">Search by student name, ATL ID, technical skill, or filter by assigned innovation squad.</p>
-                    </div>
-
-                    <button id="dir-add-member-btn" onclick="openMemberModal()" class="hidden inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition self-start md:self-auto">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
-                        Add Member & Login
-                    </button>
-                </div>
-
-                <!-- Search & Filter Bar -->
-                <div class="bg-white p-4 rounded-2xl border border-slate-200 mb-6 flex flex-col sm:flex-row gap-3">
-                    <div class="relative flex-1">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                        <input type="text" id="member-search" oninput="renderMembers()" placeholder="Search by Name, ATL ID, Project Title, or Skill..." class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    </div>
-                    <select id="member-squad-filter" onchange="renderMembers()" class="px-4 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-                        <option value="All">All Innovation Squads</option>
+        <!-- Members Directory -->
+        <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <h2 class="text-2xl font-extrabold text-slate-900">All ATL Student Members</h2>
+                <div class="flex flex-wrap gap-2">
+                    <input type="text" id="search-input" oninput="renderMembers()" placeholder="Search name, ID, skill..." class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600">
+                    <select id="squad-select" onchange="renderMembers()" class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl">
+                        <option value="All">All Squads</option>
                         <option value="Robotics & Automation">Robotics & Automation</option>
                         <option value="IoT & Smart Systems">IoT & Smart Systems</option>
                         <option value="3D Design & Fabrication">3D Design & Fabrication</option>
                         <option value="AeroDrone & Space Tech">AeroDrone & Space Tech</option>
                     </select>
                 </div>
-
-                <!-- Responsive Members Table -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider">
-                                    <th class="py-3.5 px-4 font-semibold">ATL ID</th>
-                                    <th class="py-3.5 px-4 font-semibold">Student Name</th>
-                                    <th class="py-3.5 px-4 font-semibold">Class / Sec</th>
-                                    <th class="py-3.5 px-4 font-semibold">Assigned Squad</th>
-                                    <th class="py-3.5 px-4 font-semibold">Role / Project</th>
-                                    <th class="py-3.5 px-4 font-semibold">Core Skills</th>
-                                    <th id="member-actions-th" class="hidden py-3.5 px-4 font-semibold text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="members-table-body" class="divide-y divide-slate-100 text-sm">
-                                <!-- Populated dynamically from Supabase -->
-                            </tbody>
-                        </table>
-                    </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-slate-900 text-white text-xs uppercase">
+                            <tr>
+                                <th class="py-3.5 px-4">ATL ID</th>
+                                <th class="py-3.5 px-4">Name</th>
+                                <th class="py-3.5 px-4">Class</th>
+                                <th class="py-3.5 px-4">Squad</th>
+                                <th class="py-3.5 px-4">Project</th>
+                                <th class="py-3.5 px-4">Skills</th>
+                                <th id="th-actions" class="hidden py-3.5 px-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="members-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-teal-400 font-bold text-sm">ATL</div>
-                <div>
-                    <p class="text-sm font-semibold text-white">ATAL TINKERING LAB • PM SHRI JNV CHITTOOR</p>
-                    <p class="text-xs text-slate-500">Jawahar Navodaya Vidyalaya, Chittoor, Andhra Pradesh • Supported by AIM, NITI Aayog</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-5 text-xs">
-                <a href="#home" class="hover:text-white transition">Home</a>
-                <a href="#equipment" class="hover:text-white transition">Lab Equipment</a>
-                <a href="#photos" class="hover:text-white transition">Photo Gallery</a>
-                <a href="#videos" class="hover:text-white transition">Video Gallery</a>
-                <a href="#team" class="hover:text-white transition">ATL Directory</a>
-            </div>
-        </div>
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs">
+        <p class="font-bold text-white">Atal Tinkering Lab • PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor</p>
+        <p class="mt-1">Supported by Atal Innovation Mission (AIM), NITI Aayog</p>
     </footer>
 
-    <!-- ==================== MODALS ==================== -->
-
-    <!-- 1. Role-Based Login Modal -->
+    <!-- ==================== LOGIN MODAL (Student / Group Leader / Admin Tabs) ==================== -->
     <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
-            <div class="bg-slate-900 p-6 text-white flex items-center justify-between">
-                <div>
-                    <h3 class="font-display text-xl font-bold">PM SHRI JNV Chittoor ATL</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">Sign in with your Admin, Group Leader, or Student credentials</p>
-                </div>
-                <button onclick="closeModal('login-modal')" class="text-slate-400 hover:text-white">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <form onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Portal Login Email / ID</label>
-                    <input type="email" id="login-email" required placeholder="e.g. student@jnvchittoor.edu.in" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500">
-                </div>
-
-                <div id="login-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-lg"></div>
-
-                <button type="submit" id="login-submit-btn" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm py-3 rounded-xl transition shadow-md">
-                    Sign In to ATL Portal
-                </button>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600 leading-relaxed">
-                    <strong>Note for JNV Chittoor Students:</strong> Login IDs and passwords are issued exclusively by the ATL In-Charge / Admin. Contact your ATL Instructor if you need your login credentials.
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 2. Photo Upload Modal -->
-    <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
-            <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
-                <h3 class="font-display text-lg font-bold">Upload Lab / Project Photo</h3>
-                <button onclick="closeModal('photo-modal')" class="text-slate-400 hover:text-white">✕</button>
-            </div>
-            <form onsubmit="handlePhotoUpload(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Photo Title *</label>
-                    <input type="text" id="photo-title" required placeholder="e.g. Autonomous Line Follower Testing" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
-                        <select id="photo-category" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
-                            <option value="Robotics">Robotics</option>
-                            <option value="3D Printing">3D Printing</option>
-                            <option value="IoT & Electronics">IoT & Electronics</option>
-                            <option value="Hackathons">Hackathons</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Uploaded By</label>
-                        <input type="text" id="photo-author" readonly class="w-full px-3 py-2 text-sm border border-slate-200 bg-slate-50 rounded-xl text-slate-600">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Choose Image File (Uploads to Cloud Storage)</label>
-                    <input type="file" id="photo-file" accept="image/*" onchange="previewSelectedImage(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Or Paste Direct Image URL (Optional)</label>
-                    <input type="url" id="photo-url" placeholder="https://..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-
-                <div id="photo-preview-box" class="hidden">
-                    <img id="photo-preview-img" src="" alt="Preview" class="w-full h-40 object-cover rounded-xl border border-slate-200">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Brief Caption</label>
-                    <textarea id="photo-desc" rows="2" placeholder="Describe the prototype, experiment, or event..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
-                </div>
-
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('photo-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
-                    <button type="submit" id="photo-submit-btn" class="px-5 py-2 text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white rounded-xl">Publish to Gallery</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 3. Lightbox Image Viewer Modal -->
-    <div id="lightbox-modal" onclick="closeModal('lightbox-modal')" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
-        <div onclick="event.stopPropagation()" class="max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
-            <img id="lightbox-img" src="" alt="" class="w-full max-h-[70vh] object-contain bg-black">
-            <div class="p-5 text-white flex items-start justify-between gap-4">
-                <div>
-                    <span id="lightbox-cat" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300"></span>
-                    <h3 id="lightbox-title" class="font-display text-xl font-bold mt-1.5"></h3>
-                    <p id="lightbox-desc" class="text-xs text-slate-300 mt-1"></p>
-                    <p id="lightbox-meta" class="text-[11px] text-slate-400 mt-2"></p>
-                </div>
-                <button onclick="closeModal('lightbox-modal')" class="bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 4. Video Player Modal -->
-    <div id="video-player-modal" onclick="closeVideoPlayer()" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
-        <div onclick="event.stopPropagation()" class="max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
-            <div class="aspect-video bg-black">
-                <iframe id="video-iframe" class="w-full h-full hidden" src="" title="ATL Project Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                <video id="video-native-player" class="w-full h-full hidden" controls></video>
-            </div>
-            <div class="p-5 text-white flex items-center justify-between gap-4">
-                <div>
-                    <h3 id="video-modal-title" class="font-display text-lg font-bold"></h3>
-                    <p id="video-modal-desc" class="text-xs text-slate-300 mt-1"></p>
-                </div>
-                <button onclick="closeVideoPlayer()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-xs font-semibold">Close Player</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 5. Add Video Modal -->
-    <div id="video-upload-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
-            <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
-                <h3 class="font-display text-lg font-bold">Add Project Demo Video</h3>
-                <button onclick="closeModal('video-upload-modal')" class="text-slate-400 hover:text-white">✕</button>
-            </div>
-            <form onsubmit="handleVideoUpload(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Video Title *</label>
-                    <input type="text" id="vid-title" required placeholder="e.g. Smart Irrigation System Prototype Demo" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Team / Squad *</label>
-                        <input type="text" id="vid-team" required placeholder="e.g. IoT Squad" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Duration</label>
-                        <input type="text" id="vid-duration" value="03:30" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Upload Video File (MP4/WebM) OR Paste YouTube URL</label>
-                    <input type="file" id="vid-file" accept="video/*" class="w-full text-xs text-slate-600 mb-2 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700">
-                    <input type="url" id="vid-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Description</label>
-                    <textarea id="vid-desc" rows="2" placeholder="Explain how the prototype works..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('video-upload-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 rounded-xl">Cancel</button>
-                    <button type="submit" id="vid-submit-btn" class="px-5 py-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl">Add Video</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 6. Add / Edit ATL Member & Create Portal Login Modal -->
-    <div id="member-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl my-8">
-            <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
-                <div>
-                    <h3 id="member-modal-title" class="font-display text-lg font-bold">Add ATL Member & Login Credentials</h3>
-                    <p class="text-[11px] text-slate-400">Register student in directory and optionally create their portal login</p>
-                </div>
-                <button onclick="closeModal('member-modal')" class="text-slate-400 hover:text-white">✕</button>
-            </div>
-            <form onsubmit="handleMemberSave(event)" class="p-6 space-y-4">
-                <input type="hidden" id="mem-edit-id">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">ATL Member ID *</label>
-                        <input type="text" id="mem-atl-id" required placeholder="e.g. JNVC-ATL-01" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Class & Section *</label>
-                        <input type="text" id="mem-class" required placeholder="e.g. Class 11 - MPC" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Student Full Name *</label>
-                    <input type="text" id="mem-name" required placeholder="Full Name" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Assigned Squad *</label>
-                        <select id="mem-squad" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
-                            <option value="Robotics & Automation">Robotics & Automation</option>
-                            <option value="IoT & Smart Systems">IoT & Smart Systems</option>
-                            <option value="3D Design & Fabrication">3D Design & Fabrication</option>
-                            <option value="AeroDrone & Space Tech">AeroDrone & Space Tech</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Active Project Title</label>
-                        <input type="text" id="mem-project" placeholder="e.g. Smart Agri Rover" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Core Technical Skills (comma-separated)</label>
-                    <input type="text" id="mem-skills" placeholder="e.g. Arduino, Python, ESP32, Fusion 360" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-amber-50 p-3 rounded-xl border border-amber-200 cursor-pointer">
-                    <input type="checkbox" id="mem-is-leader" class="rounded text-teal-600 focus:ring-teal-500">
-                    <span>Designate as Squad Group Leader (Highlights in Group Leaders section)</span>
-                </label>
-
-                <!-- Admin Portal Login Creation Box -->
-                <div id="admin-account-provision-box" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-                    <label class="flex items-center justify-between cursor-pointer">
-                        <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-                            Create Portal Login & Password for this Member
-                        </span>
-                        <input type="checkbox" id="mem-create-login" checked onchange="toggleProvisionFields()" class="rounded text-teal-600 focus:ring-teal-500">
-                    </label>
-
-                    <div id="provision-fields" class="space-y-3 pt-1">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Portal Login Email *</label>
-                                <input type="email" id="mem-login-email" placeholder="e.g. jnvc.atl01@jnvchittoor.edu.in" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Login Role *</label>
-                                <select id="mem-login-role" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
-                                    <option value="student">Student Member (Can Upload Photos)</option>
-                                    <option value="group_leader">Group Leader (Photos, Videos & Squad)</option>
-                                    <option value="admin">ATL Admin / Instructor (Full Access)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Assign Password (min 6 characters) *</label>
-                            <div class="flex gap-2">
-                                <input type="text" id="mem-login-password" placeholder="Enter or generate password" class="flex-1 px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg bg-white">
-                                <button type="button" onclick="generateMemberPassword()" class="px-3 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition">
-                                    Generate
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('member-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 rounded-xl">Cancel</button>
-                    <button type="submit" id="mem-submit-btn" class="px-5 py-2 text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white rounded-xl">Save Member & Create Login</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 7. Edit ATL Instructor Details Modal (Admin Only) -->
-    <div id="instructor-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
-            <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
-                <h3 class="font-display text-lg font-bold">ATL In-Charge / Instructor Profile</h3>
-                <button onclick="closeModal('instructor-modal')" class="text-slate-400 hover:text-white">✕</button>
-            </div>
-            <form onsubmit="handleInstructorSave(event)" class="p-6 space-y-3.5">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
-                        <input type="text" id="inst-name" required placeholder="e.g. Sri. K. Ramesh" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Designation *</label>
-                        <input type="text" id="inst-role" required placeholder="ATL In-Charge & PGT Physics/CS" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Qualification *</label>
-                        <input type="text" id="inst-qual" required placeholder="M.Sc., B.Ed. / M.Tech" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Specialization *</label>
-                        <input type="text" id="inst-spec" required placeholder="Embedded Systems & Robotics" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Email *</label>
-                        <input type="email" id="inst-email" required placeholder="atl.jnvchittoor@navodaya.gov.in" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / Lab Ext *</label>
-                        <input type="text" id="inst-phone" required placeholder="+91 9XXXXXXXXX" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Mentoring Hours *</label>
-                    <input type="text" id="inst-hours" required placeholder="Mon – Sat | 3:30 PM – 5:30 PM" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Instructor Photo URL (Optional)</label>
-                    <input type="url" id="inst-photo" placeholder="https://..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Mentor Bio *</label>
-                    <textarea id="inst-bio" rows="2" required placeholder="Brief summary of mentorship experience..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('instructor-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 rounded-xl">Cancel</button>
-                    <button type="submit" class="px-5 py-2 text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white rounded-xl">Save Profile</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 8. Post Notice Modal (Admin Only) -->
-    <div id="notice-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
-                <h3 class="font-display text-lg font-bold">Post ATL Announcement</h3>
-                <button onclick="closeModal('notice-modal')" class="text-slate-400 hover:text-white">✕</button>
+                <div>
+                    <h3 class="font-extrabold text-lg">ATL Portal Sign In</h3>
+                    <p class="text-xs text-slate-400">PM SHRI JNV Chittoor</p>
+                </div>
+                <button onclick="closeModal('login-modal')" class="text-slate-400 hover:text-white text-lg">✕</button>
             </div>
-            <form onsubmit="handleNoticeSave(event)" class="p-6 space-y-4">
+
+            <div class="p-6 space-y-4">
+                <!-- Visual Role Selector -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Notice Title *</label>
-                    <input type="text" id="notice-title" required placeholder="e.g. ATL Marathon Prototype Submission" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1.5">Select Your Portal Role</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectLoginTab('student', this)" class="role-tab active py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold transition">Student</button>
+                        <button type="button" onclick="selectLoginTab('group_leader', this)" class="role-tab py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 transition">Group Leader</button>
+                        <button type="button" onclick="selectLoginTab('admin', this)" class="role-tab py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 transition">Admin</button>
+                    </div>
                 </div>
+
+                <form onsubmit="submitLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                        <input type="email" id="login-email" required placeholder="Enter your ATL email" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                        <input type="password" id="login-password" required placeholder="Enter your password" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600">
+                    </div>
+                    <div id="login-msg" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 p-2.5 rounded-xl"></div>
+                    <button type="submit" id="login-btn" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm py-3 rounded-xl transition">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== UPLOAD PHOTO MODAL ==================== -->
+    <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
+                <h3 class="font-bold text-base">Upload Lab Photo</h3>
+                <button onclick="closeModal('photo-modal')">✕</button>
+            </div>
+            <form onsubmit="submitPhoto(event)" class="p-5 space-y-3.5">
+                <input type="text" id="p-title" required placeholder="Photo Title *" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                <select id="p-cat" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                    <option value="Robotics">Robotics</option>
+                    <option value="3D Printing">3D Printing</option>
+                    <option value="IoT & Electronics">IoT & Electronics</option>
+                    <option value="Hackathons">Hackathons</option>
+                </select>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Badge Tag</label>
-                    <select id="notice-tag" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white">
-                        <option value="Competition">Competition</option>
-                        <option value="Workshop">Workshop</option>
-                        <option value="Lab Notice">Lab Notice</option>
-                    </select>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Image File</label>
+                    <input type="file" id="p-file" accept="image/*" class="w-full text-xs">
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Details *</label>
-                    <textarea id="notice-desc" rows="2" required placeholder="Enter date, venue, and instructions..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('notice-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 rounded-xl">Cancel</button>
-                    <button type="submit" class="px-5 py-2 text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white rounded-xl">Publish Notice</button>
-                </div>
+                <input type="url" id="p-url" placeholder="Or paste image URL (optional)" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                <textarea id="p-desc" rows="2" placeholder="Short description" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+                <button type="submit" id="p-submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Publish Photo</button>
             </form>
         </div>
     </div>
 
-    <!-- 9. Manage User Logins & Roles Modal (Admin Only) -->
-    <div id="manage-users-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
-            <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
-                <div>
-                    <h3 class="font-display text-lg font-bold">Manage Portal Logins & Roles</h3>
-                    <p class="text-xs text-slate-400">View active student/leader logins and update portal permissions</p>
-                </div>
-                <button onclick="closeModal('manage-users-modal')" class="text-slate-400 hover:text-white">✕</button>
+    <!-- ==================== ADD VIDEO MODAL ==================== -->
+    <div id="video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
+                <h3 class="font-bold text-base">Add Project Video</h3>
+                <button onclick="closeModal('video-modal')">✕</button>
             </div>
-            <div class="p-6 max-h-[65vh] overflow-y-auto">
-                <table class="w-full text-left border-collapse text-sm">
-                    <thead>
-                        <tr class="border-b border-slate-200 text-xs uppercase text-slate-500">
-                            <th class="py-2 px-3">Name</th>
-                            <th class="py-2 px-3">Login Email</th>
-                            <th class="py-2 px-3">Portal Role</th>
-                        </tr>
-                    </thead>
-                    <tbody id="users-roles-tbody" class="divide-y divide-slate-100">
-                        <!-- Populated dynamically -->
-                    </tbody>
-                </table>
+            <form onsubmit="submitVideo(event)" class="p-5 space-y-3.5">
+                <input type="text" id="v-title" required placeholder="Video Title *" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                <input type="text" id="v-team" required placeholder="Team / Squad Name *" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Upload MP4 Video OR Paste YouTube URL</label>
+                    <input type="file" id="v-file" accept="video/*" class="w-full text-xs mb-2">
+                    <input type="url" id="v-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                </div>
+                <textarea id="v-desc" rows="2" placeholder="Project explanation" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+                <button type="submit" id="v-submit" class="w-full bg-indigo-600 text-white font-bold text-sm py-2.5 rounded-xl">Publish Video</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADD MEMBER & PASSWORD MODAL ==================== -->
+    <div id="member-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl my-6">
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
+                <h3 class="font-bold text-base">Add ATL Member & Create Login Password</h3>
+                <button onclick="closeModal('member-modal')">✕</button>
+            </div>
+            <form onsubmit="submitMember(event)" class="p-5 space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" id="m-id" required placeholder="ATL ID (e.g. JNVC-01)" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="m-class" required placeholder="Class (e.g. 11 MPC)" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                </div>
+                <input type="text" id="m-name" required placeholder="Student Full Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <div class="grid grid-cols-2 gap-3">
+                    <select id="m-squad" class="px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                        <option value="Robotics & Automation">Robotics & Automation</option>
+                        <option value="IoT & Smart Systems">IoT & Smart Systems</option>
+                        <option value="3D Design & Fabrication">3D Design & Fabrication</option>
+                        <option value="AeroDrone & Space Tech">AeroDrone & Space Tech</option>
+                    </select>
+                    <input type="text" id="m-project" placeholder="Project Title" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                </div>
+                <input type="text" id="m-skills" placeholder="Skills (Arduino, Python, ESP32)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <label class="flex items-center gap-2 text-xs font-bold text-amber-900 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+                    <input type="checkbox" id="m-leader"> Designate as Squad Group Leader
+                </label>
+
+                <div id="provision-box" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-800">
+                        <input type="checkbox" id="m-make-login" checked> Create Login ID & Password for this Member
+                    </label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="email" id="m-email" placeholder="Login Email" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+                        <select id="m-role" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+                            <option value="student">Student Role</option>
+                            <option value="group_leader">Group Leader Role</option>
+                            <option value="admin">Admin Role</option>
+                        </select>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="m-pass" placeholder="Assign Password (6+ chars)" class="flex-1 px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white">
+                        <button type="button" onclick="genPass()" class="bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Generate</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="m-submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Save Member & Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== INSTRUCTOR MODAL ==================== -->
+    <div id="instructor-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
+                <h3 class="font-bold text-base">ATL Instructor Details</h3>
+                <button onclick="closeModal('instructor-modal')">✕</button>
+            </div>
+            <form onsubmit="submitInstructor(event)" class="p-5 space-y-3">
+                <input type="text" id="i-name" required placeholder="Instructor Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <input type="text" id="i-desig" required placeholder="Designation (e.g. ATL In-Charge & PGT)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="i-qual" required placeholder="Qualification" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="i-spec" required placeholder="Specialization" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="email" id="i-email" required placeholder="Email" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="i-phone" required placeholder="Phone" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                </div>
+                <input type="text" id="i-hours" required placeholder="Lab Hours (e.g. Mon-Sat 3:30-5:30 PM)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <textarea id="i-bio" rows="2" required placeholder="Short bio" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+                <button type="submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Save Instructor</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== NOTICE MODAL ==================== -->
+    <div id="notice-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
+                <h3 class="font-bold text-base">Post ATL Notice</h3>
+                <button onclick="closeModal('notice-modal')">✕</button>
+            </div>
+            <form onsubmit="submitNotice(event)" class="p-5 space-y-3">
+                <input type="text" id="n-title" required placeholder="Notice Title *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <select id="n-tag" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                    <option value="Competition">Competition</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Lab Update">Lab Update</option>
+                </select>
+                <textarea id="n-desc" rows="2" required placeholder="Notice details *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+                <button type="submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Post Notice</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MEDIA VIEWER MODAL ==================== -->
+    <div id="viewer-modal" onclick="closeViewer()" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="max-w-3xl w-full bg-slate-900 rounded-2xl overflow-hidden text-white">
+            <img id="viewer-img" class="hidden w-full max-h-[70vh] object-contain bg-black">
+            <div id="viewer-video-wrap" class="hidden aspect-video bg-black">
+                <iframe id="viewer-iframe" class="w-full h-full hidden" frameborder="0" allowfullscreen></iframe>
+                <video id="viewer-vid" class="w-full h-full hidden" controls></video>
+            </div>
+            <div class="p-4 flex justify-between items-center">
+                <div>
+                    <h4 id="viewer-title" class="font-bold text-base"></h4>
+                    <p id="viewer-sub" class="text-xs text-slate-400 mt-0.5"></p>
+                </div>
+                <button onclick="closeViewer()" class="bg-slate-800 px-3.5 py-1.5 rounded-lg text-xs font-bold">Close</button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white border border-teal-500/40 px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2.5">
-        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
-        <span id="toast-msg"></span>
-    </div>
-
-    <!-- ==================== APPLICATION LOGIC ==================== -->
-    <script>
-        const sb = window.supabaseClient;
-        const STORAGE_BUCKET = window.SUPABASE_CONFIG?.STORAGE_BUCKET || 'atl-media';
-
-        let currentUser = null;
-        let currentProfile = null;
-        let currentPhotoFilter = 'All';
-
-        let state = {
-            notices: [],
-            photos: [],
-            videos: [],
-            instructor: null,
-            members: [],
-            profiles: []
-        };
-
-        async function initApp() {
-            if (!sb) {
-                console.error('supabase-config.js did not load.');
-                renderAll();
-                return;
-            }
-            try {
-                const { data: { session } } = await sb.auth.getSession();
-                if (session?.user) {
-                    currentUser = session.user;
-                    await fetchCurrentProfile();
-                }
-
-                sb.auth.onAuthStateChange(async (event) => {
-                    if (event === 'SIGNED_OUT') {
-                        currentUser = null;
-                        currentProfile = null;
-                        applyAuthUI();
-                    }
-                });
-
-                await loadAllDatabaseRecords();
-            } catch (err) {
-                console.error('Supabase initialization error:', err);
-                renderAll();
-            }
-        }
-
-        async function fetchCurrentProfile() {
-            if (!sb || !currentUser) return;
-            const { data } = await sb
-                .from('profiles')
-                .select('*')
-                .eq('id', currentUser.id)
-                .single();
-
-            if (data) {
-                currentProfile = data;
-            } else {
-                currentProfile = {
-                    id: currentUser.id,
-                    email: currentUser.email,
-                    full_name: currentUser.user_metadata?.full_name || currentUser.email.split('@')[0],
-                    role: currentUser.user_metadata?.role || 'student'
-                };
-            }
-            applyAuthUI();
-        }
-
-        async function loadAllDatabaseRecords() {
-            if (!sb) return;
-            try {
-                const [noticesRes, photosRes, videosRes, instRes, membersRes] = await Promise.all([
-                    sb.from('notices').select('*').order('created_at', { ascending: false }),
-                    sb.from('photos').select('*').order('created_at', { ascending: false }),
-                    sb.from('videos').select('*').order('created_at', { ascending: false }),
-                    sb.from('instructor').select('*').eq('id', 1).maybeSingle(),
-                    sb.from('members').select('*').order('created_at', { ascending: true })
-                ]);
-
-                if (!noticesRes.error) state.notices = noticesRes.data || [];
-                if (!photosRes.error) state.photos = photosRes.data || [];
-                if (!videosRes.error) state.videos = videosRes.data || [];
-                if (!instRes.error) state.instructor = instRes.data || null;
-                if (!membersRes.error) state.members = membersRes.data || [];
-
-                renderAll();
-            } catch (err) {
-                console.error('Error loading Supabase data:', err);
-                renderAll();
-            }
-        }
-
-        // ==================== AUTHENTICATION ====================
-        function openLoginModal() {
-            document.getElementById('login-error').classList.add('hidden');
-            document.getElementById('login-modal').classList.remove('hidden');
-        }
-
-        async function handleLoginSubmit(e) {
-            e.preventDefault();
-            if (!sb) return;
-
-            const email = document.getElementById('login-email').value.trim();
-            const password = document.getElementById('login-password').value;
-            const errBox = document.getElementById('login-error');
-            const submitBtn = document.getElementById('login-submit-btn');
-
-            errBox.classList.add('hidden');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Signing in...';
-
-            const { data, error } = await sb.auth.signInWithPassword({ email, password });
-
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Sign In to ATL Portal';
-
-            if (error) {
-                errBox.textContent = error.message;
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            currentUser = data.user;
-            await fetchCurrentProfile();
-            closeModal('login-modal');
-            showToast(`Welcome back, ${currentProfile?.full_name || 'Member'}!`);
-            await loadAllDatabaseRecords();
-        }
-
-        async function logoutUser() {
-            if (sb) await sb.auth.signOut();
-            currentUser = null;
-            currentProfile = null;
-            applyAuthUI();
-            renderAll();
-            showToast('Logged out of ATL Portal.');
-        }
-
-        function getUserRole() {
-            return currentProfile?.role || null;
-        }
-
-        function applyAuthUI() {
-            const role = getUserRole();
-            const isLoggedIn = !!currentUser && !!role;
-
-            document.getElementById('login-btn').classList.toggle('hidden', isLoggedIn);
-            document.getElementById('logout-btn').classList.toggle('hidden', !isLoggedIn);
-            document.getElementById('logout-btn').classList.toggle('inline-flex', isLoggedIn);
-            document.getElementById('user-badge').classList.toggle('hidden', !isLoggedIn);
-            document.getElementById('user-badge').classList.toggle('flex', isLoggedIn);
-            document.getElementById('role-control-bar').classList.toggle('hidden', !isLoggedIn);
-
-            if (isLoggedIn) {
-                const roleLabels = {
-                    admin: 'ATL Admin / In-Charge',
-                    group_leader: 'Squad Group Leader',
-                    student: 'ATL Student Member'
-                };
-                const roleDescs = {
-                    admin: 'Full Admin access: Create student logins & passwords, manage directory, instructor profile, notices, photos & videos.',
-                    group_leader: 'Group Leader access: Upload lab photos, add demo videos, and manage student squad members.',
-                    student: 'Student access: Upload project photos and view JNV Chittoor ATL resources.'
-                };
-                document.getElementById('logged-user-name').textContent = currentProfile.full_name || currentUser.email;
-                document.getElementById('logged-user-role').textContent = roleLabels[role] || role;
-                document.getElementById('active-role-pill').textContent = roleLabels[role] || role;
-                document.getElementById('role-permission-desc').textContent = roleDescs[role] || '';
-            }
-
-            const isAdmin = role === 'admin';
-            const isAdminOrLeader = role === 'admin' || role === 'group_leader';
-
-            toggleEl('btn-add-video', isAdminOrLeader);
-            toggleEl('section-add-video-btn', isAdminOrLeader);
-            toggleEl('btn-add-member', isAdminOrLeader);
-            toggleEl('dir-add-member-btn', isAdminOrLeader);
-            toggleEl('member-actions-th', isAdminOrLeader);
-            toggleEl('btn-edit-instructor', isAdmin);
-            toggleEl('card-edit-instructor-btn', isAdmin);
-            toggleEl('btn-add-notice', isAdmin);
-            toggleEl('btn-manage-users', isAdmin);
-        }
-
-        function toggleEl(id, show) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.classList.toggle('hidden', !show);
-        }
-
-        // ==================== RENDERING ====================
-        function renderAll() {
-            renderNotices();
-            renderPhotos();
-            renderVideos();
-            renderInstructor();
-            renderGroupLeaders();
-            renderMembers();
-            updateStats();
-        }
-
-        function updateStats() {
-            document.getElementById('stat-members').textContent = state.members.length;
-            document.getElementById('stat-photos').textContent = state.photos.length;
-            document.getElementById('stat-videos').textContent = state.videos.length;
-        }
-
-        function renderNotices() {
-            const list = document.getElementById('notice-list');
-            const isAdmin = getUserRole() === 'admin';
-
-            if (!state.notices.length) {
-                list.innerHTML = `
-                    <div class="py-8 text-center text-xs text-slate-400">
-                        No active ATL announcements yet.
-                    </div>`;
-                return;
-            }
-
-            list.innerHTML = state.notices.map(n => `
-                <div class="py-3 flex items-start justify-between gap-2">
-                    <div>
-                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 mb-1">${escapeHtml(n.tag)}</span>
-                        <h3 class="text-sm font-semibold text-white leading-snug">${escapeHtml(n.title)}</h3>
-                        <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(n.description)}</p>
-                    </div>
-                    ${isAdmin ? `<button onclick="deleteNotice('${n.id}')" title="Delete Notice" class="text-slate-500 hover:text-rose-400 text-xs px-1.5">✕</button>` : ''}
-                </div>
-            `).join('');
-        }
-
-        function filterPhotos(category) {
-            currentPhotoFilter = category;
-            document.querySelectorAll('.photo-filter-btn').forEach(btn => {
-                const active = btn.textContent.trim() === category;
-                btn.className = active
-                    ? 'photo-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition'
-                    : 'photo-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-            });
-            renderPhotos();
-        }
-
-        function renderPhotos() {
-            const grid = document.getElementById('photo-grid');
-            const isAdmin = getUserRole() === 'admin';
-            const filtered = currentPhotoFilter === 'All'
-                ? state.photos
-                : state.photos.filter(p => p.category === currentPhotoFilter);
-
-            if (!filtered.length) {
-                grid.innerHTML = `
-                    <div class="col-span-full py-14 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-300">
-                        <p class="text-sm font-semibold text-slate-700">No photos in this category yet</p>
-                        <p class="text-xs text-slate-500 mt-1">Logged-in ATL members can upload lab & prototype photos here.</p>
-                    </div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(p => {
-                const dateStr = p.created_at ? new Date(p.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-                return `
-                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 card-hover group flex flex-col">
-                    <div class="relative h-56 overflow-hidden bg-slate-900 cursor-pointer" onclick="openLightbox('${p.id}')">
-                        <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-950/80 text-teal-300 backdrop-blur">${escapeHtml(p.category)}</span>
-                        ${isAdmin ? `<button onclick="event.stopPropagation(); deletePhoto('${p.id}')" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-500 text-white text-xs px-2.5 py-1 rounded-lg shadow">Delete</button>` : ''}
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display font-bold text-base text-slate-900">${escapeHtml(p.title)}</h3>
-                            <p class="text-xs text-slate-600 mt-1.5 line-clamp-2">${escapeHtml(p.description || '')}</p>
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 mt-4 pt-3 border-t border-slate-200">
-                            <span>By ${escapeHtml(p.uploaded_by || 'ATL Member')}</span>
-                            <span>${dateStr}</span>
-                        </div>
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function renderVideos() {
-            const grid = document.getElementById('video-grid');
-            const isAdminOrLeader = getUserRole() === 'admin' || getUserRole() === 'group_leader';
-
-            if (!state.videos.length) {
-                grid.innerHTML = `
-                    <div class="col-span-full py-14 text-center bg-white rounded-2xl border border-dashed border-slate-300">
-                        <p class="text-sm font-semibold text-slate-700">No project demo videos uploaded yet</p>
-                        <p class="text-xs text-slate-500 mt-1">ATL Admins and Group Leaders can publish prototype videos here.</p>
-                    </div>`;
-                return;
-            }
-
-            grid.innerHTML = state.videos.map(v => {
-                const thumb = v.thumbnail_url || getYouTubeThumbnail(v.video_url) || 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80';
-                return `
-                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 card-hover flex flex-col">
-                    <div onclick="openVideoPlayer('${v.id}')" class="relative h-52 bg-slate-900 cursor-pointer group overflow-hidden">
-                        <img src="${escapeHtml(thumb)}" alt="${escapeHtml(v.title)}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-300">
-                        <div class="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
-                            <div class="w-14 h-14 rounded-full bg-teal-500 text-slate-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition">
-                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <span class="absolute bottom-3 right-3 text-[11px] font-bold px-2 py-0.5 rounded bg-black/80 text-white">${escapeHtml(v.duration || '03:00')}</span>
-                        ${isAdminOrLeader ? `<button onclick="event.stopPropagation(); deleteVideo('${v.id}')" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-500 text-white text-xs px-2.5 py-1 rounded-lg shadow">Delete</button>` : ''}
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">${escapeHtml(v.team)}</span>
-                            <h3 class="font-display font-bold text-base text-slate-900 mt-1">${escapeHtml(v.title)}</h3>
-                            <p class="text-xs text-slate-600 mt-1.5 line-clamp-2">${escapeHtml(v.description || '')}</p>
-                        </div>
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function renderInstructor() {
-            const container = document.getElementById('instructor-container');
-            const inst = state.instructor;
-
-            if (!inst) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
-                        <p class="text-sm font-semibold text-slate-700">ATL In-Charge / Instructor Profile Not Added Yet</p>
-                        <p class="text-xs text-slate-500 mt-1">Sign in as ATL Admin to add the JNV Chittoor ATL In-Charge details.</p>
-                    </div>`;
-                return;
-            }
-
-            const avatarHtml = inst.photo_url
-                ? `<img src="${escapeHtml(inst.photo_url)}" alt="${escapeHtml(inst.name)}" class="w-32 h-32 rounded-2xl object-cover border-4 border-teal-500/40 shadow-xl">`
-                : `<div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-slate-950 font-display font-bold text-4xl flex items-center justify-center border-4 border-teal-400/40 shadow-xl">${escapeHtml(inst.name.charAt(0).toUpperCase())}</div>`;
-
-            container.innerHTML = `
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                    <div class="grid md:grid-cols-12">
-                        <div class="md:col-span-4 lg:col-span-3 bg-gradient-to-br from-slate-900 to-slate-800 p-6 flex flex-col items-center justify-center text-center text-white">
-                            ${avatarHtml}
-                            <span class="mt-4 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30">ATL In-Charge</span>
-                        </div>
-                        <div class="md:col-span-8 lg:col-span-9 p-6 sm:p-8 flex flex-col justify-between">
-                            <div>
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <div>
-                                        <h3 class="font-display text-2xl font-bold text-slate-900">${escapeHtml(inst.name)}</h3>
-                                        <p class="text-sm font-semibold text-teal-700">${escapeHtml(inst.designation)}</p>
-                                    </div>
-                                    <span class="text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200">
-                                        ${escapeHtml(inst.qualification)}
-                                    </span>
-                                </div>
-                                <p class="text-sm text-slate-600 mt-4 leading-relaxed">${escapeHtml(inst.bio)}</p>
-                            </div>
-
-                            <div class="grid sm:grid-cols-3 gap-4 mt-6 pt-5 border-t border-slate-100 text-xs">
-                                <div>
-                                    <span class="text-slate-400 block">Specialization</span>
-                                    <strong class="text-slate-800 font-semibold">${escapeHtml(inst.specialization)}</strong>
-                                </div>
-                                <div>
-                                    <span class="text-slate-400 block">Contact & Lab Ext.</span>
-                                    <strong class="text-slate-800 font-semibold">${escapeHtml(inst.email)} • ${escapeHtml(inst.phone)}</strong>
-                                </div>
-                                <div>
-                                    <span class="text-slate-400 block">ATL Mentoring Hours</span>
-                                    <strong class="text-slate-800 font-semibold">${escapeHtml(inst.office_hours)}</strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>`;
-        }
-
-        function renderGroupLeaders() {
-            const grid = document.getElementById('group-leaders-grid');
-            const leaders = state.members.filter(m => m.is_group_leader);
-
-            if (!leaders.length) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
-                        <p class="text-sm font-semibold text-slate-700">No Squad Group Leaders designated yet</p>
-                        <p class="text-xs text-slate-500 mt-1">Add a member with "Designate as Squad Group Leader" checked to showcase them here.</p>
-                    </div>`;
-                return;
-            }
-
-            grid.innerHTML = leaders.map(l => {
-                const skills = Array.isArray(l.skills) ? l.skills : [];
-                return `
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 card-hover relative overflow-hidden">
-                    <div class="absolute top-0 right-0 bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-bl-xl">
-                        Group Leader
-                    </div>
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-12 h-12 rounded-xl bg-slate-900 text-teal-400 font-display font-bold text-lg flex items-center justify-center shrink-0">
-                            ${escapeHtml(l.full_name.charAt(0).toUpperCase())}
-                        </div>
-                        <div>
-                            <h3 class="font-display font-bold text-base text-slate-900 leading-tight">${escapeHtml(l.full_name)}</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(l.class_section)} • ${escapeHtml(l.atl_id)}</p>
-                        </div>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
-                        <p class="text-slate-500">Leading Squad: <strong class="text-slate-800">${escapeHtml(l.squad)}</strong></p>
-                        <p class="text-slate-500">Project: <strong class="text-teal-700">${escapeHtml(l.project_title || 'In Ideation')}</strong></p>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 mt-3">
-                        ${skills.map(s => `<span class="text-[10px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${escapeHtml(s)}</span>`).join('')}
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function renderMembers() {
-            const tbody = document.getElementById('members-table-body');
-            const search = document.getElementById('member-search').value.toLowerCase().trim();
-            const squadFilter = document.getElementById('member-squad-filter').value;
-            const isAdminOrLeader = getUserRole() === 'admin' || getUserRole() === 'group_leader';
-
-            const filtered = state.members.filter(m => {
-                const skills = Array.isArray(m.skills) ? m.skills : [];
-                const matchesSquad = squadFilter === 'All' || m.squad === squadFilter;
-                const matchesSearch = !search ||
-                    m.full_name.toLowerCase().includes(search) ||
-                    m.atl_id.toLowerCase().includes(search) ||
-                    (m.project_title || '').toLowerCase().includes(search) ||
-                    skills.some(s => s.toLowerCase().includes(search));
-                return matchesSquad && matchesSearch;
-            });
-
-            if (!filtered.length) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="7" class="py-12 text-center text-sm text-slate-500">
-                            No ATL student members found.
-                        </td>
-                    </tr>`;
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(m => {
-                const skills = Array.isArray(m.skills) ? m.skills : [];
-                return `
-                <tr class="hover:bg-slate-50 transition">
-                    <td class="py-3.5 px-4 font-mono text-xs font-semibold text-slate-600">${escapeHtml(m.atl_id)}</td>
-                    <td class="py-3.5 px-4 font-semibold text-slate-900">
-                        ${escapeHtml(m.full_name)}
-                        ${m.is_group_leader ? `<span class="ml-1.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">Leader</span>` : ''}
-                    </td>
-                    <td class="py-3.5 px-4 text-xs text-slate-600">${escapeHtml(m.class_section)}</td>
-                    <td class="py-3.5 px-4 text-xs font-medium text-slate-700">${escapeHtml(m.squad)}</td>
-                    <td class="py-3.5 px-4 text-xs text-teal-700 font-medium">${escapeHtml(m.project_title || '—')}</td>
-                    <td class="py-3.5 px-4">
-                        <div class="flex flex-wrap gap-1">
-                            ${skills.map(s => `<span class="text-[10px] font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${escapeHtml(s)}</span>`).join('')}
-                        </div>
-                    </td>
-                    ${isAdminOrLeader ? `
-                    <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
-                        <button onclick="openMemberModal('${m.id}')" class="text-xs font-semibold text-indigo-600 hover:underline">Edit</button>
-                        <button onclick="deleteMember('${m.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Remove</button>
-                    </td>` : ''}
-                </tr>`;
-            }).join('');
-        }
-
-        // ==================== SUPABASE STORAGE & MUTATIONS ====================
-        function handleUploadClick() {
-            if (!currentUser) {
-                showToast('Please log in with your ATL Student, Leader, or Admin account to upload photos.');
-                openLoginModal();
-                return;
-            }
-            openPhotoUploadModal();
-        }
-
-        function openPhotoUploadModal() {
-            if (!currentUser) return openLoginModal();
-            document.getElementById('photo-author').value = currentProfile?.full_name || currentUser.email;
-            document.getElementById('photo-title').value = '';
-            document.getElementById('photo-url').value = '';
-            document.getElementById('photo-desc').value = '';
-            document.getElementById('photo-file').value = '';
-            document.getElementById('photo-preview-box').classList.add('hidden');
-            document.getElementById('photo-modal').classList.remove('hidden');
-        }
-
-        function previewSelectedImage(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                document.getElementById('photo-preview-img').src = e.target.result;
-                document.getElementById('photo-preview-box').classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        async function uploadFileToSupabaseStorage(file, folder) {
-            const ext = file.name.split('.').pop();
-            const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
-            const { error } = await sb.storage
-                .from(STORAGE_BUCKET)
-                .upload(fileName, file, { cacheControl: '3600', upsert: false });
-
-            if (error) throw error;
-
-            const { data: pubData } = sb.storage
-                .from(STORAGE_BUCKET)
-                .getPublicUrl(fileName);
-
-            return pubData.publicUrl;
-        }
-
-        async function handlePhotoUpload(e) {
-            e.preventDefault();
-            if (!sb || !currentUser) return;
-
-            const submitBtn = document.getElementById('photo-submit-btn');
-            const title = document.getElementById('photo-title').value.trim();
-            const category = document.getElementById('photo-category').value;
-            const author = document.getElementById('photo-author').value.trim();
-            const desc = document.getElementById('photo-desc').value.trim();
-            const fileInput = document.getElementById('photo-file');
-            let imageUrl = document.getElementById('photo-url').value.trim();
-
-            if (!fileInput.files[0] && !imageUrl) {
-                showToast('Please select an image file or provide an image URL.');
-                return;
-            }
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Uploading...';
-
-            try {
-                if (fileInput.files[0]) {
-                    imageUrl = await uploadFileToSupabaseStorage(fileInput.files[0], 'photos');
-                }
-
-                const { error } = await sb.from('photos').insert([{
-                    title,
-                    category,
-                    image_url: imageUrl,
-                    description: desc,
-                    uploaded_by: author
-                }]);
-
-                if (error) throw error;
-
-                closeModal('photo-modal');
-                showToast('Photo published to ATL Gallery!');
-                await loadAllDatabaseRecords();
-            } catch (err) {
-                showToast('Upload failed: ' + err.message);
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Publish to Gallery';
-            }
-        }
-
-        async function deletePhoto(id) {
-            if (!sb || getUserRole() !== 'admin') return;
-            const { error } = await sb.from('photos').delete().eq('id', id);
-            if (error) return showToast('Delete failed: ' + error.message);
-            showToast('Photo removed from gallery.');
-            await loadAllDatabaseRecords();
-        }
-
-        function openLightbox(id) {
-            const p = state.photos.find(item => item.id === id);
-            if (!p) return;
-            const dateStr = p.created_at ? new Date(p.created_at).toLocaleDateString('en-IN') : '';
-            document.getElementById('lightbox-img').src = p.image_url;
-            document.getElementById('lightbox-cat').textContent = p.category;
-            document.getElementById('lightbox-title').textContent = p.title;
-            document.getElementById('lightbox-desc').textContent = p.description || '';
-            document.getElementById('lightbox-meta').textContent = `Uploaded by ${p.uploaded_by || 'ATL Member'} • ${dateStr}`;
-            document.getElementById('lightbox-modal').classList.remove('hidden');
-        }
-
-        function openVideoUploadModal() {
-            document.getElementById('vid-title').value = '';
-            document.getElementById('vid-team').value = '';
-            document.getElementById('vid-url').value = '';
-            document.getElementById('vid-file').value = '';
-            document.getElementById('vid-desc').value = '';
-            document.getElementById('video-upload-modal').classList.remove('hidden');
-        }
-
-        async function handleVideoUpload(e) {
-            e.preventDefault();
-            if (!sb) return;
-
-            const submitBtn = document.getElementById('vid-submit-btn');
-            const title = document.getElementById('vid-title').value.trim();
-            const team = document.getElementById('vid-team').value.trim();
-            const duration = document.getElementById('vid-duration').value.trim() || '03:00';
-            const desc = document.getElementById('vid-desc').value.trim();
-            const fileInput = document.getElementById('vid-file');
-            let videoUrl = document.getElementById('vid-url').value.trim();
-
-            if (!fileInput.files[0] && !videoUrl) {
-                showToast('Please select a video file or paste a YouTube URL.');
-                return;
-            }
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Saving Video...';
-
-            try {
-                if (fileInput.files[0]) {
-                    videoUrl = await uploadFileToSupabaseStorage(fileInput.files[0], 'videos');
-                } else {
-                    videoUrl = normalizeYouTubeEmbed(videoUrl);
-                }
-
-                const { error } = await sb.from('videos').insert([{
-                    title,
-                    team,
-                    duration,
-                    video_url: videoUrl,
-                    thumbnail_url: getYouTubeThumbnail(videoUrl),
-                    description: desc
-                }]);
-
-                if (error) throw error;
-
-                closeModal('video-upload-modal');
-                showToast('Project video added to Video Gallery!');
-                await loadAllDatabaseRecords();
-            } catch (err) {
-                showToast('Video save failed: ' + err.message);
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Add Video';
-            }
-        }
-
-        async function deleteVideo(id) {
-            if (!sb) return;
-            const { error } = await sb.from('videos').delete().eq('id', id);
-            if (error) return showToast('Delete failed: ' + error.message);
-            showToast('Video deleted.');
-            await loadAllDatabaseRecords();
-        }
-
-        function openVideoPlayer(id) {
-            const v = state.videos.find(item => item.id === id);
-            if (!v) return;
-            const iframe = document.getElementById('video-iframe');
-            const nativeVideo = document.getElementById('video-native-player');
-
-            if (v.video_url.includes('youtube.com/embed/')) {
-                nativeVideo.pause();
-                nativeVideo.classList.add('hidden');
-                iframe.src = v.video_url + '?autoplay=1';
-                iframe.classList.remove('hidden');
-            } else {
-                iframe.src = '';
-                iframe.classList.add('hidden');
-                nativeVideo.src = v.video_url;
-                nativeVideo.classList.remove('hidden');
-                nativeVideo.play();
-            }
-
-            document.getElementById('video-modal-title').textContent = v.title;
-            document.getElementById('video-modal-desc').textContent = v.description || '';
-            document.getElementById('video-player-modal').classList.remove('hidden');
-        }
-
-        function closeVideoPlayer() {
-            document.getElementById('video-iframe').src = '';
-            const nativeVideo = document.getElementById('video-native-player');
-            nativeVideo.pause();
-            nativeVideo.src = '';
-            closeModal('video-player-modal');
-        }
-
-        function toggleProvisionFields() {
-            const checked = document.getElementById('mem-create-login').checked;
-            document.getElementById('provision-fields').classList.toggle('hidden', !checked);
-        }
-
-        function generateMemberPassword() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#';
-            let pwd = 'ATL@';
-            for (let i = 0; i < 6; i++) {
-                pwd += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            document.getElementById('mem-login-password').value = pwd;
-        }
-
-        function openMemberModal(editId = null) {
-            const isAdmin = getUserRole() === 'admin';
-            const provisionBox = document.getElementById('admin-account-provision-box');
-
-            if (editId) {
-                const m = state.members.find(item => item.id === editId);
-                if (!m) return;
-                document.getElementById('member-modal-title').textContent = 'Edit ATL Student Member';
-                document.getElementById('mem-edit-id').value = m.id;
-                document.getElementById('mem-atl-id').value = m.atl_id;
-                document.getElementById('mem-name').value = m.full_name;
-                document.getElementById('mem-class').value = m.class_section;
-                document.getElementById('mem-squad').value = m.squad;
-                document.getElementById('mem-project').value = m.project_title || '';
-                document.getElementById('mem-skills').value = Array.isArray(m.skills) ? m.skills.join(', ') : '';
-                document.getElementById('mem-is-leader').checked = !!m.is_group_leader;
-                provisionBox.classList.add('hidden');
-                document.getElementById('mem-submit-btn').textContent = 'Update Member';
-            } else {
-                document.getElementById('member-modal-title').textContent = isAdmin
-                    ? 'Add ATL Member & Login Credentials'
-                    : 'Register ATL Student Member';
-                document.getElementById('mem-edit-id').value = '';
-                document.getElementById('mem-atl-id').value = `JNVC-ATL-${String(state.members.length + 1).padStart(2, '0')}`;
-                document.getElementById('mem-name').value = '';
-                document.getElementById('mem-class').value = '';
-                document.getElementById('mem-project').value = '';
-                document.getElementById('mem-skills').value = '';
-                document.getElementById('mem-is-leader').checked = false;
-
-                if (isAdmin) {
-                    provisionBox.classList.remove('hidden');
-                    document.getElementById('mem-create-login').checked = true;
-                    toggleProvisionFields();
-                    document.getElementById('mem-login-email').value = `jnvc.atl${String(state.members.length + 1).padStart(2, '0')}@jnvchittoor.edu.in`;
-                    document.getElementById('mem-login-role').value = 'student';
-                    generateMemberPassword();
-                    document.getElementById('mem-submit-btn').textContent = 'Save Member & Create Login';
-                } else {
-                    provisionBox.classList.add('hidden');
-                    document.getElementById('mem-submit-btn').textContent = 'Save Member';
-                }
-            }
-            document.getElementById('member-modal').classList.remove('hidden');
-        }
-
-        async function handleMemberSave(e) {
-            e.preventDefault();
-            if (!sb) return;
-
-            const submitBtn = document.getElementById('mem-submit-btn');
-            const editId = document.getElementById('mem-edit-id').value;
-            const isLeader = document.getElementById('mem-is-leader').checked;
-            const payload = {
-                atl_id: document.getElementById('mem-atl-id').value.trim(),
-                full_name: document.getElementById('mem-name').value.trim(),
-                class_section: document.getElementById('mem-class').value.trim(),
-                squad: document.getElementById('mem-squad').value,
-                project_title: document.getElementById('mem-project').value.trim(),
-                skills: document.getElementById('mem-skills').value.split(',').map(s => s.trim()).filter(Boolean),
-                is_group_leader: isLeader
-            };
-
-            const shouldCreateLogin = !editId && getUserRole() === 'admin' && document.getElementById('mem-create-login').checked;
-            const loginEmail = document.getElementById('mem-login-email').value.trim();
-            const loginPassword = document.getElementById('mem-login-password').value;
-            const loginRole = document.getElementById('mem-login-role').value;
-
-            if (shouldCreateLogin) {
-                if (!loginEmail || loginPassword.length < 6) {
-                    showToast('Please enter a valid login email and a password of at least 6 characters.');
-                    return;
-                }
-            }
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Saving...';
-
-            try {
-                let error;
-                if (editId) {
-                    ({ error } = await sb.from('members').update(payload).eq('id', editId));
-                } else {
-                    ({ error } = await sb.from('members').insert([payload]));
-                }
-                if (error) throw error;
-
-                if (shouldCreateLogin) {
-                    const tempClient = window.supabase.createClient(
-                        window.SUPABASE_CONFIG.URL,
-                        window.SUPABASE_CONFIG.ANON_KEY,
-                        {
-                            auth: {
-                                persistSession: false,
-                                autoRefreshToken: false,
-                                detectSessionInUrl: false
-                            }
-                        }
-                    );
-
-                    const effectiveRole = isLeader && loginRole === 'student' ? 'group_leader' : loginRole;
-                    const { error: signUpError } = await tempClient.auth.signUp({
-                        email: loginEmail,
-                        password: loginPassword,
-                        options: {
-                            data: {
-                                full_name: payload.full_name,
-                                role: effectiveRole,
-                                squad: payload.squad
-                            }
-                        }
-                    });
-
-                    if (signUpError) {
-                        throw new Error(`Member saved, but login creation failed: ${signUpError.message}`);
-                    }
-
-                    closeModal('member-modal');
-                    alert(`Member Added & Portal Login Created!\n\nStudent: ${payload.full_name}\nLogin ID: ${loginEmail}\nPassword: ${loginPassword}\nRole: ${effectiveRole.toUpperCase()}\n\nPlease share these credentials with the student.`);
-                    await loadAllDatabaseRecords();
-                    return;
-                }
-
-                closeModal('member-modal');
-                showToast(editId ? 'Member details updated.' : 'New ATL member registered.');
-                await loadAllDatabaseRecords();
-            } catch (err) {
-                showToast(err.message);
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = editId ? 'Update Member' : 'Save Member';
-            }
-        }
-
-        async function deleteMember(id) {
-            if (!sb) return;
-            const { error } = await sb.from('members').delete().eq('id', id);
-            if (error) return showToast('Delete failed: ' + error.message);
-            showToast('Member removed from directory.');
-            await loadAllDatabaseRecords();
-        }
-
-        function openInstructorModal() {
-            const inst = state.instructor || {};
-            document.getElementById('inst-name').value = inst.name || '';
-            document.getElementById('inst-role').value = inst.designation || '';
-            document.getElementById('inst-qual').value = inst.qualification || '';
-            document.getElementById('inst-spec').value = inst.specialization || '';
-            document.getElementById('inst-email').value = inst.email || '';
-            document.getElementById('inst-phone').value = inst.phone || '';
-            document.getElementById('inst-hours').value = inst.office_hours || '';
-            document.getElementById('inst-photo').value = inst.photo_url || '';
-            document.getElementById('inst-bio').value = inst.bio || '';
-            document.getElementById('instructor-modal').classList.remove('hidden');
-        }
-
-        async function handleInstructorSave(e) {
-            e.preventDefault();
-            if (!sb) return;
-
-            const payload = {
-                id: 1,
-                name: document.getElementById('inst-name').value.trim(),
-                designation: document.getElementById('inst-role').value.trim(),
-                qualification: document.getElementById('inst-qual').value.trim(),
-                specialization: document.getElementById('inst-spec').value.trim(),
-                email: document.getElementById('inst-email').value.trim(),
-                phone: document.getElementById('inst-phone').value.trim(),
-                office_hours: document.getElementById('inst-hours').value.trim(),
-                photo_url: document.getElementById('inst-photo').value.trim(),
-                bio: document.getElementById('inst-bio').value.trim()
-            };
-
-            const { error } = await sb.from('instructor').upsert(payload);
-            if (error) return showToast('Save failed: ' + error.message);
-
-            closeModal('instructor-modal');
-            showToast('ATL In-Charge profile saved.');
-            await loadAllDatabaseRecords();
-        }
-
-        function openNoticeModal() {
-            document.getElementById('notice-title').value = '';
-            document.getElementById('notice-desc').value = '';
-            document.getElementById('notice-modal').classList.remove('hidden');
-        }
-
-        async function handleNoticeSave(e) {
-            e.preventDefault();
-            if (!sb) return;
-            const { error } = await sb.from('notices').insert([{
-                title: document.getElementById('notice-title').value.trim(),
-                tag: document.getElementById('notice-tag').value,
-                description: document.getElementById('notice-desc').value.trim()
-            }]);
-            if (error) return showToast('Failed to post notice: ' + error.message);
-
-            closeModal('notice-modal');
-            showToast('Notice published.');
-            await loadAllDatabaseRecords();
-        }
-
-        async function deleteNotice(id) {
-            if (!sb) return;
-            const { error } = await sb.from('notices').delete().eq('id', id);
-            if (error) return showToast('Delete failed: ' + error.message);
-            showToast('Notice deleted.');
-            await loadAllDatabaseRecords();
-        }
-
-        async function openManageUsersModal() {
-            if (!sb || getUserRole() !== 'admin') return;
-            const tbody = document.getElementById('users-roles-tbody');
-            tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-xs text-slate-400">Loading user profiles...</td></tr>`;
-            document.getElementById('manage-users-modal').classList.remove('hidden');
-
-            const { data, error } = await sb.from('profiles').select('*').order('created_at', { ascending: true });
-            if (error) {
-                tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-xs text-rose-500">${escapeHtml(error.message)}</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = (data || []).map(u => `
-                <tr>
-                    <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(u.full_name || 'User')}</td>
-                    <td class="py-2.5 px-3 text-xs text-slate-500">${escapeHtml(u.email || '')}</td>
-                    <td class="py-2.5 px-3">
-                        <select onchange="updateUserRole('${u.id}', this.value)" class="text-xs border border-slate-300 rounded-lg px-2 py-1 bg-white">
-                            <option value="student" ${u.role === 'student' ? 'selected' : ''}>Student</option>
-                            <option value="group_leader" ${u.role === 'group_leader' ? 'selected' : ''}>Group Leader</option>
-                            <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
-                        </select>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        async function updateUserRole(userId, newRole) {
-            if (!sb || getUserRole() !== 'admin') return;
-            const { error } = await sb.from('profiles').update({ role: newRole }).eq('id', userId);
-            if (error) return showToast('Role update failed: ' + error.message);
-            showToast(`Updated role to ${newRole}.`);
-            if (userId === currentUser.id) await fetchCurrentProfile();
-        }
-
-        // ==================== UTILITIES ====================
-        function normalizeYouTubeEmbed(url) {
-            if (url.includes('youtube.com/watch?v=')) {
-                const id = url.split('v=')[1].split('&')[0];
-                return `https://www.youtube.com/embed/${id}`;
-            }
-            if (url.includes('youtu.be/')) {
-                const id = url.split('youtu.be/')[1].split('?')[0];
-                return `https://www.youtube.com/embed/${id}`;
-            }
-            return url;
-        }
-
-        function getYouTubeThumbnail(url) {
-            if (!url) return '';
-            const match = url.match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            return match ? `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg` : '';
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-        }
-
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('hidden');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3800);
-        }
-
-        function escapeHtml(str) {
-            if (str === null || str === undefined) return '';
-            return String(str)
-                .replace(/&/g, '&')
-                .replace(/</g, '<')
-                .replace(/>/g, '>')
-                .replace(/"/g, '"')
-                .replace(/'/g, ''');
-        }
-
-        initApp();
-    </script>
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold"></div>
+
+    <script src="./supabase-config.js"></script>
+    <script src="./app.js"></script>
 </body>
 </html>
