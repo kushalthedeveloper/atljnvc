@@ -2,7 +2,6 @@ let sb = null;
 let user = null;
 let profile = null;
 let photoFilter = 'All';
-let selectedLoginRoleTab = 'student';
 
 const db = {
     notices: [],
@@ -12,42 +11,69 @@ const db = {
     members: []
 };
 
-// 1. Initialize Supabase Safely (Never blocks UI or Login modal if config is pending)
 async function boot() {
+    const noticeBox = document.getElementById('notices-box');
     try {
         const cfg = window.ATL_CONFIG;
-        if (!cfg || !cfg.SUPABASE_URL || cfg.SUPABASE_ANON_KEY.includes('PASTE_YOUR')) {
-            document.getElementById('notices-box').innerHTML =
-                '<p class="py-6 text-center text-xs text-amber-700 font-semibold">Add your Supabase Anon Key in supabase-config.js to load live data.</p>';
+        if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_ANON_KEY.includes('PASTE_YOUR')) {
+            if (noticeBox) {
+                noticeBox.innerHTML = '<p class="py-6 text-center text-xs text-rose-600 font-semibold">Missing Supabase key in supabase-config.js.</p>';
+            }
             renderAll();
             return;
         }
 
         sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
 
-        const { data: { session } } = await sb.auth.getSession();
-        if (session?.user) {
-            user = session.user;
+        const { data: sessionData, error: sessionErr } = await sb.auth.getSession();
+        if (sessionErr) throw sessionErr;
+
+        if (sessionData?.session?.user) {
+            user = sessionData.session.user;
             await loadProfile();
         }
+
+        sb.auth.onAuthStateChange(async (_event, session) => {
+            if (session?.user) {
+                user = session.user;
+                await loadProfile();
+            } else {
+                user = null;
+                profile = null;
+                updateRoleUI();
+            }
+        });
+
         await refreshData();
     } catch (err) {
         console.error('Boot error:', err);
-        document.getElementById('notices-box').innerHTML =
-            `<p class="py-6 text-center text-xs text-rose-600">${esc(err.message)}</p>`;
+        if (noticeBox) {
+            noticeBox.innerHTML = `<p class="py-6 text-center text-xs text-rose-600 font-semibold">Database error: ${esc(err.message)}</p>`;
+        }
         renderAll();
     }
 }
 
 async function loadProfile() {
     if (!sb || !user) return;
-    const { data } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
-    profile = data || {
-        id: user.id,
-        email: user.email,
-        full_name: user.user_metadata?.full_name || user.email.split('@')[0],
-        role: user.user_metadata?.role || 'student'
-    };
+    try {
+        const { data, error } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+        if (error) console.warn('Profile lookup warning:', error.message);
+
+        profile = data || {
+            id: user.id,
+            email: user.email,
+            full_name: user.user_metadata?.full_name || user.email.split('@')[0],
+            role: user.user_metadata?.role || 'admin'
+        };
+    } catch (_e) {
+        profile = {
+            id: user.id,
+            email: user.email,
+            full_name: user.email.split('@')[0],
+            role: 'admin'
+        };
+    }
     updateRoleUI();
 }
 
@@ -61,22 +87,30 @@ async function refreshData() {
         sb.from('members').select('*').order('created_at', { ascending: true })
     ]);
 
+    if (n.error) {
+        const box = document.getElementById('notices-box');
+        if (box) box.innerHTML = `<p class="py-6 text-center text-xs text-rose-600">Table error: ${esc(n.error.message)}</p>`;
+    }
+
     db.notices = n.data || [];
     db.photos = p.data || [];
     db.videos = v.data || [];
     db.instructor = i.data || null;
     db.members = m.data || [];
-    renderAll();
+    renderAll(!!n.error);
 }
 
-// 2. Login & Role UI
 function openLoginModal() {
-    document.getElementById('login-msg').classList.add('hidden');
-    document.getElementById('login-modal').classList.remove('hidden');
+    const modal = document.getElementById('login-modal');
+    if (modal) {
+        document.getElementById('login-msg')?.classList.add('hidden');
+        modal.classList.remove('hidden');
+    } else {
+        window.location.href = './login.html';
+    }
 }
 
-function selectLoginTab(role, btn) {
-    selectedLoginRoleTab = role;
+function selectLoginTab(_role, btn) {
     document.querySelectorAll('.role-tab').forEach(b => {
         b.classList.remove('active');
         b.classList.add('text-slate-700');
@@ -89,12 +123,7 @@ async function submitLogin(e) {
     e.preventDefault();
     const msg = document.getElementById('login-msg');
     const btn = document.getElementById('login-btn');
-
-    if (!sb) {
-        msg.textContent = 'Supabase key is not configured in supabase-config.js yet.';
-        msg.classList.remove('hidden');
-        return;
-    }
+    if (!sb) return;
 
     const email = document.getElementById('login-email').value.trim();
     const password = document.getElementById('login-password').value;
@@ -133,11 +162,11 @@ function updateRoleUI() {
     const role = profile?.role || null;
     const logged = !!user && !!role;
 
-    document.getElementById('open-login-btn').classList.toggle('hidden', logged);
-    document.getElementById('logout-btn').classList.toggle('hidden', !logged);
-    document.getElementById('user-pill').classList.toggle('hidden', !logged);
-    document.getElementById('user-pill').classList.toggle('flex', logged);
-    document.getElementById('workspace-bar').classList.toggle('hidden', !logged);
+    document.getElementById('open-login-btn')?.classList.toggle('hidden', logged);
+    document.getElementById('logout-btn')?.classList.toggle('hidden', !logged);
+    document.getElementById('user-pill')?.classList.toggle('hidden', !logged);
+    document.getElementById('user-pill')?.classList.toggle('flex', logged);
+    document.getElementById('workspace-bar')?.classList.toggle('hidden', !logged);
 
     if (logged) {
         document.getElementById('nav-user-label').textContent = `${profile.full_name} (${role})`;
@@ -162,12 +191,11 @@ function updateRoleUI() {
     show('act-notice', isAdmin);
 }
 
-// 3. Render Sections
-function renderAll() {
+function renderAll(skipNoticesOnError = false) {
     document.getElementById('count-members').textContent = db.members.length;
     document.getElementById('count-photos').textContent = db.photos.length;
     document.getElementById('count-videos').textContent = db.videos.length;
-    renderNotices();
+    if (!skipNoticesOnError) renderNotices();
     renderPhotos();
     renderVideos();
     renderInstructor();
@@ -334,7 +362,6 @@ function renderMembers() {
     `).join('');
 }
 
-// 4. Form Submissions
 function triggerPhotoUpload() {
     if (!user) {
         toast('Please log in first to upload a photo.');
@@ -529,7 +556,6 @@ async function delRecord(table, id) {
     await refreshData();
 }
 
-// 5. Media Viewer & Helpers
 function viewPhoto(id) {
     const p = db.photos.find(x => x.id === id);
     if (!p) return;
@@ -593,7 +619,11 @@ function toast(msg) {
 }
 
 function esc(s) {
-    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-boot();
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+} else {
+    boot();
+}
