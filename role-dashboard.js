@@ -42,53 +42,98 @@
         };
     }
 
+    async function fetchLiveSnapshot(sb) {
+        const client = sb || (window.ATL_CONFIG && window.supabase
+            ? window.supabase.createClient(window.ATL_CONFIG.SUPABASE_URL, window.ATL_CONFIG.SUPABASE_ANON_KEY)
+            : null);
+
+        if (!client) {
+            return { events: [], photos: [], videos: [], members: [], ideas: [], notices: [], followers: [] };
+        }
+
+        const [evRes, phRes, vidRes, memRes, hubRes, notRes, folRes] = await Promise.all([
+            client.from('atl_events').select('*').order('created_at', { ascending: false }),
+            client.from('photos').select('*').order('created_at', { ascending: false }),
+            client.from('videos').select('*').order('created_at', { ascending: false }),
+            client.from('members').select('*').order('created_at', { ascending: true }),
+            client.from('ideas_suggestions').select('*').order('created_at', { ascending: false }),
+            client.from('notices').select('*').order('created_at', { ascending: false }),
+            client.from('atl_followers').select('*').order('created_at', { ascending: false })
+        ]);
+
+        const hubRows = hubRes.data || [];
+        return {
+            events: evRes.data || [],
+            photos: phRes.data || [],
+            videos: vidRes.data || [],
+            members: memRes.data || [],
+            ideas: hubRows.filter(x => x.kind === 'idea'),
+            notices: notRes.data || [],
+            followers: folRes.data || []
+        };
+    }
+
     class ATLHelpingAI {
-        constructor(roleName) {
-            this.roleName = roleName || 'ATL Visitor';
+        constructor(roleName, sb) {
+            this.roleName = roleName || 'ATL Explorer';
+            this.sb = sb || null;
         }
 
         setRole(roleName) {
-            this.roleName = roleName || 'ATL Visitor';
+            this.roleName = roleName || 'ATL Explorer';
         }
 
-        reply(prompt, contextData = {}) {
-            const raw = String(prompt || '').trim();
-            const q = raw.toLowerCase();
-            const eventsCount = (contextData.events || []).length;
-            const ideasCount = (contextData.ideas || []).length;
-            const membersCount = (contextData.members || []).length;
-            const photosCount = (contextData.photos || []).length;
+        async askLive(prompt, fallbackData = {}) {
+            const live = await fetchLiveSnapshot(this.sb);
+            const data = {
+                events: live.events.length ? live.events : (fallbackData.events || []),
+                photos: live.photos.length ? live.photos : (fallbackData.photos || []),
+                videos: live.videos.length ? live.videos : (fallbackData.videos || []),
+                members: live.members.length ? live.members : (fallbackData.members || []),
+                ideas: live.ideas.length ? live.ideas : (fallbackData.ideas || []),
+                notices: live.notices.length ? live.notices : (fallbackData.notices || []),
+                followers: live.followers.length ? live.followers : (fallbackData.followers || [])
+            };
+
+            const q = String(prompt || '').toLowerCase().trim();
+            const evCount = data.events.length;
+            const phCount = data.photos.length;
+            const vidCount = data.videos.length;
+            const memCount = data.members.length;
+            const ideaCount = data.ideas.length;
+            const folCount = data.followers.length;
 
             if (!q) {
-                return `Ask me anything about **atlinnovators**, **ATL activities**, **why ATL exists**, or your **${this.roleName}** role.`;
+                return `Live status for **${this.roleName}**: **${evCount}** events, **${phCount}** photos, **${vidCount}** videos, **${ideaCount}** ideas, **${memCount}** members, and **${folCount}** followers. Ask about why ATL exists, ATL activities, or how to use the website.`;
             }
 
-            // Why ATL exists
             if (q.includes('why atl') || q.includes('purpose') || q.includes('objective') || q.includes('why is atl') || q.includes('what is atl')) {
                 return `**Why ATL Exists:** Atal Tinkering Labs (ATL) give students a hands-on workspace to build curiosity, creativity, design mindset, computational thinking, and real-world problem-solving skills through DIY STEM experimentation rather than passive memorization alone.`;
             }
 
-            // ATL activities
             if (q.includes('activit') || q.includes('robot') || q.includes('3d') || q.includes('iot') || q.includes('tinker') || q.includes('workshop')) {
-                return `**ATL Activities:** Students work on hands-on projects like line-follower and obstacle-avoiding robots, sensor and microcontroller circuits, smart IoT monitors, 3D modeling and 3D printing, Tinkerfest showcases, and innovation challenges. Currently there are **${eventsCount}** events and **${photosCount}** gallery photos.`;
+                return `**ATL Activities (Live):** Students build line-follower and obstacle-avoiding robots, sensor and microcontroller circuits, smart IoT monitors, 3D designs/prints, and prototypes for hackathons and ideathons. Live counts right now: **${evCount}** events, **${phCount}** photos, and **${vidCount}** videos.`;
             }
 
-            // Hackathons & Ideathons
-            if (q.includes('hackathon') || q.includes('ideathon') || q.includes('event') || q.includes('compet')) {
-                return `**Hackathons & Ideathons:** There are currently **${eventsCount}** events listed. You can filter Hackathons vs. Ideathons in the Events section, check dates/venues, or sign in as a Leader/Admin to publish new challenges.`;
+            if (q.includes('hackathon') || q.includes('ideathon') || q.includes('event')) {
+                const latestEv = data.events[0] ? ` Latest event: **${data.events[0].title}** (${data.events[0].event_date}).` : '';
+                return `**Hackathons & Ideathons (Live):** There are currently **${evCount}** events in the database.${latestEv}`;
             }
 
-            // Website features & navigation
-            if (q.includes('website') || q.includes('portal') || q.includes('how to') || q.includes('idea') || q.includes('follow') || q.includes('login')) {
-                return `**About the atlinnovators Website:** Anyone in the world can submit ideas in the **Innovative Hub** (**${ideasCount}** ideas so far), share feedback in the **Suggestion Box**, and **Follow** for event/photo reminders. Members, leaders, and admins sign in via **Login** to manage content and custom role dashboards.`;
+            if (q.includes('idea') || q.includes('innovat') || q.includes('suggest')) {
+                const latestIdea = data.ideas[0] ? ` Latest idea: **${data.ideas[0].title}** by ${data.ideas[0].contributor_name}.` : '';
+                return `**Innovative Hub (Live):** There are **${ideaCount}** submitted ideas.${latestIdea} Anyone worldwide can submit an idea from the Innovative Hub section.`;
             }
 
-            // Role & members
-            if (q.includes('role') || q.includes('type') || q.includes('dashboard') || q.includes('member') || q.includes('team')) {
-                return `**Roles & Team (${this.roleName}):** There are **${membersCount}** members in the directory. Every member type—including custom types added by the Admin—gets its own tailored dashboard view.`;
+            if (q.includes('follow') || q.includes('remind') || q.includes('notice')) {
+                return `**Follow & Reminders (Live):** There are **${folCount}** followers subscribed and **${data.notices.length}** notices posted. Visitors can subscribe in the Follow section to receive reminders on events, activities, and photos.`;
             }
 
-            return `**ATL Helping AI (${this.roleName}):** I can help with **why ATL exists**, **ATL activities** (robotics, IoT, 3D printing, hackathons/ideathons), and **how to use the atlinnovators website** (${eventsCount} events, ${ideasCount} ideas, ${membersCount} members). Try asking: *"Why ATL?"*, *"What ATL activities happen?"*, or *"How do I submit an idea?"*`;
+            if (q.includes('website') || q.includes('portal') || q.includes('how to') || q.includes('login') || q.includes('role') || q.includes('type')) {
+                return `**atlinnovators Portal & Roles (${this.roleName}):** The portal includes Events, Photos, Videos, the global Innovative Hub, Suggestion Box, Follow & Reminders, and dynamic role dashboards (**${memCount}** members across roles).`;
+            }
+
+            return `**Live ATL Helping AI (${this.roleName}):** Right now there are **${evCount}** events, **${phCount}** photos, **${vidCount}** videos, **${ideaCount}** ideas, **${memCount}** members, and **${folCount}** followers. Ask me why ATL exists, what ATL activities happen, or how to use any section of the website.`;
         }
     }
 
@@ -101,7 +146,7 @@
     function mountSidePanelAI(contextRef = {}) {
         if (document.getElementById('atl-side-ai-root')) return;
 
-        const ai = new ATLHelpingAI(contextRef.roleName || 'ATL Explorer');
+        const ai = new ATLHelpingAI(contextRef.roleName || 'ATL Explorer', contextRef.supabaseClient || null);
         const root = document.createElement('div');
         root.id = 'atl-side-ai-root';
         root.innerHTML = `
@@ -111,13 +156,13 @@
             </button>
 
             <aside id="atl-ai-drawer"
-                style="position:fixed;top:0;right:0;height:100vh;width:min(390px,94vw);z-index:70;background:#ffffff;border-left:1px solid #e2e8f0;box-shadow:-16px 0 40px -12px rgba(15,23,42,0.25);transform:translateX(100%);transition:transform 0.25s ease;display:flex;flex-direction:column;">
+                style="position:fixed;top:0;right:0;height:100vh;width:min(390px,94vw);z-index:70;background:#ffffff;border-left:1px solid #e2e8f0;box-shadow:-16px 0 40px -12px rgba(15,23,42,0.25);transform:translateX(0);transition:transform 0.25s ease;display:flex;flex-direction:column;">
                 <div style="background:linear-gradient(135deg,#0f172a,#134e4a);color:#fff;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;">
                     <div>
-                        <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#5eead4;">atlinnovators Assistant</div>
+                        <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#5eead4;">Real-Time atlinnovators Assistant</div>
                         <h3 style="font-weight:800;font-size:1rem;margin-top:0.15rem;">ATL Helping AI</h3>
                     </div>
-                    <button id="atl-ai-close" type="button" style="background:rgba(255,255,255,0.12);color:#fff;border:none;border-radius:0.5rem;padding:0.35rem 0.65rem;font-weight:700;cursor:pointer;">✕</button>
+                    <button id="atl-ai-close" type="button" title="Close AI Panel" style="background:rgba(255,255,255,0.14);color:#fff;border:none;border-radius:0.5rem;padding:0.35rem 0.65rem;font-weight:700;cursor:pointer;">✕</button>
                 </div>
 
                 <div style="padding:0.65rem 1rem;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;flex-wrap:wrap;gap:0.35rem;">
@@ -128,7 +173,7 @@
 
                 <div id="atl-ai-messages" style="flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;font-size:0.82rem;background:#f8fafc;">
                     <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:0.9rem;padding:0.75rem;color:#1e293b;line-height:1.45;">
-                        ${formatBasicMarkdown(ai.reply('hello', contextRef.getData ? contextRef.getData() : {}))}
+                        Connecting to live ATL data...
                     </div>
                 </div>
 
@@ -160,17 +205,29 @@
         fab.addEventListener('click', openDrawer);
         closeBtn.addEventListener('click', closeDrawer);
 
-        const sendQuestion = (questionText) => {
+        ai.askLive('', contextRef.getData ? contextRef.getData() : {}).then((welcomeText) => {
+            log.innerHTML = `
+                <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:0.9rem;padding:0.75rem;color:#1e293b;line-height:1.45;">
+                    ${formatBasicMarkdown(welcomeText)}
+                </div>
+            `;
+        });
+
+        const sendQuestion = async (questionText) => {
             const trimmed = String(questionText || '').trim();
             if (!trimmed) return;
             if (contextRef.roleName) ai.setRole(contextRef.roleName);
-            const data = contextRef.getData ? contextRef.getData() : {};
-            const answer = ai.reply(trimmed, data);
+            const fallback = contextRef.getData ? contextRef.getData() : {};
 
             log.innerHTML += `
                 <div style="align-self:flex-end;max-width:85%;background:#0f766e;color:#fff;border-radius:0.9rem;padding:0.6rem 0.8rem;line-height:1.4;">
                     ${escapeHtml(trimmed)}
                 </div>
+            `;
+            log.scrollTop = log.scrollHeight;
+
+            const answer = await ai.askLive(trimmed, fallback);
+            log.innerHTML += `
                 <div style="align-self:flex-start;max-width:92%;background:#ffffff;border:1px solid #e2e8f0;color:#1e293b;border-radius:0.9rem;padding:0.7rem 0.85rem;line-height:1.45;">
                     ${formatBasicMarkdown(answer)}
                 </div>
@@ -187,8 +244,9 @@
 
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            sendQuestion(input.value);
+            const qText = input.value;
             input.value = '';
+            sendQuestion(qText);
         });
     }
 
@@ -241,6 +299,7 @@
 
             const sideCtx = {
                 roleName: activeType,
+                supabaseClient: sb,
                 getData: () => ({ members, events, photos, ideas })
             };
             mountSidePanelAI(sideCtx);
@@ -299,7 +358,7 @@
 
                             <div style="background:#fff;border:1px solid ${theme.border};border-radius:1rem;padding:1.25rem;">
                                 <h4 style="font-weight:800;color:#0f172a;font-size:1rem;margin-bottom:0.5rem;">Role Focus Modules</h4>
-                                <p style="font-size:0.8rem;color:#64748b;margin-bottom:0.75rem;">Click the floating <strong>ATL Helping AI</strong> button on the side anytime for guided answers.</p>
+                                <p style="font-size:0.8rem;color:#64748b;margin-bottom:0.75rem;">The <strong>ATL Helping AI</strong> side panel stays open until you click ✕, and you can reopen it anytime using the bottom-right button.</p>
                                 <ul style="margin:0;padding-left:1.1rem;font-size:0.82rem;color:#334155;line-height:1.7;">
                                     ${caps.widgets.map(w => `<li>${escapeHtml(w)}</li>`).join('')}
                                 </ul>
@@ -323,11 +382,11 @@
 
     function escapeHtml(str) {
         return String(str ?? '').replace(/[&<>"']/g, (c) => ({
-            '&': '&',
-            '<': '<',
-            '>': '>',
-            '"': '"',
-            "'": '''
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
         }[c]));
     }
 })();
