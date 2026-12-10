@@ -65,11 +65,12 @@
                 <a href="#innovative-hub" class="hover:text-teal-700 transition">Ideas Hub</a>
                 <a href="#follow-section" class="hover:text-teal-700 transition">Follow</a>
                 <a href="#team" class="hover:text-teal-700 transition">Team</a>
+                <a href="./dashboard.html" class="hover:text-teal-700 transition">Role Dashboards</a>
             </nav>
 
             <div class="flex items-center gap-2">
                 <a href="#follow-section" class="hidden sm:inline-flex bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
-                    🔔 Follow
+                    Follow
                 </a>
 
                 <div id="user-pill" class="hidden items-center gap-2 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-full">
@@ -77,11 +78,11 @@
                     <span id="nav-user-label" class="text-xs font-bold text-teal-900"></span>
                 </div>
 
-                <button id="open-login-btn" onclick="openLoginModal()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
+                <button id="open-login-btn" type="button" onclick="openLoginModal()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
                     Login
                 </button>
 
-                <button id="logout-btn" onclick="logoutUser()" class="hidden bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                <button id="logout-btn" type="button" onclick="logoutUser()" class="hidden bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
                     Logout
                 </button>
             </div>
@@ -96,31 +97,31 @@
                 <span id="role-hint" class="text-slate-300"></span>
             </div>
             <div class="flex flex-wrap gap-2">
-                <button onclick="openPhotoModal()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                <button type="button" onclick="openPhotoModal()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Upload Photo
                 </button>
-                <button id="act-event" onclick="openEventModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                <button id="act-event" type="button" onclick="openEventModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Hackathon / Ideathon
                 </button>
-                <button id="act-video" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                <button id="act-video" type="button" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Add Video
                 </button>
-                <button id="act-member" onclick="openMemberModal()" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                <button id="act-member" type="button" onclick="openMemberModal()" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Add Member & Login
                 </button>
-                <button id="act-type" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                <button id="act-type" type="button" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Member Type
                 </button>
-                <button id="act-incharge" onclick="openRoleProfileModal('incharge')" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                <button id="act-incharge" type="button" onclick="openRoleProfileModal('incharge')" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     Edit ATL In-Charge
                 </button>
-                <button id="act-facilitator" onclick="openRoleProfileModal('facilitator')" class="hidden bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                <button id="act-facilitator" type="button" onclick="openRoleProfileModal('facilitator')" class="hidden bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     Edit Facilitator
                 </button>
-                <button id="act-notice" onclick="openNoticeModal()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                <button id="act-notice" type="button" onclick="openNoticeModal()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     + Post Notice
                 </button>
-                <button id="act-social" onclick="openSocialModal()" class="hidden bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+                <button id="act-social" type="button" onclick="openSocialModal()" class="hidden bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                     Manage Follow Pages
                 </button>
             </div>
@@ -147,7 +148,7 @@
                     <a href="#innovative-hub" class="bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition">
                         Submit an Idea
                     </a>
-                    <button onclick="openLoginModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm px-5 py-3 rounded-xl transition">
+                    <button type="button" onclick="openLoginModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm px-5 py-3 rounded-xl transition">
                         Member / Leader / Admin Login
                     </button>
                 </div>
@@ -219,7 +220,7 @@
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <button type="submit" id="fol-submit-btn" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm py-2.5 px-4 rounded-xl transition">
-                            🔔 Follow & Get Reminders
+                            Follow & Get Reminders
                         </button>
                         <button type="button" onclick="enableBrowserReminders()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl transition">
                             Browser Alerts
@@ -239,8 +240,8 @@
                         <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Official Social Pages</span>
                         <h3 class="text-2xl font-extrabold text-white mt-0.5">Follow Us on Social Platforms</h3>
                     </div>
-                    <button id="sec-social-btn" onclick="openSocialModal()" class="hidden bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
-                        ✏️ Edit Insta ID / Add Page
+                    <button id="sec-social-btn" type="button" onclick="openSocialModal()" class="hidden bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        Edit Insta ID / Add Page
                     </button>
                 </div>
                 <p class="text-xs sm:text-sm text-slate-300">
@@ -262,11 +263,11 @@
             </div>
             <div class="flex flex-wrap gap-2">
                 <div class="flex gap-1 bg-slate-200/70 p-1 rounded-xl">
-                    <button onclick="setEventFilter('All', this)" class="ev-pill active px-3 py-1.5 rounded-lg text-xs font-bold">All</button>
-                    <button onclick="setEventFilter('Hackathon', this)" class="ev-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Hackathons</button>
-                    <button onclick="setEventFilter('Ideathon', this)" class="ev-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Ideathons</button>
+                    <button type="button" onclick="setEventFilter('All', this)" class="ev-pill active px-3 py-1.5 rounded-lg text-xs font-bold">All</button>
+                    <button type="button" onclick="setEventFilter('Hackathon', this)" class="ev-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Hackathons</button>
+                    <button type="button" onclick="setEventFilter('Ideathon', this)" class="ev-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Ideathons</button>
                 </div>
-                <button id="sec-event-btn" onclick="openEventModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition">
+                <button id="sec-event-btn" type="button" onclick="openEventModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition">
                     + Add Hackathon / Ideathon
                 </button>
             </div>
@@ -284,13 +285,13 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="flex flex-wrap gap-1 bg-slate-200/70 p-1 rounded-xl">
-                        <button onclick="setPhotoFilter('All', this)" class="filter-pill active px-3 py-1.5 rounded-lg text-xs font-bold">All</button>
-                        <button onclick="setPhotoFilter('Robotics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Robotics</button>
-                        <button onclick="setPhotoFilter('3D Printing', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">3D Printing</button>
-                        <button onclick="setPhotoFilter('IoT & Electronics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">IoT</button>
-                        <button onclick="setPhotoFilter('Hackathons', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Events</button>
+                        <button type="button" onclick="setPhotoFilter('All', this)" class="filter-pill active px-3 py-1.5 rounded-lg text-xs font-bold">All</button>
+                        <button type="button" onclick="setPhotoFilter('Robotics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Robotics</button>
+                        <button type="button" onclick="setPhotoFilter('3D Printing', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">3D Printing</button>
+                        <button type="button" onclick="setPhotoFilter('IoT & Electronics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">IoT</button>
+                        <button type="button" onclick="setPhotoFilter('Hackathons', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Events</button>
                     </div>
-                    <button onclick="triggerPhotoUpload()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                    <button type="button" onclick="triggerPhotoUpload()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
                         + Upload Photo
                     </button>
                 </div>
@@ -306,7 +307,7 @@
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ATL Video Gallery</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1">Working prototype demonstrations by JNV Chittoor innovators.</p>
             </div>
-            <button id="sec-video-btn" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+            <button id="sec-video-btn" type="button" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
                 + Add Video
             </button>
         </div>
@@ -399,22 +400,20 @@
     <!-- Separate ATL In-Charge & Separate ATL Facilitator + Leadership & Members -->
     <section id="team" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <div class="grid lg:grid-cols-2 gap-8">
-            <!-- Separate Card 1: ATL In-Charge -->
             <div>
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-2xl font-extrabold text-slate-900">ATL In-Charge</h2>
-                    <button id="sec-incharge-btn" onclick="openRoleProfileModal('incharge')" class="hidden bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                    <button id="sec-incharge-btn" type="button" onclick="openRoleProfileModal('incharge')" class="hidden bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
                         Edit ATL In-Charge
                     </button>
                 </div>
                 <div id="incharge-box"></div>
             </div>
 
-            <!-- Separate Card 2: ATL Facilitator -->
             <div>
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-2xl font-extrabold text-slate-900">ATL Facilitator</h2>
-                    <button id="sec-facilitator-btn" onclick="openRoleProfileModal('facilitator')" class="hidden bg-cyan-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                    <button id="sec-facilitator-btn" type="button" onclick="openRoleProfileModal('facilitator')" class="hidden bg-cyan-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
                         Edit Facilitator
                     </button>
                 </div>
@@ -425,7 +424,7 @@
         <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <h2 class="text-2xl font-extrabold text-slate-900">ATL Leadership & Roles</h2>
-                <button id="sec-type-btn" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                <button id="sec-type-btn" type="button" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
                     + Add Member Type
                 </button>
             </div>
@@ -478,7 +477,7 @@
                     <h3 class="font-bold text-base">Manage Follow Pages & Instagram ID</h3>
                     <p class="text-[11px] text-slate-400">Edit Instagram handle/link or add YouTube / any other page</p>
                 </div>
-                <button onclick="closeModal('social-modal')">✕</button>
+                <button type="button" onclick="closeModal('social-modal')">X</button>
             </div>
             <div class="p-5 space-y-4">
                 <form onsubmit="submitSocialLink(event)" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
@@ -517,7 +516,7 @@
                     <h3 class="font-extrabold text-lg">ATL Portal Sign In</h3>
                     <p class="text-xs text-slate-400">atlinnovators • PM SHRI JNV Chittoor</p>
                 </div>
-                <button onclick="closeModal('login-modal')" class="text-slate-400 hover:text-white text-lg">✕</button>
+                <button type="button" onclick="closeModal('login-modal')" class="text-slate-400 hover:text-white text-lg">X</button>
             </div>
 
             <div class="p-6 space-y-4">
@@ -553,7 +552,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
                 <h3 class="font-bold text-base">Add Hackathon / Ideathon</h3>
-                <button onclick="closeModal('event-modal')">✕</button>
+                <button type="button" onclick="closeModal('event-modal')">X</button>
             </div>
             <form onsubmit="submitEvent(event)" class="p-5 space-y-3">
                 <select id="ev-type" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
@@ -577,7 +576,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
                 <h3 class="font-bold text-base">Create Custom Member Type</h3>
-                <button onclick="closeModal('type-modal')">✕</button>
+                <button type="button" onclick="closeModal('type-modal')">X</button>
             </div>
             <form onsubmit="submitMemberType(event)" class="p-5 space-y-3.5">
                 <div>
@@ -601,7 +600,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
                 <h3 class="font-bold text-base">Upload Lab Photo</h3>
-                <button onclick="closeModal('photo-modal')">✕</button>
+                <button type="button" onclick="closeModal('photo-modal')">X</button>
             </div>
             <form onsubmit="submitPhoto(event)" class="p-5 space-y-3.5">
                 <input type="text" id="p-title" required placeholder="Photo Title *" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
@@ -627,7 +626,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
                 <h3 class="font-bold text-base">Add Project Video</h3>
-                <button onclick="closeModal('video-modal')">✕</button>
+                <button type="button" onclick="closeModal('video-modal')">X</button>
             </div>
             <form onsubmit="submitVideo(event)" class="p-5 space-y-3.5">
                 <input type="text" id="v-title" required placeholder="Video Title *" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
@@ -648,7 +647,7 @@
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl my-6">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
                 <h3 class="font-bold text-base">Add ATL Member, Photo & Login</h3>
-                <button onclick="closeModal('member-modal')">✕</button>
+                <button type="button" onclick="closeModal('member-modal')">X</button>
             </div>
             <form onsubmit="submitMember(event)" class="p-5 space-y-3">
                 <div class="grid grid-cols-2 gap-3">
@@ -712,7 +711,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl my-6">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
                 <h3 id="rp-modal-title" class="font-bold text-base">Edit Role Profile</h3>
-                <button onclick="closeModal('role-profile-modal')">✕</button>
+                <button type="button" onclick="closeModal('role-profile-modal')">X</button>
             </div>
             <form onsubmit="submitRoleProfile(event)" class="p-5 space-y-3">
                 <input type="hidden" id="rp-key" value="incharge">
@@ -743,7 +742,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
                 <h3 class="font-bold text-base">Post ATL Notice</h3>
-                <button onclick="closeModal('notice-modal')">✕</button>
+                <button type="button" onclick="closeModal('notice-modal')">X</button>
             </div>
             <form onsubmit="submitNotice(event)" class="p-5 space-y-3">
                 <input type="text" id="n-title" required placeholder="Notice Title *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
@@ -771,7 +770,7 @@
                     <h4 id="viewer-title" class="font-bold text-base"></h4>
                     <p id="viewer-sub" class="text-xs text-slate-400 mt-0.5"></p>
                 </div>
-                <button onclick="closeViewer()" class="bg-slate-800 px-3.5 py-1.5 rounded-lg text-xs font-bold">Close</button>
+                <button type="button" onclick="closeViewer()" class="bg-slate-800 px-3.5 py-1.5 rounded-lg text-xs font-bold">Close</button>
             </div>
         </div>
     </div>
@@ -1071,7 +1070,6 @@
             renderMembers();
         }
 
-        // Followers & Reminders
         async function submitFollow(e) {
             e.preventDefault();
             if (!sb) return toast('Database not connected.');
@@ -1128,7 +1126,6 @@
             `).join('');
         }
 
-        // Social Follow Links (Editable Instagram ID + Custom Pages)
         function buildSocialUrl(platform, handleOrUrl, explicitUrl) {
             if (explicitUrl) return explicitUrl;
             const cleanHandle = (handleOrUrl || '').trim().replace(/^@/, '');
@@ -1155,13 +1152,13 @@
                             <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">${esc(s.platform)}</span>
                             <h4 class="font-bold text-white text-base mt-2">${esc(s.handle_or_label)}</h4>
                         </div>
-                        ${isAdmin && isDbRow ? `<button onclick="deleteSocialLink('${s.id}')" class="text-xs text-rose-400 font-bold hover:underline">Remove</button>` : ''}
+                        ${isAdmin && isDbRow ? `<button type="button" onclick="deleteSocialLink('${s.id}')" class="text-xs text-rose-400 font-bold hover:underline">Remove</button>` : ''}
                     </div>
                     <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
                         <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl transition">
-                            Follow ${esc(s.platform)} →
+                            Follow ${esc(s.platform)}
                         </a>
-                        ${isAdmin ? `<button onclick="prefillSocialForm('${esc(s.platform)}', '${esc(s.handle_or_label)}', '${esc(s.url)}')" class="text-[11px] text-teal-300 font-bold hover:underline">Edit</button>` : ''}
+                        ${isAdmin ? `<button type="button" onclick="prefillSocialForm('${esc(s.platform)}', '${esc(s.handle_or_label)}', '${esc(s.url)}')" class="text-[11px] text-teal-300 font-bold hover:underline">Edit</button>` : ''}
                     </div>
                 </div>`;
             }).join('');
@@ -1235,7 +1232,6 @@
             renderAdminSocialList();
         }
 
-        // Hackathons & Ideathons
         function setEventFilter(type, btn) {
             eventFilter = type;
             document.querySelectorAll('.ev-pill').forEach(b => {
@@ -1266,14 +1262,14 @@
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border ${badgeStyle}">${esc(ev.event_type)}</span>
-                            ${canManage ? `<button onclick="deleteEvent('${ev.id}')" class="text-xs font-bold text-rose-600 hover:underline">Delete</button>` : ''}
+                            ${canManage ? `<button type="button" onclick="deleteEvent('${ev.id}')" class="text-xs font-bold text-rose-600 hover:underline">Delete</button>` : ''}
                         </div>
                         <h3 class="font-extrabold text-slate-900 text-lg mt-3">${esc(ev.title)}</h3>
                         <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${esc(ev.description)}</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                        <span>📅 ${esc(ev.event_date)} • 📍 ${esc(ev.venue_or_mode)}</span>
-                        ${ev.link_url ? `<a href="${esc(ev.link_url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-700 hover:underline">Open →</a>` : ''}
+                        <span>${esc(ev.event_date)} • ${esc(ev.venue_or_mode)}</span>
+                        ${ev.link_url ? `<a href="${esc(ev.link_url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-700 hover:underline">Open</a>` : ''}
                     </div>
                 </div>`;
             }).join('');
@@ -1320,7 +1316,6 @@
             await refreshData();
         }
 
-        // Custom Member Types
         function openTypeModal() {
             document.getElementById('mt-name').value = '';
             document.getElementById('mt-leader').checked = true;
@@ -1350,7 +1345,6 @@
             if (mTypeSel) mTypeSel.value = typeName;
         }
 
-        // Ideas & Suggestions
         function renderIdeas() {
             const wall = document.getElementById('ideas-wall');
             const isAdmin = profile?.role === 'admin';
@@ -1368,14 +1362,14 @@
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-amber-400/20 text-amber-300">${esc(item.category || 'Innovation')}</span>
-                            ${isAdmin ? `<button onclick="deleteHubItem('${item.id}')" class="text-[11px] text-rose-400 font-bold hover:underline">Delete</button>` : ''}
+                            ${isAdmin ? `<button type="button" onclick="deleteHubItem('${item.id}')" class="text-[11px] text-rose-400 font-bold hover:underline">Delete</button>` : ''}
                         </div>
                         <h4 class="font-bold text-white text-base mt-2">${esc(item.title)}</h4>
                         <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${esc(item.details)}</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-700/80 text-[11px] text-teal-300 font-semibold flex justify-between">
                         <span>${esc(item.contributor_name)}</span>
-                        <span>🌍 ${esc(item.location_or_role || 'Worldwide')}</span>
+                        <span>${esc(item.location_or_role || 'Worldwide')}</span>
                     </div>
                 </div>
             `).join('');
@@ -1399,7 +1393,7 @@
                         </div>
                         <p class="text-xs text-slate-600 mt-1 leading-relaxed">${esc(s.details)}</p>
                     </div>
-                    ${isAdmin ? `<button onclick="deleteHubItem('${s.id}')" class="text-xs text-rose-600 font-bold hover:underline shrink-0">Delete</button>` : ''}
+                    ${isAdmin ? `<button type="button" onclick="deleteHubItem('${s.id}')" class="text-xs text-rose-600 font-bold hover:underline shrink-0">Delete</button>` : ''}
                 </div>
             `).join('');
         }
@@ -1475,7 +1469,7 @@
                         <p class="text-xs font-bold text-slate-900 mt-1">${esc(n.title)}</p>
                         <p class="text-[11px] text-slate-500">${esc(n.description)}</p>
                     </div>
-                    ${isAdmin ? `<button onclick="deleteNotice('${n.id}')" class="text-xs text-rose-500 font-bold">✕</button>` : ''}
+                    ${isAdmin ? `<button type="button" onclick="deleteNotice('${n.id}')" class="text-xs text-rose-500 font-bold">X</button>` : ''}
                 </div>
             `).join('');
         }
@@ -1506,7 +1500,7 @@
                     <div onclick="viewPhoto('${p.id}')" class="relative h-52 bg-slate-900 cursor-pointer overflow-hidden">
                         <img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
                         <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 text-white">${esc(p.category)}</span>
-                        ${canDelete ? `<button onclick="event.stopPropagation(); deletePhoto('${p.id}')" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Delete</button>` : ''}
+                        ${canDelete ? `<button type="button" onclick="event.stopPropagation(); deletePhoto('${p.id}')" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Delete</button>` : ''}
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between">
                         <div>
@@ -1515,7 +1509,7 @@
                         </div>
                         <div class="flex items-center justify-between text-[11px] text-slate-400 mt-3 pt-2 border-t border-slate-100">
                             <span>By ${esc(p.uploaded_by || 'ATL Member')}</span>
-                            ${canDelete ? `<button onclick="deletePhoto('${p.id}')" class="text-rose-600 font-bold hover:underline">Delete</button>` : ''}
+                            ${canDelete ? `<button type="button" onclick="deletePhoto('${p.id}')" class="text-rose-600 font-bold hover:underline">Delete</button>` : ''}
                         </div>
                     </div>
                 </div>
@@ -1537,8 +1531,8 @@
                 <div class="glass-card overflow-hidden flex flex-col">
                     <div onclick="viewVideo('${v.id}')" class="relative h-48 bg-slate-900 cursor-pointer flex items-center justify-center group">
                         <img src="${esc(thumb)}" class="w-full h-full object-cover opacity-80">
-                        <div class="absolute w-12 h-12 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-lg group-hover:scale-110 transition">▶</div>
-                        ${canDelete ? `<button onclick="event.stopPropagation(); deleteVideo('${v.id}')" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Delete</button>` : ''}
+                        <div class="absolute w-12 h-12 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-lg group-hover:scale-110 transition">Play</div>
+                        ${canDelete ? `<button type="button" onclick="event.stopPropagation(); deleteVideo('${v.id}')" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Delete</button>` : ''}
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between">
                         <div>
@@ -1546,7 +1540,7 @@
                             <h3 class="font-bold text-slate-900 text-sm mt-0.5">${esc(v.title)}</h3>
                             <p class="text-xs text-slate-500 mt-1">${esc(v.description || '')}</p>
                         </div>
-                        ${canDelete ? `<div class="mt-3 pt-2 border-t border-slate-100 text-right"><button onclick="deleteVideo('${v.id}')" class="text-[11px] text-rose-600 font-bold hover:underline">Delete Video</button></div>` : ''}
+                        ${canDelete ? `<div class="mt-3 pt-2 border-t border-slate-100 text-right"><button type="button" onclick="deleteVideo('${v.id}')" class="text-[11px] text-rose-600 font-bold hover:underline">Delete Video</button></div>` : ''}
                     </div>
                 </div>`;
             }).join('');
@@ -1559,7 +1553,6 @@
             return `<div class="${sizeClass} rounded-2xl ${bgClass} text-white font-extrabold flex items-center justify-center shrink-0">${esc((name || 'A').charAt(0).toUpperCase())}</div>`;
         }
 
-        // Separate Cards for ATL In-Charge (id=1) and ATL Facilitator (id=2)
         function renderRoleCard(containerId, person, roleHeading, roleKey) {
             const box = document.getElementById(containerId);
             if (!box) return;
@@ -1578,9 +1571,9 @@
                         <p class="text-xs font-semibold text-teal-700">${esc(person.designation)} • ${esc(person.specialization)}</p>
                         <p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(person.bio)}</p>
                         <div class="flex flex-wrap justify-center sm:justify-start gap-3 mt-3 text-[11px] font-semibold text-slate-700">
-                            <span>📧 ${esc(person.email)}</span>
-                            <span>📞 ${esc(person.phone)}</span>
-                            <span>🕒 ${esc(person.office_hours)}</span>
+                            <span>${esc(person.email)}</span>
+                            <span>${esc(person.phone)}</span>
+                            <span>${esc(person.office_hours)}</span>
                         </div>
                     </div>
                 </div>`;
@@ -1711,9 +1704,9 @@
                     </td>
                     <td class="py-3 px-4 text-xs text-slate-600">${esc(m.class_section)}</td>
                     <td class="py-3 px-4 text-xs font-semibold text-slate-700">${esc(m.squad)}</td>
-                    <td class="py-3 px-4 text-xs text-teal-700 font-medium">${esc(m.project_title || '—')}</td>
+                    <td class="py-3 px-4 text-xs text-teal-700 font-medium">${esc(m.project_title || '-')}</td>
                     <td class="py-3 px-4 text-xs text-slate-600">${(m.skills || []).join(', ')}</td>
-                    ${canEdit ? `<td class="py-3 px-4 text-right"><button onclick="deleteMember('${m.id}')" class="text-xs font-bold text-rose-600 hover:underline">Remove</button></td>` : ''}
+                    ${canEdit ? `<td class="py-3 px-4 text-right"><button type="button" onclick="deleteMember('${m.id}')" class="text-xs font-bold text-rose-600 hover:underline">Remove</button></td>` : ''}
                 </tr>`;
             }).join('');
         }
@@ -2005,7 +1998,13 @@
         }
 
         function esc(s) {
-return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            return String(s ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[c]));
         }
 
         boot();
