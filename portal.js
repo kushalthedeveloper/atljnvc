@@ -10,6 +10,57 @@ let profile = null;
 let photoFilter = 'All';
 let eventFilter = 'All';
 
+const ROLE_UI_THEMES = {
+    guest: {
+        label: 'Public Explorer',
+        heroGradient: 'linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #0f766e 100%)',
+        barBg: '#0f172a',
+        badgeBg: '#99f6e4',
+        badgeText: '#115e59',
+        pageBg: '#f8fafc',
+        eyebrow: 'atlinnovators • PM SHRI JNV Chittoor, Andhra Pradesh',
+        headline: 'Where Young Minds Build Real-World Prototypes.',
+        subtext: 'Welcome to atlinnovators—the Atal Tinkering Lab & Innovative Hub of PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor. Follow our page for reminders or share your ideas from anywhere in the world.',
+        hint: 'Public View: Explore events, photos, videos, and submit ideas.'
+    },
+    student: {
+        label: 'Student Innovator',
+        heroGradient: 'linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0ea5e9 100%)',
+        barBg: '#0c4a6e',
+        badgeBg: '#bae6fd',
+        badgeText: '#0c4a6e',
+        pageBg: '#f0f9ff',
+        eyebrow: 'STUDENT MAKER WORKSPACE • PM SHRI JNV CHITTOOR',
+        headline: 'Build, Test & Showcase Your ATL Prototypes.',
+        subtext: 'You are signed in as an ATL Student Innovator. Upload your lab build photos, join active hackathons and ideathons, and publish prototype concepts to the Innovative Hub.',
+        hint: 'Student Access: Upload project photos, join hackathons/ideathons & submit ideas.'
+    },
+    group_leader: {
+        label: 'Squad / Group Leader',
+        heroGradient: 'linear-gradient(135deg, #1e1b4b 0%, #78350f 55%, #d97706 100%)',
+        barBg: '#1e1b4b',
+        badgeBg: '#fde68a',
+        badgeText: '#78350f',
+        pageBg: '#fffbeb',
+        eyebrow: 'SQUAD LEADER COMMAND • PM SHRI JNV CHITTOOR',
+        headline: 'Lead Your Squad, Publish Events & Curate Demos.',
+        subtext: 'You are signed in with Group Leader privileges. Launch hackathons and ideathons, upload/manage team photos and videos, and onboard squad members.',
+        hint: 'Leader Access: Manage events, upload/delete photos & videos, and add squad members.'
+    },
+    admin: {
+        label: 'ATL Executive Admin',
+        heroGradient: 'linear-gradient(135deg, #090d16 0%, #3b0764 55%, #6d28d9 100%)',
+        barBg: '#1e1035',
+        badgeBg: '#ddd6fe',
+        badgeText: '#3b0764',
+        pageBg: '#faf5ff',
+        eyebrow: 'EXECUTIVE ADMIN CONTROL CENTER • PM SHRI JNV CHITTOOR',
+        headline: 'Full Portal Governance, Roles & Live Operations.',
+        subtext: 'Full Administrator access active. Manage ATL In-Charge & Facilitator profiles, create custom member types & logins, post official notices, manage followers, and control all media.',
+        hint: 'Admin Access: Full control over notices, faculty profiles, custom member types, logins, social pages & media.'
+    }
+};
+
 const DEFAULT_TYPES = [
     { type_name: 'ATL Chairman', is_leader: true },
     { type_name: 'ATL Treasury', is_leader: true },
@@ -48,14 +99,23 @@ async function boot() {
         if (sessionData?.session?.user) {
             user = sessionData.session.user;
             await loadProfile();
+        } else {
+            updateRoleUI();
         }
         sb.auth.onAuthStateChange(async (_event, session) => {
-            if (session?.user) { user = session.user; await loadProfile(); }
-            else { user = null; profile = null; updateRoleUI(); }
+            if (session?.user) {
+                user = session.user;
+                await loadProfile();
+            } else {
+                user = null;
+                profile = null;
+                updateRoleUI();
+            }
         });
         await refreshData();
     } catch (err) {
         console.error('Boot error:', err);
+        updateRoleUI();
         renderAll(true);
     } finally {
         if (new URLSearchParams(window.location.search).get('login') === '1' && !user) openLoginModal();
@@ -67,12 +127,18 @@ async function loadProfile() {
     try {
         const { data } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
         profile = data || {
-            id: user.id, email: user.email,
+            id: user.id,
+            email: user.email,
             full_name: user.user_metadata?.full_name || getDisplayUsername(user.email),
-            role: user.user_metadata?.role || 'admin'
+            role: user.user_metadata?.role || 'student'
         };
     } catch (_e) {
-        profile = { id: user.id, email: user.email, full_name: getDisplayUsername(user.email), role: 'admin' };
+        profile = {
+            id: user.id,
+            email: user.email,
+            full_name: getDisplayUsername(user.email),
+            role: user.user_metadata?.role || 'student'
+        };
     }
     updateRoleUI();
 }
@@ -108,7 +174,18 @@ async function refreshData() {
     db.suggestions = allHub.filter(x => x.kind === 'suggestion');
 
     syncMemberTypeDropdowns();
+    updateRoleUI();
     renderAll(!!n.error);
+}
+
+function getMatchedMemberRecord() {
+    if (!user || !db.members.length) return null;
+    const display = getDisplayUsername(user.email).toLowerCase();
+    const fullName = String(profile?.full_name || '').toLowerCase();
+    return db.members.find(m =>
+        (fullName && String(m.full_name || '').toLowerCase() === fullName) ||
+        (display && String(m.atl_id || '').toLowerCase().replace(/[^a-z0-9]/g, '').includes(display.replace(/[^a-z0-9]/g, '')))
+    ) || null;
 }
 
 function syncMemberTypeDropdowns() {
@@ -125,8 +202,12 @@ function openLoginModal() {
 }
 
 function selectLoginTab(btn) {
-    document.querySelectorAll('.role-tab').forEach(b => { b.classList.remove('active'); b.classList.add('text-slate-700'); });
-    btn.classList.add('active'); btn.classList.remove('text-slate-700');
+    document.querySelectorAll('.role-tab').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-slate-700');
+    });
+    btn.classList.add('active');
+    btn.classList.remove('text-slate-700');
 }
 
 async function submitLogin(e) {
@@ -137,10 +218,17 @@ async function submitLogin(e) {
     const rawUsername = document.getElementById('login-username').value.trim();
     const email = usernameToAuthEmail(rawUsername);
     const password = document.getElementById('login-password').value;
-    msg.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Signing in...';
+    msg.classList.add('hidden');
+    btn.disabled = true;
+    btn.textContent = 'Signing in...';
     const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    btn.disabled = false; btn.textContent = 'Sign In';
-    if (error) { msg.textContent = error.message; msg.classList.remove('hidden'); return; }
+    btn.disabled = false;
+    btn.textContent = 'Sign In';
+    if (error) {
+        msg.textContent = error.message;
+        msg.classList.remove('hidden');
+        return;
+    }
     user = data.user;
     await loadProfile();
     closeModal('login-modal');
@@ -150,25 +238,70 @@ async function submitLogin(e) {
 
 async function logoutUser() {
     if (sb) await sb.auth.signOut();
-    user = null; profile = null; updateRoleUI(); renderAll(); toast('Logged out.');
+    user = null;
+    profile = null;
+    updateRoleUI();
+    renderAll();
+    toast('Logged out.');
 }
 
 function updateRoleUI() {
-    const role = profile?.role || null;
-    const logged = !!user && !!role;
+    const role = (user && profile?.role) ? profile.role : 'guest';
+    const logged = role !== 'guest';
+    const theme = ROLE_UI_THEMES[role] || ROLE_UI_THEMES.guest;
+    const memberRec = logged ? getMatchedMemberRecord() : null;
+    const customType = memberRec?.member_type || null;
+
+    // Apply role-specific page & hero styling so every login has a distinct UI
+    document.body.style.backgroundColor = theme.pageBg;
+    const heroSec = document.getElementById('home');
+    if (heroSec) {
+        heroSec.style.background = theme.heroGradient;
+        const eyebrowEl = heroSec.querySelector('span');
+        const h2El = heroSec.querySelector('h2');
+        const pEl = heroSec.querySelector('p');
+        if (eyebrowEl) eyebrowEl.textContent = customType ? `${customType.toUpperCase()} INTERFACE • PM SHRI JNV CHITTOOR` : theme.eyebrow;
+        if (h2El) h2El.textContent = customType ? `Welcome, ${profile?.full_name || getDisplayUsername(user?.email)} (${customType})` : theme.headline;
+        if (pEl) pEl.textContent = theme.subtext;
+    }
+
     document.getElementById('open-login-btn')?.classList.toggle('hidden', logged);
     document.getElementById('logout-btn')?.classList.toggle('hidden', !logged);
     document.getElementById('user-pill')?.classList.toggle('hidden', !logged);
     document.getElementById('user-pill')?.classList.toggle('flex', logged);
-    document.getElementById('workspace-bar')?.classList.toggle('hidden', !logged);
-    if (logged) {
-        document.getElementById('nav-user-label').textContent = `${getDisplayUsername(user.email)} (${role})`;
-        document.getElementById('role-badge').textContent = role.replace('_', ' ');
+
+    const workspaceBar = document.getElementById('workspace-bar');
+    if (workspaceBar) {
+        workspaceBar.classList.toggle('hidden', !logged);
+        workspaceBar.style.backgroundColor = theme.barBg;
     }
+
+    if (logged) {
+        const displayUser = getDisplayUsername(user.email);
+        const roleLabel = customType ? `${customType} • ${theme.label}` : theme.label;
+        document.getElementById('nav-user-label').textContent = `${displayUser} (${customType || role})`;
+        const badge = document.getElementById('role-badge');
+        if (badge) {
+            badge.textContent = roleLabel;
+            badge.style.backgroundColor = theme.badgeBg;
+            badge.style.color = theme.badgeText;
+        }
+        const hintEl = document.getElementById('role-hint');
+        if (hintEl) hintEl.textContent = theme.hint;
+    }
+
     const isAdmin = role === 'admin';
     const isLeaderOrAdmin = role === 'admin' || role === 'group_leader';
+
+    // Leader + Admin controls
     ['act-event', 'sec-event-btn', 'act-video', 'sec-video-btn', 'act-member', 'th-actions'].forEach(id => show(id, isLeaderOrAdmin));
-    ['act-type', 'sec-type-btn', 'act-incharge', 'sec-incharge-btn', 'act-facilitator', 'sec-facilitator-btn', 'act-notice', 'act-social', 'sec-social-btn', 'admin-followers-box'].forEach(id => show(id, isAdmin));
+
+    // Admin-only controls
+    [
+        'act-type', 'sec-type-btn', 'act-incharge', 'sec-incharge-btn',
+        'act-facilitator', 'sec-facilitator-btn', 'act-notice',
+        'act-social', 'sec-social-btn', 'admin-followers-box'
+    ].forEach(id => show(id, isAdmin));
 }
 
 function renderAll(skipNotices = false) {
@@ -178,11 +311,17 @@ function renderAll(skipNotices = false) {
     document.getElementById('count-photos').textContent = db.photos.length;
     document.getElementById('count-ideas').textContent = db.ideas.length;
     if (!skipNotices) renderNotices();
-    renderFollowers(); renderSocialLinks(); renderEvents(); renderPhotos(); renderVideos();
-    renderIdeas(); renderSuggestions();
+    renderFollowers();
+    renderSocialLinks();
+    renderEvents();
+    renderPhotos();
+    renderVideos();
+    renderIdeas();
+    renderSuggestions();
     renderRoleCard('incharge-box', db.incharge, 'ATL In-Charge', 'incharge');
     renderRoleCard('facilitator-box', db.facilitator, 'ATL Facilitator', 'facilitator');
-    renderLeaders(); renderMembers();
+    renderLeaders();
+    renderMembers();
 }
 
 async function submitFollow(e) {
@@ -195,7 +334,9 @@ async function submitFollow(e) {
         notify_ideas: document.getElementById('fol-ideas').checked
     }, { onConflict: 'email' });
     if (error) return toast(error.message);
-    e.target.reset(); toast('Following atlinnovators for reminders!'); await refreshData();
+    e.target.reset();
+    toast('Following atlinnovators for reminders!');
+    await refreshData();
 }
 
 function enableBrowserReminders() {
@@ -266,18 +407,26 @@ async function submitSocialLink(e) {
         ? await sb.from('social_links').update({ handle_or_label: handle, url: finalUrl }).eq('id', existing.id)
         : await sb.from('social_links').insert([{ platform, handle_or_label: handle, url: finalUrl, sort_order: db.socialLinks.length + 1 }]);
     if (error) return toast(error.message);
-    toast('Follow link saved!'); await refreshData(); renderAdminSocialList();
+    toast('Follow link saved!');
+    await refreshData();
+    renderAdminSocialList();
 }
 
 async function deleteSocialLink(id) {
     await sb.from('social_links').delete().eq('id', id);
-    toast('Removed.'); await refreshData(); renderAdminSocialList();
+    toast('Removed.');
+    await refreshData();
+    renderAdminSocialList();
 }
 
 function setEventFilter(type, btn) {
     eventFilter = type;
-    document.querySelectorAll('.ev-pill').forEach(b => { b.classList.remove('active'); b.classList.add('text-slate-600'); });
-    btn.classList.add('active'); btn.classList.remove('text-slate-600');
+    document.querySelectorAll('.ev-pill').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-slate-600');
+    });
+    btn.classList.add('active');
+    btn.classList.remove('text-slate-600');
     renderEvents();
 }
 
@@ -301,18 +450,33 @@ async function submitEvent(e) {
         description: document.getElementById('ev-desc').value.trim()
     }]);
     if (error) return toast(error.message);
-    closeModal('event-modal'); toast('Event published!'); await refreshData();
+    closeModal('event-modal');
+    toast('Event published!');
+    await refreshData();
 }
 
-async function deleteEvent(id) { await sb.from('atl_events').delete().eq('id', id); toast('Deleted.'); await refreshData(); }
-function openTypeModal() { document.getElementById('existing-types-chips').innerHTML = db.memberTypes.map(t => `<span class="text-[11px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">${esc(t.type_name)}</span>`).join(''); document.getElementById('type-modal').classList.remove('hidden'); }
+async function deleteEvent(id) {
+    await sb.from('atl_events').delete().eq('id', id);
+    toast('Deleted.');
+    await refreshData();
+}
+
+function openTypeModal() {
+    document.getElementById('existing-types-chips').innerHTML = db.memberTypes.map(t => `<span class="text-[11px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">${esc(t.type_name)}</span>`).join('');
+    document.getElementById('type-modal').classList.remove('hidden');
+}
 
 async function submitMemberType(e) {
     e.preventDefault();
     const typeName = document.getElementById('mt-name').value.trim();
-    const { error } = await sb.from('member_types').insert([{ type_name: typeName, is_leader: document.getElementById('mt-leader').checked }]);
+    const { error } = await sb.from('member_types').insert([{
+        type_name: typeName,
+        is_leader: document.getElementById('mt-leader').checked
+    }]);
     if (error) return toast(error.message);
-    closeModal('type-modal'); toast(`Added "${typeName}"!`); await refreshData();
+    closeModal('type-modal');
+    toast(`Added "${typeName}"!`);
+    await refreshData();
 }
 
 function renderIdeas() {
@@ -338,7 +502,9 @@ async function submitIdea(e) {
         details: document.getElementById('idea-desc').value.trim()
     }]);
     if (error) return toast(error.message);
-    e.target.reset(); toast('Idea submitted!'); await refreshData();
+    e.target.reset();
+    toast('Idea submitted!');
+    await refreshData();
 }
 
 async function submitSuggestion(e) {
@@ -352,10 +518,16 @@ async function submitSuggestion(e) {
         details: document.getElementById('sug-text').value.trim()
     }]);
     if (error) return toast(error.message);
-    e.target.reset(); toast('Suggestion sent!'); await refreshData();
+    e.target.reset();
+    toast('Suggestion sent!');
+    await refreshData();
 }
 
-async function deleteHubItem(id) { await sb.from('ideas_suggestions').delete().eq('id', id); toast('Removed.'); await refreshData(); }
+async function deleteHubItem(id) {
+    await sb.from('ideas_suggestions').delete().eq('id', id);
+    toast('Removed.');
+    await refreshData();
+}
 
 function renderNotices() {
     const box = document.getElementById('notices-box');
@@ -365,8 +537,12 @@ function renderNotices() {
 
 function setPhotoFilter(cat, btn) {
     photoFilter = cat;
-    document.querySelectorAll('.filter-pill').forEach(b => { b.classList.remove('active'); b.classList.add('text-slate-600'); });
-    btn.classList.add('active'); btn.classList.remove('text-slate-600');
+    document.querySelectorAll('.filter-pill').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-slate-600');
+    });
+    btn.classList.add('active');
+    btn.classList.remove('text-slate-600');
     renderPhotos();
 }
 
@@ -394,7 +570,10 @@ function renderAvatar(name, photoUrl, sizeClass = 'w-12 h-12 text-lg', bgClass =
 function renderRoleCard(containerId, person, roleHeading, roleKey) {
     const box = document.getElementById(containerId);
     if (!box) return;
-    if (!person) { box.innerHTML = `<div class="glass-card p-6 text-center text-xs text-slate-500">${esc(roleHeading)} not added yet.</div>`; return; }
+    if (!person) {
+        box.innerHTML = `<div class="glass-card p-6 text-center text-xs text-slate-500">${esc(roleHeading)} not added yet.</div>`;
+        return;
+    }
     box.innerHTML = `<div class="glass-card p-6 flex flex-col sm:flex-row gap-5 items-center h-full">${renderAvatar(person.name, person.photo_url, 'w-20 h-20 text-2xl', roleKey === 'facilitator' ? 'bg-cyan-700' : 'bg-teal-700')}<div class="flex-1"><span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-teal-50 text-teal-800">${esc(roleHeading)} • ${esc(person.qualification)}</span><h3 class="text-lg font-extrabold text-slate-900 mt-1">${esc(person.name)}</h3><p class="text-xs font-semibold text-teal-700">${esc(person.designation)} • ${esc(person.specialization)}</p><p class="text-xs text-slate-600 mt-2">${esc(person.bio)}</p><p class="text-[11px] font-semibold text-slate-700 mt-2">${esc(person.email)} • ${esc(person.phone)} • ${esc(person.office_hours)}</p></div></div>`;
 }
 
@@ -422,17 +601,27 @@ async function submitRoleProfile(e) {
     let photoUrl = document.getElementById('rp-photo-url').value.trim();
     if (file) photoUrl = await uploadToBucket(file, 'avatars');
     const { error } = await sb.from('instructor').upsert({
-        id: recordId, name: document.getElementById('rp-name').value.trim(),
-        designation: document.getElementById('rp-desig').value.trim(), photo_url: photoUrl || null,
-        qualification: document.getElementById('rp-qual').value.trim(), specialization: document.getElementById('rp-spec').value.trim(),
-        email: document.getElementById('rp-email').value.trim(), phone: document.getElementById('rp-phone').value.trim(),
-        office_hours: document.getElementById('rp-hours').value.trim(), bio: document.getElementById('rp-bio').value.trim()
+        id: recordId,
+        name: document.getElementById('rp-name').value.trim(),
+        designation: document.getElementById('rp-desig').value.trim(),
+        photo_url: photoUrl || null,
+        qualification: document.getElementById('rp-qual').value.trim(),
+        specialization: document.getElementById('rp-spec').value.trim(),
+        email: document.getElementById('rp-email').value.trim(),
+        phone: document.getElementById('rp-phone').value.trim(),
+        office_hours: document.getElementById('rp-hours').value.trim(),
+        bio: document.getElementById('rp-bio').value.trim()
     });
     if (error) return toast(error.message);
-    closeModal('role-profile-modal'); toast('Profile saved!'); await refreshData();
+    closeModal('role-profile-modal');
+    toast('Profile saved!');
+    await refreshData();
 }
 
-function getMemberTypeLabel(m) { return m.member_type || (m.is_group_leader ? 'Group Leader' : 'Student Member'); }
+function getMemberTypeLabel(m) {
+    return m.member_type || (m.is_group_leader ? 'Group Leader' : 'Student Member');
+}
+
 function isFeaturedLeadershipType(t) {
     const found = db.memberTypes.find(x => x.type_name === t);
     if (found) return !!found.is_leader;
@@ -462,7 +651,13 @@ async function deleteVideo(id) { await sb.from('videos').delete().eq('id', id); 
 async function deleteNotice(id) { await sb.from('notices').delete().eq('id', id); toast('Notice deleted.'); await refreshData(); }
 async function deleteMember(id) { await sb.from('members').delete().eq('id', id); toast('Member removed.'); await refreshData(); }
 
-function triggerPhotoUpload() { if (!user) { toast('Please log in first.'); return openLoginModal(); } openPhotoModal(); }
+function triggerPhotoUpload() {
+    if (!user) {
+        toast('Please log in first.');
+        return openLoginModal();
+    }
+    openPhotoModal();
+}
 function openPhotoModal() { document.getElementById('photo-modal').classList.remove('hidden'); }
 function openVideoModal() { document.getElementById('video-modal').classList.remove('hidden'); }
 function openNoticeModal() { document.getElementById('notice-modal').classList.remove('hidden'); }
@@ -492,12 +687,16 @@ async function submitPhoto(e) {
     let url = document.getElementById('p-url').value.trim();
     if (file) url = await uploadToBucket(file, 'photos');
     const { error } = await sb.from('photos').insert([{
-        title: document.getElementById('p-title').value.trim(), category: document.getElementById('p-cat').value,
-        image_url: url, description: document.getElementById('p-desc').value.trim(),
+        title: document.getElementById('p-title').value.trim(),
+        category: document.getElementById('p-cat').value,
+        image_url: url,
+        description: document.getElementById('p-desc').value.trim(),
         uploaded_by: profile?.full_name || getDisplayUsername(user.email)
     }]);
     if (error) return toast(error.message);
-    closeModal('photo-modal'); toast('Photo uploaded!'); await refreshData();
+    closeModal('photo-modal');
+    toast('Photo uploaded!');
+    await refreshData();
 }
 
 async function submitVideo(e) {
@@ -506,11 +705,16 @@ async function submitVideo(e) {
     let url = document.getElementById('v-url').value.trim();
     url = file ? await uploadToBucket(file, 'videos') : toYtEmbed(url);
     const { error } = await sb.from('videos').insert([{
-        title: document.getElementById('v-title').value.trim(), team: document.getElementById('v-team').value.trim(),
-        video_url: url, thumbnail_url: ytThumb(url), description: document.getElementById('v-desc').value.trim()
+        title: document.getElementById('v-title').value.trim(),
+        team: document.getElementById('v-team').value.trim(),
+        video_url: url,
+        thumbnail_url: ytThumb(url),
+        description: document.getElementById('v-desc').value.trim()
     }]);
     if (error) return toast(error.message);
-    closeModal('video-modal'); toast('Video published!'); await refreshData();
+    closeModal('video-modal');
+    toast('Video published!');
+    await refreshData();
 }
 
 async function submitMember(e) {
@@ -522,11 +726,14 @@ async function submitMember(e) {
     if (photoFile) photoUrl = await uploadToBucket(photoFile, 'avatars');
 
     const payload = {
-        atl_id: document.getElementById('m-id').value.trim(), full_name: document.getElementById('m-name').value.trim(),
-        class_section: document.getElementById('m-class').value.trim(), squad: document.getElementById('m-squad').value,
+        atl_id: document.getElementById('m-id').value.trim(),
+        full_name: document.getElementById('m-name').value.trim(),
+        class_section: document.getElementById('m-class').value.trim(),
+        squad: document.getElementById('m-squad').value,
         project_title: document.getElementById('m-project').value.trim(),
         skills: document.getElementById('m-skills').value.split(',').map(s => s.trim()).filter(Boolean),
-        is_group_leader: isLeader, photo_url: photoUrl || null
+        is_group_leader: isLeader,
+        photo_url: photoUrl || null
     };
 
     let { error } = await sb.from('members').insert([{ ...payload, member_type: mType }]);
@@ -547,14 +754,22 @@ async function submitMember(e) {
         await refreshData();
         return;
     }
-    closeModal('member-modal'); toast('Member added!'); await refreshData();
+    closeModal('member-modal');
+    toast('Member added!');
+    await refreshData();
 }
 
 async function submitNotice(e) {
     e.preventDefault();
-    const { error } = await sb.from('notices').insert([{ title: document.getElementById('n-title').value.trim(), tag: document.getElementById('n-tag').value, description: document.getElementById('n-desc').value.trim() }]);
+    const { error } = await sb.from('notices').insert([{
+        title: document.getElementById('n-title').value.trim(),
+        tag: document.getElementById('n-tag').value,
+        description: document.getElementById('n-desc').value.trim()
+    }]);
     if (error) return toast(error.message);
-    closeModal('notice-modal'); toast('Notice posted!'); await refreshData();
+    closeModal('notice-modal');
+    toast('Notice posted!');
+    await refreshData();
 }
 
 function viewPhoto(id) {
@@ -562,7 +777,8 @@ function viewPhoto(id) {
     if (!p) return;
     document.getElementById('viewer-video-wrap').classList.add('hidden');
     const img = document.getElementById('viewer-img');
-    img.src = p.image_url; img.classList.remove('hidden');
+    img.src = p.image_url;
+    img.classList.remove('hidden');
     document.getElementById('viewer-title').textContent = p.title;
     document.getElementById('viewer-sub').textContent = p.description || '';
     document.getElementById('viewer-modal').classList.remove('hidden');
@@ -575,32 +791,56 @@ function viewVideo(id) {
     document.getElementById('viewer-video-wrap').classList.remove('hidden');
     const iframe = document.getElementById('viewer-iframe');
     const vid = document.getElementById('viewer-vid');
-    if (v.video_url.includes('youtube.com/embed/')) { vid.classList.add('hidden'); iframe.src = v.video_url; iframe.classList.remove('hidden'); }
-    else { iframe.classList.add('hidden'); vid.src = v.video_url; vid.classList.remove('hidden'); }
+    if (v.video_url.includes('youtube.com/embed/')) {
+        vid.classList.add('hidden');
+        iframe.src = v.video_url;
+        iframe.classList.remove('hidden');
+    } else {
+        iframe.classList.add('hidden');
+        vid.src = v.video_url;
+        vid.classList.remove('hidden');
+    }
     document.getElementById('viewer-title').textContent = v.title;
     document.getElementById('viewer-sub').textContent = v.description || '';
     document.getElementById('viewer-modal').classList.remove('hidden');
 }
 
-function closeViewer() { document.getElementById('viewer-iframe').src = ''; document.getElementById('viewer-vid').pause(); closeModal('viewer-modal'); }
+function closeViewer() {
+    document.getElementById('viewer-iframe').src = '';
+    document.getElementById('viewer-vid').pause();
+    closeModal('viewer-modal');
+}
+
 function toYtEmbed(url) {
     if (url.includes('watch?v=')) return 'https://www.youtube.com/embed/' + url.split('v=')[1].split('&')[0];
     if (url.includes('youtu.be/')) return 'https://www.youtube.com/embed/' + url.split('youtu.be/')[1].split('?')[0];
     return url;
 }
+
 function ytThumb(url) {
     const m = (url || '').match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
     return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : '';
 }
+
 function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 function show(id, flag) { document.getElementById(id)?.classList.toggle('hidden', !flag); }
+
 function toast(msg) {
     const t = document.getElementById('toast');
-    t.textContent = msg; t.classList.remove('hidden');
-    clearTimeout(window._t); window._t = setTimeout(() => t.classList.add('hidden'), 3500);
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window._t);
+    window._t = setTimeout(() => t.classList.add('hidden'), 3500);
 }
+
 function esc(s) {
-    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&',
+        '<': '<',
+        '>': '>',
+        '"': '"',
+        "'": '''
+    }[c]));
 }
 
 boot();
