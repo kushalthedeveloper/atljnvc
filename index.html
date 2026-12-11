@@ -1899,12 +1899,21 @@
                         ATL_CONFIG.SUPABASE_ANON_KEY,
                         { auth: { persistSession: false } }
                     );
-                    const { error: authErr } = await tempSb.auth.signUp({
+                    const { data: signUpData, error: authErr } = await tempSb.auth.signUp({
                         email,
                         password,
                         options: { data: { full_name: payload.full_name, role } }
                     });
                     if (authErr) throw new Error('Member added, but login failed: ' + authErr.message);
+
+                    if (signUpData?.user?.id) {
+                        await sb.from('profiles').upsert({
+                            id: signUpData.user.id,
+                            email,
+                            full_name: payload.full_name,
+                            role
+                        });
+                    }
 
                     closeModal('member-modal');
                     alert(`Member Login Created!\n\nName: ${payload.full_name}\nType: ${mType}\nUsername: ${rawUsername}\nPassword: ${password}\nRole: ${role}`);
@@ -1999,15 +2008,16 @@
 
         function esc(s) {
             return String(s ?? '').replace(/[&<>"']/g, c => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
+                '&': '&',
+                '<': '<',
+                '>': '>',
+                '"': '"',
+                "'": '''
             }[c]));
         }
 
         boot();
     </script>
+    <script src="./role-dashboard.js"></script>
 </body>
 </html>
