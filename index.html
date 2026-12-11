@@ -13,44 +13,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-        .hero-gradient {
-            background: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #0f766e 100%);
-        }
-        .glass-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 1.25rem;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .glass-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.12);
-        }
-        .role-tab.active {
-            background-color: #0f766e;
-            color: #ffffff;
-            border-color: #0f766e;
-        }
-        .filter-pill.active, .ev-pill.active {
-            background-color: #0f172a;
-            color: #ffffff;
-        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #0f766e 100%); }
+        .glass-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.25rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .glass-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.12); }
+        .role-tab.active { background-color: #0f766e; color: #ffffff; border-color: #0f766e; }
+        .filter-pill.active, .ev-pill.active { background-color: #0f172a; color: #ffffff; }
     </style>
 </head>
 <body class="antialiased">
 
-    <!-- Navbar -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="#home" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-teal-700 text-white font-extrabold flex items-center justify-center shadow-sm">
-                    ATL
-                </div>
+                <div class="w-10 h-10 rounded-xl bg-teal-700 text-white font-extrabold flex items-center justify-center shadow-sm">ATL</div>
                 <div>
                     <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-none">atlinnovators</h1>
                     <p class="text-[11px] font-medium text-teal-700 mt-0.5">PM SHRI JNV Chittoor • Innovative Hub</p>
@@ -65,31 +41,20 @@
                 <a href="#innovative-hub" class="hover:text-teal-700 transition">Ideas Hub</a>
                 <a href="#follow-section" class="hover:text-teal-700 transition">Follow</a>
                 <a href="#team" class="hover:text-teal-700 transition">Team</a>
-                <a href="./dashboard.html" class="hover:text-teal-700 transition">Role Dashboards</a>
             </nav>
 
             <div class="flex items-center gap-2">
-                <a href="#follow-section" class="hidden sm:inline-flex bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
-                    Follow
-                </a>
-
+                <a href="#follow-section" class="hidden sm:inline-flex bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold px-3.5 py-2 rounded-xl transition">Follow</a>
                 <div id="user-pill" class="hidden items-center gap-2 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-full">
                     <span class="w-2 h-2 rounded-full bg-teal-600"></span>
                     <span id="nav-user-label" class="text-xs font-bold text-teal-900"></span>
                 </div>
-
-                <button id="open-login-btn" type="button" onclick="openLoginModal()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
-                    Login
-                </button>
-
-                <button id="logout-btn" type="button" onclick="logoutUser()" class="hidden bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
-                    Logout
-                </button>
+                <button id="open-login-btn" type="button" onclick="openLoginModal()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">Login</button>
+                <button id="logout-btn" type="button" onclick="logoutUser()" class="hidden bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">Logout</button>
             </div>
         </div>
     </header>
 
-    <!-- Active Role Workspace Bar -->
     <div id="workspace-bar" class="hidden bg-slate-900 text-white border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2 text-xs">
@@ -97,64 +62,34 @@
                 <span id="role-hint" class="text-slate-300"></span>
             </div>
             <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="openPhotoModal()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    + Upload Photo
-                </button>
-                <button id="act-event" type="button" onclick="openEventModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    + Hackathon / Ideathon
-                </button>
-                <button id="act-video" type="button" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    + Add Video
-                </button>
-                <button id="act-member" type="button" onclick="openMemberModal()" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    + Add Member & Login
-                </button>
-                <button id="act-type" type="button" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    + Member Type
-                </button>
-                <button id="act-incharge" type="button" onclick="openRoleProfileModal('incharge')" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    Edit ATL In-Charge
-                </button>
-                <button id="act-facilitator" type="button" onclick="openRoleProfileModal('facilitator')" class="hidden bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    Edit Facilitator
-                </button>
-                <button id="act-notice" type="button" onclick="openNoticeModal()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    + Post Notice
-                </button>
-                <button id="act-social" type="button" onclick="openSocialModal()" class="hidden bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
-                    Manage Follow Pages
-                </button>
+                <button type="button" onclick="openPhotoModal()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">+ Upload Photo</button>
+                <button id="act-event" type="button" onclick="openEventModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">+ Hackathon / Ideathon</button>
+                <button id="act-video" type="button" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">+ Add Video</button>
+                <button id="act-member" type="button" onclick="openMemberModal()" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-lg transition">+ Add Member & Login</button>
+                <button id="act-type" type="button" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">+ Member Type</button>
+                <button id="act-incharge" type="button" onclick="openRoleProfileModal('incharge')" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">Edit ATL In-Charge</button>
+                <button id="act-facilitator" type="button" onclick="openRoleProfileModal('facilitator')" class="hidden bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">Edit Facilitator</button>
+                <button id="act-notice" type="button" onclick="openNoticeModal()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">+ Post Notice</button>
+                <button id="act-social" type="button" onclick="openSocialModal()" class="hidden bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">Manage Follow Pages</button>
             </div>
         </div>
     </div>
 
-    <!-- Hero Banner -->
     <section id="home" class="hero-gradient text-white py-14 sm:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 space-y-5">
-                <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-teal-200 border border-white/15">
-                    atlinnovators • PM SHRI JNV Chittoor, Andhra Pradesh
-                </span>
-                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                    Where Young Minds Build Real-World Prototypes.
-                </h2>
+                <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-teal-200 border border-white/15">atlinnovators • PM SHRI JNV Chittoor, Andhra Pradesh</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Where Young Minds Build Real-World Prototypes.</h2>
                 <p class="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
                     Welcome to <strong>atlinnovators</strong>—the Atal Tinkering Lab & Innovative Hub of PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor. Follow our page for reminders on latest events, activities, and photos, or share your ideas from anywhere in the world.
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="#follow-section" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition">
-                        Follow for Reminders
-                    </a>
-                    <a href="#innovative-hub" class="bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition">
-                        Submit an Idea
-                    </a>
-                    <button type="button" onclick="openLoginModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm px-5 py-3 rounded-xl transition">
-                        Member / Leader / Admin Login
-                    </button>
+                    <a href="#follow-section" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition">Follow for Reminders</a>
+                    <a href="#innovative-hub" class="bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition">Submit an Idea</a>
+                    <button type="button" onclick="openLoginModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm px-5 py-3 rounded-xl transition">Member / Leader / Admin Login</button>
                 </div>
             </div>
 
-            <!-- Notice Board & Live Counters -->
             <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 shadow-xl">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <h3 class="font-extrabold text-slate-900 text-base">ATL Notice Board & Reminders</h3>
@@ -164,28 +99,15 @@
                     <p class="py-6 text-center text-xs text-slate-400">Loading announcements...</p>
                 </div>
                 <div class="grid grid-cols-4 gap-2 pt-3 border-t border-slate-100 text-center">
-                    <div class="bg-slate-50 rounded-xl p-2">
-                        <p id="count-followers" class="text-lg font-extrabold text-teal-700">0</p>
-                        <p class="text-[10px] text-slate-500 font-medium">Followers</p>
-                    </div>
-                    <div class="bg-slate-50 rounded-xl p-2">
-                        <p id="count-events" class="text-lg font-extrabold text-amber-600">0</p>
-                        <p class="text-[10px] text-slate-500 font-medium">Events</p>
-                    </div>
-                    <div class="bg-slate-50 rounded-xl p-2">
-                        <p id="count-photos" class="text-lg font-extrabold text-indigo-600">0</p>
-                        <p class="text-[10px] text-slate-500 font-medium">Photos</p>
-                    </div>
-                    <div class="bg-slate-50 rounded-xl p-2">
-                        <p id="count-ideas" class="text-lg font-extrabold text-emerald-600">0</p>
-                        <p class="text-[10px] text-slate-500 font-medium">Ideas</p>
-                    </div>
+                    <div class="bg-slate-50 rounded-xl p-2"><p id="count-followers" class="text-lg font-extrabold text-teal-700">0</p><p class="text-[10px] text-slate-500 font-medium">Followers</p></div>
+                    <div class="bg-slate-50 rounded-xl p-2"><p id="count-events" class="text-lg font-extrabold text-amber-600">0</p><p class="text-[10px] text-slate-500 font-medium">Events</p></div>
+                    <div class="bg-slate-50 rounded-xl p-2"><p id="count-photos" class="text-lg font-extrabold text-indigo-600">0</p><p class="text-[10px] text-slate-500 font-medium">Photos</p></div>
+                    <div class="bg-slate-50 rounded-xl p-2"><p id="count-ideas" class="text-lg font-extrabold text-emerald-600">0</p><p class="text-[10px] text-slate-500 font-medium">Ideas</p></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Follow Page & Notification Reminders + Social Pages -->
     <section id="follow-section" class="py-16 bg-teal-950 text-white border-b border-teal-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-6 bg-white text-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
@@ -194,40 +116,24 @@
                         <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-amber-100 text-amber-900">Stay Updated</span>
                         <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Follow atlinnovators for Reminders</h2>
                     </div>
-                    <span class="text-xs font-extrabold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-xl">
-                        <span id="follower-badge-count">0</span> Followers
-                    </span>
+                    <span class="text-xs font-extrabold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-xl"><span id="follower-badge-count">0</span> Followers</span>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-600">
-                    Get reminders and updates whenever we post new hackathons, ideathons, lab activities, notices, or photos.
-                </p>
-
+                <p class="text-xs sm:text-sm text-slate-600">Get reminders and updates whenever we post new hackathons, ideathons, lab activities, notices, or photos.</p>
                 <form onsubmit="submitFollow(event)" class="space-y-3">
                     <div class="grid sm:grid-cols-2 gap-3">
                         <input type="text" id="fol-name" required placeholder="Your Name *" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
                         <input type="email" id="fol-email" required placeholder="Email for Reminders *" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
                     </div>
                     <div class="flex flex-wrap gap-4 text-xs font-semibold text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                        <label class="flex items-center gap-1.5 cursor-pointer">
-                            <input type="checkbox" id="fol-events" checked> Events & Hackathons
-                        </label>
-                        <label class="flex items-center gap-1.5 cursor-pointer">
-                            <input type="checkbox" id="fol-photos" checked> New Photos & Activities
-                        </label>
-                        <label class="flex items-center gap-1.5 cursor-pointer">
-                            <input type="checkbox" id="fol-ideas" checked> Ideas & Notices
-                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="fol-events" checked> Events & Hackathons</label>
+                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="fol-photos" checked> New Photos & Activities</label>
+                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="fol-ideas" checked> Ideas & Notices</label>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button type="submit" id="fol-submit-btn" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm py-2.5 px-4 rounded-xl transition">
-                            Follow & Get Reminders
-                        </button>
-                        <button type="button" onclick="enableBrowserReminders()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl transition">
-                            Browser Alerts
-                        </button>
+                        <button type="submit" id="fol-submit-btn" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm py-2.5 px-4 rounded-xl transition">Follow & Get Reminders</button>
+                        <button type="button" onclick="enableBrowserReminders()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl transition">Browser Alerts</button>
                     </div>
                 </form>
-
                 <div id="admin-followers-box" class="hidden pt-3 border-t border-slate-200">
                     <p class="text-xs font-extrabold text-slate-800 mb-2">Subscribed Followers (Admin View)</p>
                     <div id="followers-list" class="max-h-36 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
@@ -240,26 +146,20 @@
                         <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Official Social Pages</span>
                         <h3 class="text-2xl font-extrabold text-white mt-0.5">Follow Us on Social Platforms</h3>
                     </div>
-                    <button id="sec-social-btn" type="button" onclick="openSocialModal()" class="hidden bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
-                        Edit Insta ID / Add Page
-                    </button>
+                    <button id="sec-social-btn" type="button" onclick="openSocialModal()" class="hidden bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">Edit Insta ID / Add Page</button>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-300">
-                    Follow our Instagram, YouTube, and other official pages for reels, prototype demos, and event highlights. Admins can edit the Instagram ID or add any page anytime.
-                </p>
-
+                <p class="text-xs sm:text-sm text-slate-300">Follow our Instagram, YouTube, and other official pages for reels, prototype demos, and event highlights.</p>
                 <div id="social-links-grid" class="grid sm:grid-cols-2 gap-4"></div>
             </div>
         </div>
     </section>
 
-    <!-- Hackathons & Ideathons Board -->
     <section id="events-hub" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
                 <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Competitions & Challenges</span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Hackathons & Ideathons</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">Ongoing and upcoming ATL hackathons and ideathons managed live from the dashboard.</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Ongoing and upcoming ATL hackathons and ideathons managed live.</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <div class="flex gap-1 bg-slate-200/70 p-1 rounded-xl">
@@ -267,15 +167,12 @@
                     <button type="button" onclick="setEventFilter('Hackathon', this)" class="ev-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Hackathons</button>
                     <button type="button" onclick="setEventFilter('Ideathon', this)" class="ev-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Ideathons</button>
                 </div>
-                <button id="sec-event-btn" type="button" onclick="openEventModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition">
-                    + Add Hackathon / Ideathon
-                </button>
+                <button id="sec-event-btn" type="button" onclick="openEventModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition">+ Add Hackathon / Ideathon</button>
             </div>
         </div>
         <div id="events-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- Photo Gallery -->
     <section id="photos" class="py-16 bg-white border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -291,47 +188,36 @@
                         <button type="button" onclick="setPhotoFilter('IoT & Electronics', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">IoT</button>
                         <button type="button" onclick="setPhotoFilter('Hackathons', this)" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Events</button>
                     </div>
-                    <button type="button" onclick="triggerPhotoUpload()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-                        + Upload Photo
-                    </button>
+                    <button type="button" onclick="triggerPhotoUpload()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">+ Upload Photo</button>
                 </div>
             </div>
             <div id="photos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
-    <!-- Video Gallery -->
     <section id="videos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex items-center justify-between mb-8">
             <div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ATL Video Gallery</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1">Working prototype demonstrations by JNV Chittoor innovators.</p>
             </div>
-            <button id="sec-video-btn" type="button" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
-                + Add Video
-            </button>
+            <button id="sec-video-btn" type="button" onclick="openVideoModal()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">+ Add Video</button>
         </div>
         <div id="videos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- Global Innovative Hub -->
     <section id="innovative-hub" class="py-16 bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="grid lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-5 space-y-4">
-                    <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                        Open Worldwide • Global Innovation
-                    </span>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">Open Worldwide • Global Innovation</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Innovative Hub</h2>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        Anyone from anywhere in the world can send innovative project ideas, problem statements, or prototype concepts to PM SHRI JNV Chittoor ATL.
-                    </p>
-
+                    <p class="text-slate-300 text-sm leading-relaxed">Anyone from anywhere in the world can send innovative project ideas, problem statements, or prototype concepts to PM SHRI JNV Chittoor ATL.</p>
                     <form onsubmit="submitIdea(event)" class="bg-white text-slate-800 rounded-2xl p-5 space-y-3 shadow-xl">
                         <h3 class="font-extrabold text-slate-900 text-base">Send Your Innovation Idea</h3>
                         <div class="grid sm:grid-cols-2 gap-2.5">
                             <input type="text" id="idea-name" required placeholder="Your Name *" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                            <input type="text" id="idea-location" required placeholder="City / Country (e.g. India, Tokyo) *" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                            <input type="text" id="idea-location" required placeholder="City / Country *" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
                         </div>
                         <div class="grid sm:grid-cols-2 gap-2.5">
                             <input type="text" id="idea-title" required placeholder="Idea Title *" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
@@ -343,79 +229,56 @@
                                 <option value="3D Prototyping & Hardware">3D Prototyping & Hardware</option>
                             </select>
                         </div>
-                        <textarea id="idea-desc" rows="3" required placeholder="Describe your idea, how it works, or what problem it solves..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
-                        <button type="submit" id="idea-submit-btn" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm py-2.5 rounded-xl transition">
-                            Submit Idea to Innovative Hub
-                        </button>
+                        <textarea id="idea-desc" rows="3" required placeholder="Describe your idea..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+                        <button type="submit" id="idea-submit-btn" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm py-2.5 rounded-xl transition">Submit Idea to Innovative Hub</button>
                     </form>
                 </div>
-
                 <div class="lg:col-span-7 space-y-4">
                     <div class="flex items-center justify-between">
                         <h3 class="font-extrabold text-xl text-white">Community & Global Ideas Wall</h3>
                         <span class="text-xs text-teal-300 font-semibold">Open Submissions</span>
                     </div>
-                    <div id="ideas-wall" class="grid sm:grid-cols-2 gap-4">
-                        <p class="col-span-full py-10 text-center text-xs text-slate-400 bg-slate-800/60 rounded-2xl border border-slate-700">
-                            No innovation ideas submitted yet. Be the first from anywhere in the world to share an idea!
-                        </p>
-                    </div>
+                    <div id="ideas-wall" class="grid sm:grid-cols-2 gap-4"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Suggestion Box -->
     <section id="suggestion-box" class="py-16 bg-white border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="grid lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3.5">
                     <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-teal-100 text-teal-800">Feedback & Improvement</span>
                     <h2 class="text-2xl font-extrabold text-slate-900">ATL Suggestion Box</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Have a suggestion for lab equipment, workshops, student clubs, or portal improvements? Share your feedback here.
-                    </p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Share suggestions for lab equipment, workshops, student clubs, or portal improvements.</p>
                     <form onsubmit="submitSuggestion(event)" class="space-y-3 pt-1">
-                        <input type="text" id="sug-name" required placeholder="Your Name (or 'Anonymous') *" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                        <input type="text" id="sug-name" required placeholder="Your Name *" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl">
                         <input type="text" id="sug-subject" required placeholder="Suggestion Topic *" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl">
                         <textarea id="sug-text" rows="3" required placeholder="Write your suggestion..." class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-xl"></textarea>
-                        <button type="submit" id="sug-submit-btn" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm py-2.5 rounded-xl transition">
-                            Send Suggestion
-                        </button>
+                        <button type="submit" id="sug-submit-btn" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm py-2.5 rounded-xl transition">Send Suggestion</button>
                     </form>
                 </div>
-
                 <div class="lg:col-span-7 space-y-4">
                     <h3 class="font-extrabold text-xl text-slate-900">Recent Suggestions</h3>
-                    <div id="suggestions-list" class="space-y-3">
-                        <p class="py-8 text-center text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
-                            No suggestions submitted yet.
-                        </p>
-                    </div>
+                    <div id="suggestions-list" class="space-y-3"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Separate ATL In-Charge & Separate ATL Facilitator + Leadership & Members -->
     <section id="team" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <div class="grid lg:grid-cols-2 gap-8">
             <div>
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-2xl font-extrabold text-slate-900">ATL In-Charge</h2>
-                    <button id="sec-incharge-btn" type="button" onclick="openRoleProfileModal('incharge')" class="hidden bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
-                        Edit ATL In-Charge
-                    </button>
+                    <button id="sec-incharge-btn" type="button" onclick="openRoleProfileModal('incharge')" class="hidden bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Edit ATL In-Charge</button>
                 </div>
                 <div id="incharge-box"></div>
             </div>
-
             <div>
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-2xl font-extrabold text-slate-900">ATL Facilitator</h2>
-                    <button id="sec-facilitator-btn" type="button" onclick="openRoleProfileModal('facilitator')" class="hidden bg-cyan-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
-                        Edit Facilitator
-                    </button>
+                    <button id="sec-facilitator-btn" type="button" onclick="openRoleProfileModal('facilitator')" class="hidden bg-cyan-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Edit Facilitator</button>
                 </div>
                 <div id="facilitator-box"></div>
             </div>
@@ -424,9 +287,7 @@
         <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <h2 class="text-2xl font-extrabold text-slate-900">ATL Leadership & Roles</h2>
-                <button id="sec-type-btn" type="button" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
-                    + Add Member Type
-                </button>
+                <button id="sec-type-btn" type="button" onclick="openTypeModal()" class="hidden bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">+ Add Member Type</button>
             </div>
             <div id="leaders-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
         </div>
@@ -435,10 +296,8 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
                 <h2 class="text-2xl font-extrabold text-slate-900">All ATL Members</h2>
                 <div class="flex flex-wrap gap-2">
-                    <input type="text" id="search-input" oninput="renderMembers()" placeholder="Search name, ID, role, skill..." class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600">
-                    <select id="type-filter-select" onchange="renderMembers()" class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl">
-                        <option value="All">All Member Types</option>
-                    </select>
+                    <input type="text" id="search-input" oninput="renderMembers()" placeholder="Search name, ID, role, skill..." class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl">
+                    <select id="type-filter-select" onchange="renderMembers()" class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl"><option value="All">All Member Types</option></select>
                 </div>
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
@@ -463,157 +322,92 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs">
         <p class="font-bold text-white">atlinnovators • PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor</p>
         <p class="mt-1">Atal Tinkering Lab & Innovative Hub • Chittoor, Andhra Pradesh</p>
     </footer>
 
-    <!-- Admin Social Follow Pages Modal -->
+    <!-- Modals -->
     <div id="social-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl my-6">
             <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <div>
-                    <h3 class="font-bold text-base">Manage Follow Pages & Instagram ID</h3>
-                    <p class="text-[11px] text-slate-400">Edit Instagram handle/link or add YouTube / any other page</p>
-                </div>
+                <h3 class="font-bold text-base">Manage Follow Pages & Instagram ID</h3>
                 <button type="button" onclick="closeModal('social-modal')">X</button>
             </div>
             <div class="p-5 space-y-4">
                 <form onsubmit="submitSocialLink(event)" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
                     <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Platform *</label>
-                            <input type="text" id="soc-platform" required placeholder="Instagram, YouTube, LinkedIn..." class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Instagram ID / Handle / Label *</label>
-                            <input type="text" id="soc-handle" required placeholder="@your_insta_id" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl">
-                        </div>
+                        <input type="text" id="soc-platform" required placeholder="Platform (Instagram, YouTube) *" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl">
+                        <input type="text" id="soc-handle" required placeholder="@your_insta_id *" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl">
                     </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Page URL (auto-built for Instagram if left blank)</label>
-                        <input type="url" id="soc-url" placeholder="https://instagram.com/your_insta_id" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl">
-                    </div>
-                    <button type="submit" id="soc-submit-btn" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs py-2.5 rounded-xl">
-                        Save / Add Follow Page
-                    </button>
+                    <input type="url" id="soc-url" placeholder="Page URL (optional)" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl">
+                    <button type="submit" id="soc-submit-btn" class="w-full bg-teal-700 text-white font-bold text-xs py-2.5 rounded-xl">Save / Add Follow Page</button>
                 </form>
-
-                <div>
-                    <p class="text-xs font-extrabold text-slate-800 mb-2">Current Follow Pages</p>
-                    <div id="admin-social-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
-                </div>
+                <div id="admin-social-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
             </div>
         </div>
     </div>
 
-    <!-- Username Login Modal -->
     <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="bg-slate-900 p-5 text-white flex items-center justify-between">
-                <div>
-                    <h3 class="font-extrabold text-lg">ATL Portal Sign In</h3>
-                    <p class="text-xs text-slate-400">atlinnovators • PM SHRI JNV Chittoor</p>
-                </div>
+                <div><h3 class="font-extrabold text-lg">ATL Portal Sign In</h3><p class="text-xs text-slate-400">atlinnovators • PM SHRI JNV Chittoor</p></div>
                 <button type="button" onclick="closeModal('login-modal')" class="text-slate-400 hover:text-white text-lg">X</button>
             </div>
-
             <div class="p-6 space-y-4">
-                <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1.5">Select Your Portal Role</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="selectLoginTab(this)" class="role-tab active py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold transition">Student</button>
-                        <button type="button" onclick="selectLoginTab(this)" class="role-tab py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 transition">Group Leader</button>
-                        <button type="button" onclick="selectLoginTab(this)" class="role-tab py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 transition">Admin</button>
-                    </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectLoginTab(this)" class="role-tab active py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold">Student</button>
+                    <button type="button" onclick="selectLoginTab(this)" class="role-tab py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700">Group Leader</button>
+                    <button type="button" onclick="selectLoginTab(this)" class="role-tab py-2 px-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700">Admin</button>
                 </div>
-
                 <form onsubmit="submitLogin(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Username</label>
-                        <input type="text" id="login-username" required autocomplete="username" placeholder="e.g. mpunith678 or jnvc_atl01" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-                        <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter your password" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600">
-                    </div>
+                    <input type="text" id="login-username" required autocomplete="username" placeholder="Username (e.g. mpunith678 or jnvc_atl01)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="Password" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl">
                     <div id="login-msg" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 p-2.5 rounded-xl"></div>
-                    <button type="submit" id="login-btn" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm py-3 rounded-xl transition">
-                        Sign In
-                    </button>
+                    <button type="submit" id="login-btn" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm py-3 rounded-xl">Sign In</button>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- Add Hackathon / Ideathon Modal -->
     <div id="event-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <h3 class="font-bold text-base">Add Hackathon / Ideathon</h3>
-                <button type="button" onclick="closeModal('event-modal')">X</button>
-            </div>
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center"><h3 class="font-bold text-base">Add Hackathon / Ideathon</h3><button type="button" onclick="closeModal('event-modal')">X</button></div>
             <form onsubmit="submitEvent(event)" class="p-5 space-y-3">
-                <select id="ev-type" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
-                    <option value="Hackathon">Hackathon</option>
-                    <option value="Ideathon">Ideathon</option>
-                </select>
-                <input type="text" id="ev-title" required placeholder="Event Title (e.g. Smart Campus Hackathon) *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <select id="ev-type" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"><option value="Hackathon">Hackathon</option><option value="Ideathon">Ideathon</option></select>
+                <input type="text" id="ev-title" required placeholder="Event Title *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 <div class="grid grid-cols-2 gap-2">
-                    <input type="text" id="ev-date" required placeholder="Date (e.g. Dec 20, 2026) *" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="ev-date" required placeholder="Date *" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                     <input type="text" id="ev-venue" required placeholder="Venue / Mode *" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
-                <input type="url" id="ev-link" placeholder="Registration / Form Link (optional)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                <textarea id="ev-desc" rows="2" required placeholder="Problem themes, rules, or details *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
-                <button type="submit" id="ev-submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm py-2.5 rounded-xl">Publish Event</button>
+                <input type="url" id="ev-link" placeholder="Registration Link (optional)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <textarea id="ev-desc" rows="2" required placeholder="Details *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+                <button type="submit" id="ev-submit" class="w-full bg-amber-400 text-slate-950 font-extrabold text-sm py-2.5 rounded-xl">Publish Event</button>
             </form>
         </div>
     </div>
 
-    <!-- Add Custom Member Type Modal -->
     <div id="type-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <h3 class="font-bold text-base">Create Custom Member Type</h3>
-                <button type="button" onclick="closeModal('type-modal')">X</button>
-            </div>
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center"><h3 class="font-bold text-base">Create Custom Member Type</h3><button type="button" onclick="closeModal('type-modal')">X</button></div>
             <form onsubmit="submitMemberType(event)" class="p-5 space-y-3.5">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Member Type Name *</label>
-                    <input type="text" id="mt-name" required placeholder="e.g. ATL Chairman, ATL Treasury, Mentor" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <label class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-amber-50 p-3 rounded-xl border border-amber-200">
-                    <input type="checkbox" id="mt-leader" checked> Show in ATL Leadership & Roles cards
-                </label>
-                <div class="pt-1">
-                    <p class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">Existing Types</p>
-                    <div id="existing-types-chips" class="flex flex-wrap gap-1.5"></div>
-                </div>
-                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm py-2.5 rounded-xl">Save Member Type</button>
+                <input type="text" id="mt-name" required placeholder="Member Type Name (e.g. ATL Chairman) *" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                <label class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-amber-50 p-3 rounded-xl border border-amber-200"><input type="checkbox" id="mt-leader" checked> Show in Leadership cards</label>
+                <div id="existing-types-chips" class="flex flex-wrap gap-1.5"></div>
+                <button type="submit" class="w-full bg-purple-600 text-white font-bold text-sm py-2.5 rounded-xl">Save Member Type</button>
             </form>
         </div>
     </div>
 
-    <!-- Upload Photo Modal -->
     <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <h3 class="font-bold text-base">Upload Lab Photo</h3>
-                <button type="button" onclick="closeModal('photo-modal')">X</button>
-            </div>
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center"><h3 class="font-bold text-base">Upload Lab Photo</h3><button type="button" onclick="closeModal('photo-modal')">X</button></div>
             <form onsubmit="submitPhoto(event)" class="p-5 space-y-3.5">
                 <input type="text" id="p-title" required placeholder="Photo Title *" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
                 <select id="p-cat" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white">
-                    <option value="Robotics">Robotics</option>
-                    <option value="3D Printing">3D Printing</option>
-                    <option value="IoT & Electronics">IoT & Electronics</option>
-                    <option value="Hackathons">Hackathons</option>
+                    <option value="Robotics">Robotics</option><option value="3D Printing">3D Printing</option><option value="IoT & Electronics">IoT & Electronics</option><option value="Hackathons">Hackathons</option>
                 </select>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Image File</label>
-                    <input type="file" id="p-file" accept="image/*" class="w-full text-xs">
-                </div>
+                <input type="file" id="p-file" accept="image/*" class="w-full text-xs">
                 <input type="url" id="p-url" placeholder="Or paste image URL (optional)" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
                 <textarea id="p-desc" rows="2" placeholder="Short description" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
                 <button type="submit" id="p-submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Publish Photo</button>
@@ -621,57 +415,32 @@
         </div>
     </div>
 
-    <!-- Add Video Modal -->
     <div id="video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <h3 class="font-bold text-base">Add Project Video</h3>
-                <button type="button" onclick="closeModal('video-modal')">X</button>
-            </div>
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center"><h3 class="font-bold text-base">Add Project Video</h3><button type="button" onclick="closeModal('video-modal')">X</button></div>
             <form onsubmit="submitVideo(event)" class="p-5 space-y-3.5">
                 <input type="text" id="v-title" required placeholder="Video Title *" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
                 <input type="text" id="v-team" required placeholder="Team / Squad Name *" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Upload MP4 Video OR Paste YouTube URL</label>
-                    <input type="file" id="v-file" accept="video/*" class="w-full text-xs mb-2">
-                    <input type="url" id="v-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
+                <input type="file" id="v-file" accept="video/*" class="w-full text-xs">
+                <input type="url" id="v-url" placeholder="Or YouTube URL" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
                 <textarea id="v-desc" rows="2" placeholder="Project explanation" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
                 <button type="submit" id="v-submit" class="w-full bg-indigo-600 text-white font-bold text-sm py-2.5 rounded-xl">Publish Video</button>
             </form>
         </div>
     </div>
 
-    <!-- Add Member, Profile Picture & Username Login Modal -->
     <div id="member-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl my-6">
-            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <h3 class="font-bold text-base">Add ATL Member, Photo & Login</h3>
-                <button type="button" onclick="closeModal('member-modal')">X</button>
-            </div>
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center"><h3 class="font-bold text-base">Add ATL Member, Photo & Login</h3><button type="button" onclick="closeModal('member-modal')">X</button></div>
             <form onsubmit="submitMember(event)" class="p-5 space-y-3">
                 <div class="grid grid-cols-2 gap-3">
-                    <input type="text" id="m-id" required placeholder="ATL ID (e.g. JNVC-01)" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                    <input type="text" id="m-class" required placeholder="Class (e.g. 11 MPC)" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="m-id" required placeholder="ATL ID" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                    <input type="text" id="m-class" required placeholder="Class" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
                 <input type="text" id="m-name" required placeholder="Member Full Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-
-                <div class="grid grid-cols-12 gap-2 items-center">
-                    <div class="col-span-8">
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Member Type / Role *</label>
-                        <select id="m-type" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></select>
-                    </div>
-                    <div class="col-span-4 pt-4">
-                        <button type="button" onclick="openTypeModal()" class="w-full bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold py-2 rounded-xl">+ New Type</button>
-                    </div>
-                </div>
-
-                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-                    <label class="block text-xs font-bold text-slate-700">Member Profile Picture</label>
-                    <input type="file" id="m-photo-file" accept="image/*" class="w-full text-xs">
-                    <input type="url" id="m-photo-url" placeholder="Or paste profile photo URL (optional)" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
-                </div>
-
+                <select id="m-type" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></select>
+                <input type="file" id="m-photo-file" accept="image/*" class="w-full text-xs">
+                <input type="url" id="m-photo-url" placeholder="Or paste profile photo URL" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg">
                 <div class="grid grid-cols-2 gap-3">
                     <select id="m-squad" class="px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
                         <option value="Robotics & Automation">Robotics & Automation</option>
@@ -681,47 +450,34 @@
                     </select>
                     <input type="text" id="m-project" placeholder="Project / Responsibility" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
-                <input type="text" id="m-skills" placeholder="Skills (Arduino, Python, Finance, Leadership)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-
+                <input type="text" id="m-skills" placeholder="Skills (Arduino, Python)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 <div id="provision-box" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
-                    <label class="flex items-center gap-2 text-xs font-bold text-slate-800">
-                        <input type="checkbox" id="m-make-login" checked> Create Username & Password for this Member
-                    </label>
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-800"><input type="checkbox" id="m-make-login" checked> Create Username & Password</label>
                     <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="m-username" placeholder="Username (e.g. jnvc_atl01)" class="px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white">
+                        <input type="text" id="m-username" placeholder="Username" class="px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white">
                         <select id="m-role" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
-                            <option value="student">Student Access</option>
-                            <option value="group_leader">Leader Access</option>
-                            <option value="admin">Admin Access</option>
+                            <option value="student">Student Access</option><option value="group_leader">Leader Access</option><option value="admin">Admin Access</option>
                         </select>
                     </div>
                     <div class="flex gap-2">
-                        <input type="text" id="m-pass" placeholder="Assign Password (6+ chars)" class="flex-1 px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white">
+                        <input type="text" id="m-pass" placeholder="Password (6+ chars)" class="flex-1 px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white">
                         <button type="button" onclick="genPass()" class="bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Generate</button>
                     </div>
                 </div>
-
                 <button type="submit" id="m-submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Save Member & Login</button>
             </form>
         </div>
     </div>
 
-    <!-- Separate Modal for Either ATL In-Charge (id=1) OR ATL Facilitator (id=2) -->
     <div id="role-profile-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl my-6">
-            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <h3 id="rp-modal-title" class="font-bold text-base">Edit Role Profile</h3>
-                <button type="button" onclick="closeModal('role-profile-modal')">X</button>
-            </div>
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center"><h3 id="rp-modal-title" class="font-bold text-base">Edit Role Profile</h3><button type="button" onclick="closeModal('role-profile-modal')">X</button></div>
             <form onsubmit="submitRoleProfile(event)" class="p-5 space-y-3">
                 <input type="hidden" id="rp-key" value="incharge">
                 <input type="text" id="rp-name" required placeholder="Full Name *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 <input type="text" id="rp-desig" required placeholder="Designation *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-                    <label class="block text-xs font-bold text-slate-700">Profile Picture</label>
-                    <input type="file" id="rp-photo-file" accept="image/*" class="w-full text-xs">
-                    <input type="url" id="rp-photo-url" placeholder="Or paste profile photo URL (optional)" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
-                </div>
+                <input type="file" id="rp-photo-file" accept="image/*" class="w-full text-xs">
+                <input type="url" id="rp-photo-url" placeholder="Or paste profile photo URL" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg">
                 <div class="grid grid-cols-2 gap-2">
                     <input type="text" id="rp-qual" required placeholder="Qualification" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                     <input type="text" id="rp-spec" required placeholder="Specialization" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
@@ -730,34 +486,25 @@
                     <input type="email" id="rp-email" required placeholder="Email" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                     <input type="text" id="rp-phone" required placeholder="Phone" class="px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 </div>
-                <input type="text" id="rp-hours" required placeholder="Lab Hours (e.g. Mon-Sat 3:30-5:30 PM)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <input type="text" id="rp-hours" required placeholder="Lab Hours" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
                 <textarea id="rp-bio" rows="2" required placeholder="Short bio" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
                 <button type="submit" id="rp-submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Save Profile</button>
             </form>
         </div>
     </div>
 
-    <!-- Notice Modal -->
     <div id="notice-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-            <div class="bg-slate-900 p-5 text-white flex justify-between items-center">
-                <h3 class="font-bold text-base">Post ATL Notice</h3>
-                <button type="button" onclick="closeModal('notice-modal')">X</button>
-            </div>
+            <div class="bg-slate-900 p-5 text-white flex justify-between items-center"><h3 class="font-bold text-base">Post ATL Notice</h3><button type="button" onclick="closeModal('notice-modal')">X</button></div>
             <form onsubmit="submitNotice(event)" class="p-5 space-y-3">
                 <input type="text" id="n-title" required placeholder="Notice Title *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                <select id="n-tag" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
-                    <option value="Competition">Competition</option>
-                    <option value="Workshop">Workshop</option>
-                    <option value="Lab Update">Lab Update</option>
-                </select>
+                <select id="n-tag" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"><option value="Competition">Competition</option><option value="Workshop">Workshop</option><option value="Lab Update">Lab Update</option></select>
                 <textarea id="n-desc" rows="2" required placeholder="Notice details *" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
                 <button type="submit" class="w-full bg-teal-700 text-white font-bold text-sm py-2.5 rounded-xl">Post Notice</button>
             </form>
         </div>
     </div>
 
-    <!-- Media Viewer Modal -->
     <div id="viewer-modal" onclick="closeViewer()" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4">
         <div onclick="event.stopPropagation()" class="max-w-3xl w-full bg-slate-900 rounded-2xl overflow-hidden text-white">
             <img id="viewer-img" class="hidden w-full max-h-[70vh] object-contain bg-black">
@@ -766,1258 +513,15 @@
                 <video id="viewer-vid" class="w-full h-full hidden" controls></video>
             </div>
             <div class="p-4 flex justify-between items-center">
-                <div>
-                    <h4 id="viewer-title" class="font-bold text-base"></h4>
-                    <p id="viewer-sub" class="text-xs text-slate-400 mt-0.5"></p>
-                </div>
+                <div><h4 id="viewer-title" class="font-bold text-base"></h4><p id="viewer-sub" class="text-xs text-slate-400 mt-0.5"></p></div>
                 <button type="button" onclick="closeViewer()" class="bg-slate-800 px-3.5 py-1.5 rounded-lg text-xs font-bold">Close</button>
             </div>
         </div>
     </div>
 
-    <!-- Toast -->
-    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold"></div>
+    <div id="toast" class="hidden fixed bottom-5 left-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold"></div>
 
-    <script>
-        const ATL_CONFIG = {
-            SUPABASE_URL: 'https://vzhsptgkkucbjoioyuhn.supabase.co',
-            SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6aHNwdGdra3VjYmpvaW95dWhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2OTQ5NzYsImV4cCI6MjExMjI3MDk3Nn0.7lF3C4qPqEADDyx8WinmIcgspt4AikT4osVjPjaKh60',
-            BUCKET: 'atl-media'
-        };
-
-        let sb = null;
-        let user = null;
-        let profile = null;
-        let photoFilter = 'All';
-        let eventFilter = 'All';
-
-        const DEFAULT_TYPES = [
-            { type_name: 'ATL Chairman', is_leader: true },
-            { type_name: 'ATL Treasury', is_leader: true },
-            { type_name: 'Group Leader', is_leader: true },
-            { type_name: 'Student Member', is_leader: false }
-        ];
-
-        const DEFAULT_SOCIALS = [
-            { id: 'default-ig', platform: 'Instagram', handle_or_label: '@atlinnovators', url: 'https://www.instagram.com/atlinnovators/' },
-            { id: 'default-yt', platform: 'YouTube', handle_or_label: 'ATL Innovators Channel', url: 'https://www.youtube.com/@atlinnovators' }
-        ];
-
-        const db = {
-            notices: [],
-            photos: [],
-            videos: [],
-            incharge: null,
-            facilitator: null,
-            members: [],
-            memberTypes: [...DEFAULT_TYPES],
-            events: [],
-            ideas: [],
-            suggestions: [],
-            followers: [],
-            socialLinks: [...DEFAULT_SOCIALS]
-        };
-
-        function usernameToAuthEmail(input) {
-            const clean = input.trim().toLowerCase();
-            if (clean.includes('@')) return clean;
-            if (clean === 'mpunith678') return 'mpunith678@gmail.com';
-            return `${clean.replace(/[^a-z0-9._-]/g, '')}@jnvchittoor.local`;
-        }
-
-        function getDisplayUsername(emailOrName) {
-            if (!emailOrName) return 'member';
-            return emailOrName.includes('@') ? emailOrName.split('@')[0] : emailOrName;
-        }
-
-        async function boot() {
-            const noticeBox = document.getElementById('notices-box');
-            try {
-                sb = window.supabase.createClient(ATL_CONFIG.SUPABASE_URL, ATL_CONFIG.SUPABASE_ANON_KEY);
-
-                const { data: sessionData, error: sessionErr } = await sb.auth.getSession();
-                if (sessionErr) throw sessionErr;
-
-                if (sessionData?.session?.user) {
-                    user = sessionData.session.user;
-                    await loadProfile();
-                }
-
-                sb.auth.onAuthStateChange(async (_event, session) => {
-                    if (session?.user) {
-                        user = session.user;
-                        await loadProfile();
-                    } else {
-                        user = null;
-                        profile = null;
-                        updateRoleUI();
-                    }
-                });
-
-                await refreshData();
-            } catch (err) {
-                console.error('Boot error:', err);
-                if (noticeBox) {
-                    noticeBox.innerHTML = `<p class="py-6 text-center text-xs text-rose-600 font-semibold">${esc(err.message)}</p>`;
-                }
-                renderAll(true);
-            } finally {
-                if (new URLSearchParams(window.location.search).get('login') === '1' && !user) {
-                    openLoginModal();
-                }
-            }
-        }
-
-        async function loadProfile() {
-            if (!sb || !user) return;
-            try {
-                const { data, error } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
-                if (error) console.warn('Profile lookup warning:', error.message);
-
-                profile = data || {
-                    id: user.id,
-                    email: user.email,
-                    full_name: user.user_metadata?.full_name || getDisplayUsername(user.email),
-                    role: user.user_metadata?.role || 'admin'
-                };
-            } catch (_e) {
-                profile = {
-                    id: user.id,
-                    email: user.email,
-                    full_name: getDisplayUsername(user.email),
-                    role: 'admin'
-                };
-            }
-            updateRoleUI();
-        }
-
-        async function refreshData() {
-            if (!sb) return;
-            const [n, p, v, rolesRes, m, mt, ev, hub, fol, soc] = await Promise.all([
-                sb.from('notices').select('*').order('created_at', { ascending: false }),
-                sb.from('photos').select('*').order('created_at', { ascending: false }),
-                sb.from('videos').select('*').order('created_at', { ascending: false }),
-                sb.from('instructor').select('*').in('id', [1, 2]),
-                sb.from('members').select('*').order('created_at', { ascending: true }),
-                sb.from('member_types').select('*').order('created_at', { ascending: true }),
-                sb.from('atl_events').select('*').order('created_at', { ascending: false }),
-                sb.from('ideas_suggestions').select('*').order('created_at', { ascending: false }),
-                sb.from('atl_followers').select('*').order('created_at', { ascending: false }),
-                sb.from('social_links').select('*').order('sort_order', { ascending: true })
-            ]);
-
-            if (n.error) {
-                const box = document.getElementById('notices-box');
-                if (box) box.innerHTML = `<p class="py-6 text-center text-xs text-rose-600">${esc(n.error.message)}</p>`;
-            }
-
-            db.notices = n.data || [];
-            db.photos = p.data || [];
-            db.videos = v.data || [];
-
-            const roleRows = rolesRes.data || [];
-            db.incharge = roleRows.find(r => Number(r.id) === 1) || null;
-            db.facilitator = roleRows.find(r => Number(r.id) === 2) || null;
-
-            db.members = m.data || [];
-            db.memberTypes = (mt.data && mt.data.length) ? mt.data : [...DEFAULT_TYPES];
-            db.events = ev.data || [];
-            db.followers = fol.data || [];
-            db.socialLinks = (soc.data && soc.data.length) ? soc.data : [...DEFAULT_SOCIALS];
-
-            const allHub = hub.data || [];
-            db.ideas = allHub.filter(x => x.kind === 'idea');
-            db.suggestions = allHub.filter(x => x.kind === 'suggestion');
-
-            syncMemberTypeDropdowns();
-            renderAll(!!n.error);
-        }
-
-        function syncMemberTypeDropdowns() {
-            const mTypeSelect = document.getElementById('m-type');
-            const filterSelect = document.getElementById('type-filter-select');
-            const names = db.memberTypes.map(t => t.type_name);
-
-            if (mTypeSelect) {
-                const current = mTypeSelect.value;
-                mTypeSelect.innerHTML = names.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
-                if (current && names.includes(current)) mTypeSelect.value = current;
-            }
-            if (filterSelect) {
-                const currentFilter = filterSelect.value;
-                filterSelect.innerHTML = `<option value="All">All Member Types</option>` +
-                    names.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
-                if (currentFilter && (currentFilter === 'All' || names.includes(currentFilter))) {
-                    filterSelect.value = currentFilter;
-                }
-            }
-        }
-
-        function openLoginModal() {
-            document.getElementById('login-msg')?.classList.add('hidden');
-            document.getElementById('login-modal')?.classList.remove('hidden');
-        }
-
-        function selectLoginTab(btn) {
-            document.querySelectorAll('.role-tab').forEach(b => {
-                b.classList.remove('active');
-                b.classList.add('text-slate-700');
-            });
-            btn.classList.add('active');
-            btn.classList.remove('text-slate-700');
-        }
-
-        async function submitLogin(e) {
-            e.preventDefault();
-            const msg = document.getElementById('login-msg');
-            const btn = document.getElementById('login-btn');
-            if (!sb) return;
-
-            const rawUsername = document.getElementById('login-username').value.trim();
-            const email = usernameToAuthEmail(rawUsername);
-            const password = document.getElementById('login-password').value;
-
-            msg.classList.add('hidden');
-            btn.disabled = true;
-            btn.textContent = 'Signing in...';
-
-            const { data, error } = await sb.auth.signInWithPassword({ email, password });
-            btn.disabled = false;
-            btn.textContent = 'Sign In';
-
-            if (error) {
-                msg.textContent = error.message;
-                msg.classList.remove('hidden');
-                return;
-            }
-
-            user = data.user;
-            await loadProfile();
-            closeModal('login-modal');
-            toast(`Welcome, ${getDisplayUsername(rawUsername)}!`);
-            await refreshData();
-        }
-
-        async function logoutUser() {
-            if (sb) await sb.auth.signOut();
-            user = null;
-            profile = null;
-            updateRoleUI();
-            renderAll();
-            toast('Logged out.');
-        }
-
-        function updateRoleUI() {
-            const role = profile?.role || null;
-            const logged = !!user && !!role;
-
-            document.getElementById('open-login-btn')?.classList.toggle('hidden', logged);
-            document.getElementById('logout-btn')?.classList.toggle('hidden', !logged);
-            document.getElementById('user-pill')?.classList.toggle('hidden', !logged);
-            document.getElementById('user-pill')?.classList.toggle('flex', logged);
-            document.getElementById('workspace-bar')?.classList.toggle('hidden', !logged);
-
-            if (logged) {
-                const displayUser = getDisplayUsername(user.email);
-                document.getElementById('nav-user-label').textContent = `${displayUser} (${role})`;
-                document.getElementById('role-badge').textContent = role.replace('_', ' ');
-                const hints = {
-                    admin: 'Full Admin: Manage ATL In-Charge & Facilitator separately, Events, Member Types, Follow Pages, Logins & Media.',
-                    group_leader: 'Group Leader: Upload/delete photos & videos, add members & events.',
-                    student: 'Student Member: Upload lab & project photos, join events & submit ideas.'
-                };
-                document.getElementById('role-hint').textContent = hints[role] || '';
-            }
-
-            const isAdmin = role === 'admin';
-            const isLeaderOrAdmin = role === 'admin' || role === 'group_leader';
-
-            show('act-event', isLeaderOrAdmin);
-            show('sec-event-btn', isLeaderOrAdmin);
-            show('act-video', isLeaderOrAdmin);
-            show('sec-video-btn', isLeaderOrAdmin);
-            show('act-member', isLeaderOrAdmin);
-            show('th-actions', isLeaderOrAdmin);
-            show('act-type', isAdmin);
-            show('sec-type-btn', isAdmin);
-            show('act-incharge', isAdmin);
-            show('sec-incharge-btn', isAdmin);
-            show('act-facilitator', isAdmin);
-            show('sec-facilitator-btn', isAdmin);
-            show('act-notice', isAdmin);
-            show('act-social', isAdmin);
-            show('sec-social-btn', isAdmin);
-            show('admin-followers-box', isAdmin);
-        }
-
-        function renderAll(skipNoticesOnError = false) {
-            document.getElementById('count-followers').textContent = db.followers.length;
-            document.getElementById('follower-badge-count').textContent = db.followers.length;
-            document.getElementById('count-events').textContent = db.events.length;
-            document.getElementById('count-photos').textContent = db.photos.length;
-            document.getElementById('count-ideas').textContent = db.ideas.length;
-            if (!skipNoticesOnError) renderNotices();
-            renderFollowers();
-            renderSocialLinks();
-            renderEvents();
-            renderPhotos();
-            renderVideos();
-            renderIdeas();
-            renderSuggestions();
-            renderRoleCard('incharge-box', db.incharge, 'ATL In-Charge', 'incharge');
-            renderRoleCard('facilitator-box', db.facilitator, 'ATL Facilitator', 'facilitator');
-            renderLeaders();
-            renderMembers();
-        }
-
-        async function submitFollow(e) {
-            e.preventDefault();
-            if (!sb) return toast('Database not connected.');
-            const btn = document.getElementById('fol-submit-btn');
-            btn.disabled = true;
-            try {
-                const payload = {
-                    name: document.getElementById('fol-name').value.trim(),
-                    email: document.getElementById('fol-email').value.trim().toLowerCase(),
-                    notify_events: document.getElementById('fol-events').checked,
-                    notify_photos: document.getElementById('fol-photos').checked,
-                    notify_ideas: document.getElementById('fol-ideas').checked
-                };
-                const { error } = await sb.from('atl_followers').upsert(payload, { onConflict: 'email' });
-                if (error) throw error;
-                e.target.reset();
-                toast('You are now following atlinnovators for reminders!');
-                await refreshData();
-            } catch (err) {
-                toast(err.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        function enableBrowserReminders() {
-            if (!('Notification' in window)) {
-                return toast('Browser notifications are not supported in this browser.');
-            }
-            Notification.requestPermission().then(perm => {
-                if (perm === 'granted') {
-                    new Notification('atlinnovators Reminders Active', {
-                        body: 'You will get browser reminders for PM SHRI JNV Chittoor ATL events & updates.'
-                    });
-                    toast('Browser reminders enabled!');
-                } else {
-                    toast('Please allow notifications in your browser settings.');
-                }
-            });
-        }
-
-        function renderFollowers() {
-            const box = document.getElementById('followers-list');
-            if (!box) return;
-            if (!db.followers.length) {
-                box.innerHTML = '<p class="py-2 text-slate-400">No followers yet.</p>';
-                return;
-            }
-            box.innerHTML = db.followers.map(f => `
-                <div class="py-1.5 flex items-center justify-between gap-2">
-                    <span class="font-semibold text-slate-800">${esc(f.name || 'Follower')}</span>
-                    <span class="text-slate-500">${esc(f.email)}</span>
-                </div>
-            `).join('');
-        }
-
-        function buildSocialUrl(platform, handleOrUrl, explicitUrl) {
-            if (explicitUrl) return explicitUrl;
-            const cleanHandle = (handleOrUrl || '').trim().replace(/^@/, '');
-            if (platform.toLowerCase().includes('insta')) {
-                return `https://www.instagram.com/${encodeURIComponent(cleanHandle)}/`;
-            }
-            if (platform.toLowerCase().includes('yt') || platform.toLowerCase().includes('youtube')) {
-                return cleanHandle.startsWith('http') ? cleanHandle : `https://www.youtube.com/@${encodeURIComponent(cleanHandle)}`;
-            }
-            return handleOrUrl.startsWith('http') ? handleOrUrl : `https://${cleanHandle}`;
-        }
-
-        function renderSocialLinks() {
-            const grid = document.getElementById('social-links-grid');
-            const isAdmin = profile?.role === 'admin';
-            if (!grid) return;
-
-            grid.innerHTML = db.socialLinks.map(s => {
-                const isDbRow = !String(s.id).startsWith('default-');
-                return `
-                <div class="bg-slate-900/90 border border-teal-700/50 rounded-2xl p-5 flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">${esc(s.platform)}</span>
-                            <h4 class="font-bold text-white text-base mt-2">${esc(s.handle_or_label)}</h4>
-                        </div>
-                        ${isAdmin && isDbRow ? `<button type="button" onclick="deleteSocialLink('${s.id}')" class="text-xs text-rose-400 font-bold hover:underline">Remove</button>` : ''}
-                    </div>
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
-                        <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl transition">
-                            Follow ${esc(s.platform)}
-                        </a>
-                        ${isAdmin ? `<button type="button" onclick="prefillSocialForm('${esc(s.platform)}', '${esc(s.handle_or_label)}', '${esc(s.url)}')" class="text-[11px] text-teal-300 font-bold hover:underline">Edit</button>` : ''}
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function openSocialModal() {
-            document.getElementById('soc-platform').value = 'Instagram';
-            const currentInsta = db.socialLinks.find(x => x.platform.toLowerCase().includes('insta'));
-            document.getElementById('soc-handle').value = currentInsta?.handle_or_label || '@atlinnovators';
-            document.getElementById('soc-url').value = currentInsta?.url || 'https://www.instagram.com/atlinnovators/';
-            renderAdminSocialList();
-            document.getElementById('social-modal').classList.remove('hidden');
-        }
-
-        function prefillSocialForm(platform, handle, url) {
-            openSocialModal();
-            document.getElementById('soc-platform').value = platform;
-            document.getElementById('soc-handle').value = handle;
-            document.getElementById('soc-url').value = url;
-        }
-
-        function renderAdminSocialList() {
-            const list = document.getElementById('admin-social-list');
-            if (!list) return;
-            list.innerHTML = db.socialLinks.map(s => {
-                const isDbRow = !String(s.id).startsWith('default-');
-                return `
-                <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                    <div>
-                        <span class="font-bold text-slate-900">${esc(s.platform)}:</span>
-                        <span class="text-teal-700 font-semibold">${esc(s.handle_or_label)}</span>
-                    </div>
-                    <div class="flex gap-2">
-                        <button type="button" onclick="prefillSocialForm('${esc(s.platform)}', '${esc(s.handle_or_label)}', '${esc(s.url)}')" class="text-indigo-600 font-bold hover:underline">Edit</button>
-                        ${isDbRow ? `<button type="button" onclick="deleteSocialLink('${s.id}')" class="text-rose-600 font-bold hover:underline">Delete</button>` : ''}
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        async function submitSocialLink(e) {
-            e.preventDefault();
-            const platform = document.getElementById('soc-platform').value.trim();
-            const handle = document.getElementById('soc-handle').value.trim();
-            const explicitUrl = document.getElementById('soc-url').value.trim();
-            const finalUrl = buildSocialUrl(platform, handle, explicitUrl);
-
-            const existing = db.socialLinks.find(x => !String(x.id).startsWith('default-') && x.platform.toLowerCase() === platform.toLowerCase());
-            let error;
-            if (existing) {
-                ({ error } = await sb.from('social_links').update({ handle_or_label: handle, url: finalUrl }).eq('id', existing.id));
-            } else {
-                ({ error } = await sb.from('social_links').insert([{
-                    platform,
-                    handle_or_label: handle,
-                    url: finalUrl,
-                    sort_order: db.socialLinks.length + 1
-                }]));
-            }
-            if (error) return toast('Save failed: ' + error.message);
-            toast(`${platform} follow link saved!`);
-            await refreshData();
-            renderAdminSocialList();
-        }
-
-        async function deleteSocialLink(id) {
-            const { error } = await sb.from('social_links').delete().eq('id', id);
-            if (error) return toast('Delete failed: ' + error.message);
-            toast('Follow link removed.');
-            await refreshData();
-            renderAdminSocialList();
-        }
-
-        function setEventFilter(type, btn) {
-            eventFilter = type;
-            document.querySelectorAll('.ev-pill').forEach(b => {
-                b.classList.remove('active');
-                b.classList.add('text-slate-600');
-            });
-            btn.classList.add('active');
-            btn.classList.remove('text-slate-600');
-            renderEvents();
-        }
-
-        function renderEvents() {
-            const grid = document.getElementById('events-grid');
-            const canManage = profile?.role === 'admin' || profile?.role === 'group_leader';
-            const items = eventFilter === 'All' ? db.events : db.events.filter(e => e.event_type === eventFilter);
-
-            if (!items.length) {
-                grid.innerHTML = '<div class="col-span-full py-12 text-center bg-white rounded-2xl border border-dashed border-slate-300 text-xs text-slate-500">No hackathons or ideathons scheduled yet. Admins can post them anytime without changing code.</div>';
-                return;
-            }
-
-            grid.innerHTML = items.map(ev => {
-                const badgeStyle = ev.event_type === 'Hackathon'
-                    ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                    : 'bg-amber-50 text-amber-800 border-amber-200';
-                return `
-                <div class="glass-card p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border ${badgeStyle}">${esc(ev.event_type)}</span>
-                            ${canManage ? `<button type="button" onclick="deleteEvent('${ev.id}')" class="text-xs font-bold text-rose-600 hover:underline">Delete</button>` : ''}
-                        </div>
-                        <h3 class="font-extrabold text-slate-900 text-lg mt-3">${esc(ev.title)}</h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${esc(ev.description)}</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                        <span>${esc(ev.event_date)} • ${esc(ev.venue_or_mode)}</span>
-                        ${ev.link_url ? `<a href="${esc(ev.link_url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-700 hover:underline">Open</a>` : ''}
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function openEventModal() {
-            document.getElementById('ev-title').value = '';
-            document.getElementById('ev-date').value = '';
-            document.getElementById('ev-venue').value = 'PM SHRI JNV Chittoor ATL';
-            document.getElementById('ev-link').value = '';
-            document.getElementById('ev-desc').value = '';
-            document.getElementById('event-modal').classList.remove('hidden');
-        }
-
-        async function submitEvent(e) {
-            e.preventDefault();
-            const btn = document.getElementById('ev-submit');
-            btn.disabled = true;
-            try {
-                const { error } = await sb.from('atl_events').insert([{
-                    event_type: document.getElementById('ev-type').value,
-                    title: document.getElementById('ev-title').value.trim(),
-                    event_date: document.getElementById('ev-date').value.trim(),
-                    venue_or_mode: document.getElementById('ev-venue').value.trim(),
-                    link_url: document.getElementById('ev-link').value.trim() || null,
-                    description: document.getElementById('ev-desc').value.trim()
-                }]);
-                if (error) throw error;
-                closeModal('event-modal');
-                toast('Hackathon / Ideathon published!');
-                await refreshData();
-            } catch (err) {
-                toast(err.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        async function deleteEvent(id) {
-            if (!confirm('Delete this event?')) return;
-            const { error } = await sb.from('atl_events').delete().eq('id', id);
-            if (error) return toast('Delete failed: ' + error.message);
-            toast('Event removed.');
-            await refreshData();
-        }
-
-        function openTypeModal() {
-            document.getElementById('mt-name').value = '';
-            document.getElementById('mt-leader').checked = true;
-            const chips = document.getElementById('existing-types-chips');
-            chips.innerHTML = db.memberTypes.map(t =>
-                `<span class="text-[11px] font-bold bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg">${esc(t.type_name)}</span>`
-            ).join('');
-            document.getElementById('type-modal').classList.remove('hidden');
-        }
-
-        async function submitMemberType(e) {
-            e.preventDefault();
-            const typeName = document.getElementById('mt-name').value.trim();
-            const isLeader = document.getElementById('mt-leader').checked;
-            if (!typeName) return;
-
-            const { error } = await sb.from('member_types').insert([{
-                type_name: typeName,
-                is_leader: isLeader
-            }]);
-            if (error) return toast('Could not save type: ' + error.message);
-
-            closeModal('type-modal');
-            toast(`Added member type "${typeName}"!`);
-            await refreshData();
-            const mTypeSel = document.getElementById('m-type');
-            if (mTypeSel) mTypeSel.value = typeName;
-        }
-
-        function renderIdeas() {
-            const wall = document.getElementById('ideas-wall');
-            const isAdmin = profile?.role === 'admin';
-
-            if (!db.ideas.length) {
-                wall.innerHTML = `
-                    <p class="col-span-full py-10 text-center text-xs text-slate-400 bg-slate-800/60 rounded-2xl border border-slate-700">
-                        No innovation ideas submitted yet. Be the first from anywhere in the world to share an idea!
-                    </p>`;
-                return;
-            }
-
-            wall.innerHTML = db.ideas.map(item => `
-                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-amber-400/20 text-amber-300">${esc(item.category || 'Innovation')}</span>
-                            ${isAdmin ? `<button type="button" onclick="deleteHubItem('${item.id}')" class="text-[11px] text-rose-400 font-bold hover:underline">Delete</button>` : ''}
-                        </div>
-                        <h4 class="font-bold text-white text-base mt-2">${esc(item.title)}</h4>
-                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${esc(item.details)}</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-700/80 text-[11px] text-teal-300 font-semibold flex justify-between">
-                        <span>${esc(item.contributor_name)}</span>
-                        <span>${esc(item.location_or_role || 'Worldwide')}</span>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderSuggestions() {
-            const list = document.getElementById('suggestions-list');
-            const isAdmin = profile?.role === 'admin';
-
-            if (!db.suggestions.length) {
-                list.innerHTML = '<p class="py-8 text-center text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-300">No suggestions submitted yet.</p>';
-                return;
-            }
-
-            list.innerHTML = db.suggestions.map(s => `
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-start justify-between gap-3">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h4 class="font-bold text-slate-900 text-sm">${esc(s.title)}</h4>
-                            <span class="text-[11px] text-teal-700 font-semibold">• ${esc(s.contributor_name)}</span>
-                        </div>
-                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${esc(s.details)}</p>
-                    </div>
-                    ${isAdmin ? `<button type="button" onclick="deleteHubItem('${s.id}')" class="text-xs text-rose-600 font-bold hover:underline shrink-0">Delete</button>` : ''}
-                </div>
-            `).join('');
-        }
-
-        async function submitIdea(e) {
-            e.preventDefault();
-            if (!sb) return toast('Database not connected.');
-            const btn = document.getElementById('idea-submit-btn');
-            btn.disabled = true;
-            try {
-                const { error } = await sb.from('ideas_suggestions').insert([{
-                    kind: 'idea',
-                    contributor_name: document.getElementById('idea-name').value.trim(),
-                    location_or_role: document.getElementById('idea-location').value.trim(),
-                    category: document.getElementById('idea-domain').value,
-                    title: document.getElementById('idea-title').value.trim(),
-                    details: document.getElementById('idea-desc').value.trim()
-                }]);
-                if (error) throw error;
-                e.target.reset();
-                toast('Your idea has been added to the Innovative Hub!');
-                await refreshData();
-            } catch (err) {
-                toast(err.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        async function submitSuggestion(e) {
-            e.preventDefault();
-            if (!sb) return toast('Database not connected.');
-            const btn = document.getElementById('sug-submit-btn');
-            btn.disabled = true;
-            try {
-                const { error } = await sb.from('ideas_suggestions').insert([{
-                    kind: 'suggestion',
-                    contributor_name: document.getElementById('sug-name').value.trim(),
-                    location_or_role: 'Suggestion Box',
-                    category: 'Feedback',
-                    title: document.getElementById('sug-subject').value.trim(),
-                    details: document.getElementById('sug-text').value.trim()
-                }]);
-                if (error) throw error;
-                e.target.reset();
-                toast('Suggestion submitted!');
-                await refreshData();
-            } catch (err) {
-                toast(err.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        async function deleteHubItem(id) {
-            const { error } = await sb.from('ideas_suggestions').delete().eq('id', id);
-            if (error) return toast('Delete failed: ' + error.message);
-            toast('Entry removed.');
-            await refreshData();
-        }
-
-        function renderNotices() {
-            const box = document.getElementById('notices-box');
-            const isAdmin = profile?.role === 'admin';
-            if (!db.notices.length) {
-                box.innerHTML = '<p class="py-6 text-center text-xs text-slate-400">No announcements posted yet.</p>';
-                return;
-            }
-            box.innerHTML = db.notices.map(n => `
-                <div class="py-2.5 flex justify-between items-start gap-2">
-                    <div>
-                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-teal-50 text-teal-800">${esc(n.tag)}</span>
-                        <p class="text-xs font-bold text-slate-900 mt-1">${esc(n.title)}</p>
-                        <p class="text-[11px] text-slate-500">${esc(n.description)}</p>
-                    </div>
-                    ${isAdmin ? `<button type="button" onclick="deleteNotice('${n.id}')" class="text-xs text-rose-500 font-bold">X</button>` : ''}
-                </div>
-            `).join('');
-        }
-
-        function setPhotoFilter(cat, btn) {
-            photoFilter = cat;
-            document.querySelectorAll('.filter-pill').forEach(b => {
-                b.classList.remove('active');
-                b.classList.add('text-slate-600');
-            });
-            btn.classList.add('active');
-            btn.classList.remove('text-slate-600');
-            renderPhotos();
-        }
-
-        function renderPhotos() {
-            const grid = document.getElementById('photos-grid');
-            const canDelete = profile?.role === 'admin' || profile?.role === 'group_leader';
-            const items = photoFilter === 'All' ? db.photos : db.photos.filter(p => p.category === photoFilter);
-
-            if (!items.length) {
-                grid.innerHTML = '<div class="col-span-full py-12 text-center bg-white rounded-2xl border border-dashed border-slate-300 text-xs text-slate-500">No photos uploaded in this category yet.</div>';
-                return;
-            }
-
-            grid.innerHTML = items.map(p => `
-                <div class="glass-card overflow-hidden flex flex-col">
-                    <div onclick="viewPhoto('${p.id}')" class="relative h-52 bg-slate-900 cursor-pointer overflow-hidden">
-                        <img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
-                        <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 text-white">${esc(p.category)}</span>
-                        ${canDelete ? `<button type="button" onclick="event.stopPropagation(); deletePhoto('${p.id}')" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Delete</button>` : ''}
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-sm">${esc(p.title)}</h3>
-                            <p class="text-xs text-slate-500 mt-1">${esc(p.description || '')}</p>
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 mt-3 pt-2 border-t border-slate-100">
-                            <span>By ${esc(p.uploaded_by || 'ATL Member')}</span>
-                            ${canDelete ? `<button type="button" onclick="deletePhoto('${p.id}')" class="text-rose-600 font-bold hover:underline">Delete</button>` : ''}
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderVideos() {
-            const grid = document.getElementById('videos-grid');
-            const canDelete = profile?.role === 'admin' || profile?.role === 'group_leader';
-
-            if (!db.videos.length) {
-                grid.innerHTML = '<div class="col-span-full py-12 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-xs text-slate-500">No project videos added yet.</div>';
-                return;
-            }
-
-            grid.innerHTML = db.videos.map(v => {
-                const thumb = v.thumbnail_url || ytThumb(v.video_url) || 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80';
-                return `
-                <div class="glass-card overflow-hidden flex flex-col">
-                    <div onclick="viewVideo('${v.id}')" class="relative h-48 bg-slate-900 cursor-pointer flex items-center justify-center group">
-                        <img src="${esc(thumb)}" class="w-full h-full object-cover opacity-80">
-                        <div class="absolute w-12 h-12 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-lg group-hover:scale-110 transition">Play</div>
-                        ${canDelete ? `<button type="button" onclick="event.stopPropagation(); deleteVideo('${v.id}')" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Delete</button>` : ''}
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase text-indigo-600">${esc(v.team)}</span>
-                            <h3 class="font-bold text-slate-900 text-sm mt-0.5">${esc(v.title)}</h3>
-                            <p class="text-xs text-slate-500 mt-1">${esc(v.description || '')}</p>
-                        </div>
-                        ${canDelete ? `<div class="mt-3 pt-2 border-t border-slate-100 text-right"><button type="button" onclick="deleteVideo('${v.id}')" class="text-[11px] text-rose-600 font-bold hover:underline">Delete Video</button></div>` : ''}
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function renderAvatar(name, photoUrl, sizeClass = 'w-12 h-12 text-lg', bgClass = 'bg-teal-700') {
-            if (photoUrl) {
-                return `<img src="${esc(photoUrl)}" alt="${esc(name)}" class="${sizeClass} rounded-2xl object-cover border border-slate-200 shrink-0">`;
-            }
-            return `<div class="${sizeClass} rounded-2xl ${bgClass} text-white font-extrabold flex items-center justify-center shrink-0">${esc((name || 'A').charAt(0).toUpperCase())}</div>`;
-        }
-
-        function renderRoleCard(containerId, person, roleHeading, roleKey) {
-            const box = document.getElementById(containerId);
-            if (!box) return;
-            if (!person) {
-                box.innerHTML = `<div class="glass-card p-6 text-center text-xs text-slate-500">${esc(roleHeading)} details not added yet. Admin can add them after logging in.</div>`;
-                return;
-            }
-            const avatarBg = roleKey === 'facilitator' ? 'bg-cyan-700' : 'bg-teal-700';
-            const badgeBg = roleKey === 'facilitator' ? 'bg-cyan-50 text-cyan-800' : 'bg-teal-50 text-teal-800';
-            box.innerHTML = `
-                <div class="glass-card p-6 flex flex-col sm:flex-row gap-5 items-center h-full">
-                    ${renderAvatar(person.name, person.photo_url, 'w-20 h-20 text-2xl', avatarBg)}
-                    <div class="flex-1 text-center sm:text-left">
-                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded ${badgeBg}">${esc(roleHeading)} • ${esc(person.qualification)}</span>
-                        <h3 class="text-lg font-extrabold text-slate-900 mt-1">${esc(person.name)}</h3>
-                        <p class="text-xs font-semibold text-teal-700">${esc(person.designation)} • ${esc(person.specialization)}</p>
-                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(person.bio)}</p>
-                        <div class="flex flex-wrap justify-center sm:justify-start gap-3 mt-3 text-[11px] font-semibold text-slate-700">
-                            <span>${esc(person.email)}</span>
-                            <span>${esc(person.phone)}</span>
-                            <span>${esc(person.office_hours)}</span>
-                        </div>
-                    </div>
-                </div>`;
-        }
-
-        function openRoleProfileModal(roleKey) {
-            const isFac = roleKey === 'facilitator';
-            const person = (isFac ? db.facilitator : db.incharge) || {};
-            document.getElementById('rp-key').value = roleKey;
-            document.getElementById('rp-modal-title').textContent = isFac ? 'Edit ATL Facilitator Profile' : 'Edit ATL In-Charge Profile';
-            document.getElementById('rp-name').value = person.name || '';
-            document.getElementById('rp-desig').value = person.designation || (isFac ? 'ATL Facilitator & Mentor' : 'ATL In-Charge');
-            document.getElementById('rp-photo-file').value = '';
-            document.getElementById('rp-photo-url').value = person.photo_url || '';
-            document.getElementById('rp-qual').value = person.qualification || '';
-            document.getElementById('rp-spec').value = person.specialization || '';
-            document.getElementById('rp-email').value = person.email || '';
-            document.getElementById('rp-phone').value = person.phone || '';
-            document.getElementById('rp-hours').value = person.office_hours || '';
-            document.getElementById('rp-bio').value = person.bio || '';
-            document.getElementById('role-profile-modal').classList.remove('hidden');
-        }
-
-        async function submitRoleProfile(e) {
-            e.preventDefault();
-            const btn = document.getElementById('rp-submit');
-            btn.disabled = true;
-            try {
-                const roleKey = document.getElementById('rp-key').value;
-                const recordId = roleKey === 'facilitator' ? 2 : 1;
-                const photoFile = document.getElementById('rp-photo-file').files[0];
-                let photoUrl = document.getElementById('rp-photo-url').value.trim();
-                if (photoFile) {
-                    photoUrl = await uploadToBucket(photoFile, 'avatars');
-                }
-
-                const { error } = await sb.from('instructor').upsert({
-                    id: recordId,
-                    name: document.getElementById('rp-name').value.trim(),
-                    designation: document.getElementById('rp-desig').value.trim(),
-                    photo_url: photoUrl || null,
-                    qualification: document.getElementById('rp-qual').value.trim(),
-                    specialization: document.getElementById('rp-spec').value.trim(),
-                    email: document.getElementById('rp-email').value.trim(),
-                    phone: document.getElementById('rp-phone').value.trim(),
-                    office_hours: document.getElementById('rp-hours').value.trim(),
-                    bio: document.getElementById('rp-bio').value.trim()
-                });
-                if (error) throw error;
-                closeModal('role-profile-modal');
-                toast(recordId === 2 ? 'ATL Facilitator profile saved!' : 'ATL In-Charge profile saved!');
-                await refreshData();
-            } catch (err) {
-                toast(err.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        function getMemberTypeLabel(m) {
-            if (m.member_type) return m.member_type;
-            return m.is_group_leader ? 'Group Leader' : 'Student Member';
-        }
-
-        function isFeaturedLeadershipType(typeName) {
-            const match = db.memberTypes.find(t => t.type_name === typeName);
-            if (match) return !!match.is_leader;
-            const lower = (typeName || '').toLowerCase();
-            return lower.includes('leader') || lower.includes('chairman') || lower.includes('treasur') || lower.includes('head') || lower.includes('captain');
-        }
-
-        function renderLeaders() {
-            const grid = document.getElementById('leaders-grid');
-            const leaders = db.members.filter(m => m.is_group_leader || isFeaturedLeadershipType(getMemberTypeLabel(m)));
-            if (!leaders.length) {
-                grid.innerHTML = '<div class="col-span-full glass-card p-6 text-center text-xs text-slate-500">No leadership roles assigned yet. Add members with types like ATL Chairman, ATL Treasury, or Group Leader.</div>';
-                return;
-            }
-            grid.innerHTML = leaders.map(l => {
-                const typeLabel = getMemberTypeLabel(l);
-                return `
-                <div class="glass-card p-5 border-t-4 border-t-amber-400">
-                    <span class="text-[10px] font-extrabold uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded">${esc(typeLabel)}</span>
-                    <div class="flex items-center gap-3 mt-3">
-                        ${renderAvatar(l.full_name, l.photo_url, 'w-12 h-12 text-base')}
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-base leading-tight">${esc(l.full_name)}</h3>
-                            <p class="text-xs text-slate-500">${esc(l.class_section)} • ${esc(l.atl_id)}</p>
-                        </div>
-                    </div>
-                    <p class="text-xs font-semibold text-teal-700 mt-3">${esc(l.squad)}</p>
-                </div>`;
-            }).join('');
-        }
-
-        function renderMembers() {
-            const tbody = document.getElementById('members-tbody');
-            const q = document.getElementById('search-input').value.toLowerCase().trim();
-            const typeFilter = document.getElementById('type-filter-select').value;
-            const canEdit = profile?.role === 'admin' || profile?.role === 'group_leader';
-
-            const list = db.members.filter(m => {
-                const mType = getMemberTypeLabel(m);
-                const skills = Array.isArray(m.skills) ? m.skills : [];
-                const okType = typeFilter === 'All' || mType === typeFilter;
-                const okSearch = !q ||
-                    m.full_name.toLowerCase().includes(q) ||
-                    m.atl_id.toLowerCase().includes(q) ||
-                    mType.toLowerCase().includes(q) ||
-                    skills.some(s => s.toLowerCase().includes(q));
-                return okType && okSearch;
-            });
-
-            if (!list.length) {
-                tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-xs text-slate-400">No ATL members found.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = list.map(m => {
-                const mType = getMemberTypeLabel(m);
-                return `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-3 px-4">${renderAvatar(m.full_name, m.photo_url, 'w-9 h-9 text-xs')}</td>
-                    <td class="py-3 px-4 font-mono text-xs font-bold text-slate-600">${esc(m.atl_id)}</td>
-                    <td class="py-3 px-4">
-                        <div class="font-bold text-slate-900">${esc(m.full_name)}</div>
-                        <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-teal-50 text-teal-800 mt-0.5">${esc(mType)}</span>
-                    </td>
-                    <td class="py-3 px-4 text-xs text-slate-600">${esc(m.class_section)}</td>
-                    <td class="py-3 px-4 text-xs font-semibold text-slate-700">${esc(m.squad)}</td>
-                    <td class="py-3 px-4 text-xs text-teal-700 font-medium">${esc(m.project_title || '-')}</td>
-                    <td class="py-3 px-4 text-xs text-slate-600">${(m.skills || []).join(', ')}</td>
-                    ${canEdit ? `<td class="py-3 px-4 text-right"><button type="button" onclick="deleteMember('${m.id}')" class="text-xs font-bold text-rose-600 hover:underline">Remove</button></td>` : ''}
-                </tr>`;
-            }).join('');
-        }
-
-        function extractStoragePath(publicUrl) {
-            if (!publicUrl) return null;
-            const marker = `/object/public/${ATL_CONFIG.BUCKET}/`;
-            const idx = publicUrl.indexOf(marker);
-            if (idx === -1) return null;
-            return decodeURIComponent(publicUrl.slice(idx + marker.length));
-        }
-
-        async function deletePhoto(id) {
-            if (!confirm('Delete this photo permanently?')) return;
-            const item = db.photos.find(p => p.id === id);
-            const { error } = await sb.from('photos').delete().eq('id', id);
-            if (error) return toast('Delete failed: ' + error.message);
-
-            const storagePath = extractStoragePath(item?.image_url);
-            if (storagePath) {
-                await sb.storage.from(ATL_CONFIG.BUCKET).remove([storagePath]);
-            }
-            toast('Photo deleted.');
-            await refreshData();
-        }
-
-        async function deleteVideo(id) {
-            if (!confirm('Delete this video permanently?')) return;
-            const item = db.videos.find(v => v.id === id);
-            const { error } = await sb.from('videos').delete().eq('id', id);
-            if (error) return toast('Delete failed: ' + error.message);
-
-            const storagePath = extractStoragePath(item?.video_url);
-            if (storagePath) {
-                await sb.storage.from(ATL_CONFIG.BUCKET).remove([storagePath]);
-            }
-            toast('Video deleted.');
-            await refreshData();
-        }
-
-        async function deleteNotice(id) {
-            const { error } = await sb.from('notices').delete().eq('id', id);
-            if (error) return toast('Delete failed: ' + error.message);
-            toast('Notice deleted.');
-            await refreshData();
-        }
-
-        async function deleteMember(id) {
-            if (!confirm('Remove this member from the ATL directory?')) return;
-            const { error } = await sb.from('members').delete().eq('id', id);
-            if (error) return toast('Remove failed: ' + error.message);
-            toast('Member removed.');
-            await refreshData();
-        }
-
-        function triggerPhotoUpload() {
-            if (!user) {
-                toast('Please log in first to upload a photo.');
-                return openLoginModal();
-            }
-            openPhotoModal();
-        }
-
-        function openPhotoModal() { document.getElementById('photo-modal').classList.remove('hidden'); }
-        function openVideoModal() { document.getElementById('video-modal').classList.remove('hidden'); }
-        function openNoticeModal() { document.getElementById('notice-modal').classList.remove('hidden'); }
-
-        function openMemberModal() {
-            const nextNum = String(db.members.length + 1).padStart(2, '0');
-            syncMemberTypeDropdowns();
-            document.getElementById('m-id').value = `JNVC-ATL-${nextNum}`;
-            document.getElementById('m-username').value = `jnvc_atl${nextNum}`;
-            document.getElementById('m-photo-file').value = '';
-            document.getElementById('m-photo-url').value = '';
-            genPass();
-            document.getElementById('provision-box').classList.toggle('hidden', profile?.role !== 'admin');
-            document.getElementById('member-modal').classList.remove('hidden');
-        }
-
-        function genPass() {
-            document.getElementById('m-pass').value = 'ATL@' + Math.random().toString(36).slice(2, 8).toUpperCase();
-        }
-
-        async function uploadToBucket(file, folder) {
-            const ext = file.name.split('.').pop();
-            const path = `${folder}/${Date.now()}.${ext}`;
-            const { error } = await sb.storage.from(ATL_CONFIG.BUCKET).upload(path, file);
-            if (error) throw error;
-            return sb.storage.from(ATL_CONFIG.BUCKET).getPublicUrl(path).data.publicUrl;
-        }
-
-        async function submitPhoto(e) {
-            e.preventDefault();
-            const btn = document.getElementById('p-submit');
-            btn.disabled = true;
-            try {
-                const file = document.getElementById('p-file').files[0];
-                let url = document.getElementById('p-url').value.trim();
-                if (file) url = await uploadToBucket(file, 'photos');
-                if (!url) throw new Error('Select a file or paste an image URL.');
-
-                const { error } = await sb.from('photos').insert([{
-                    title: document.getElementById('p-title').value.trim(),
-                    category: document.getElementById('p-cat').value,
-                    image_url: url,
-                    description: document.getElementById('p-desc').value.trim(),
-                    uploaded_by: profile?.full_name || getDisplayUsername(user.email)
-                }]);
-                if (error) throw error;
-                closeModal('photo-modal');
-                toast('Photo uploaded!');
-                await refreshData();
-            } catch (err) {
-                toast(err.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        async function submitVideo(e) {
-            e.preventDefault();
-            const btn = document.getElementById('v-submit');
-            btn.disabled = true;
-            try {
-                const file = document.getElementById('v-file').files[0];
-                let url = document.getElementById('v-url').value.trim();
-                if (file) url = await uploadToBucket(file, 'videos');
-                else url = toYtEmbed(url);
-                if (!url) throw new Error('Select a video file or paste a YouTube URL.');
-
-                const { error } = await sb.from('videos').insert([{
-                    title: document.getElementById('v-title').value.trim(),
-                    team: document.getElementById('v-team').value.trim(),
-                    video_url: url,
-                    thumbnail_url: ytThumb(url),
-                    description: document.getElementById('v-desc').value.trim()
-                }]);
-                if (error) throw error;
-                closeModal('video-modal');
-                toast('Video published!');
-                await refreshData();
-            } catch (err) {
-                toast(err.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        async function submitMember(e) {
-            e.preventDefault();
-            const btn = document.getElementById('m-submit');
-            btn.disabled = true;
-            try {
-                const mType = document.getElementById('m-type').value;
-                const isLeader = isFeaturedLeadershipType(mType);
-
-                const photoFile = document.getElementById('m-photo-file').files[0];
-                let photoUrl = document.getElementById('m-photo-url').value.trim();
-                if (photoFile) {
-                    photoUrl = await uploadToBucket(photoFile, 'avatars');
-                }
-
-                const payload = {
-                    atl_id: document.getElementById('m-id').value.trim(),
-                    full_name: document.getElementById('m-name').value.trim(),
-                    class_section: document.getElementById('m-class').value.trim(),
-                    squad: document.getElementById('m-squad').value,
-                    project_title: document.getElementById('m-project').value.trim(),
-                    skills: document.getElementById('m-skills').value.split(',').map(s => s.trim()).filter(Boolean),
-                    is_group_leader: isLeader,
-                    photo_url: photoUrl || null
-                };
-
-                let { error } = await sb.from('members').insert([{ ...payload, member_type: mType }]);
-                if (error && error.message.includes('member_type')) {
-                    ({ error } = await sb.from('members').insert([payload]));
-                }
-                if (error) throw error;
-
-                if (profile?.role === 'admin' && document.getElementById('m-make-login').checked) {
-                    const rawUsername = document.getElementById('m-username').value.trim();
-                    if (!rawUsername) throw new Error('Please enter a username.');
-
-                    const email = usernameToAuthEmail(rawUsername);
-                    const password = document.getElementById('m-pass').value;
-                    const role = isLeader ? 'group_leader' : document.getElementById('m-role').value;
-
-                    const tempSb = window.supabase.createClient(
-                        ATL_CONFIG.SUPABASE_URL,
-                        ATL_CONFIG.SUPABASE_ANON_KEY,
-                        { auth: { persistSession: false } }
-                    );
-                    const { data: signUpData, error: authErr } = await tempSb.auth.signUp({
-                        email,
-                        password,
-                        options: { data: { full_name: payload.full_name, role } }
-                    });
-                    if (authErr) throw new Error('Member added, but login failed: ' + authErr.message);
-
-                    if (signUpData?.user?.id) {
-                        await sb.from('profiles').upsert({
-                            id: signUpData.user.id,
-                            email,
-                            full_name: payload.full_name,
-                            role
-                        });
-                    }
-
-                    closeModal('member-modal');
-                    alert(`Member Login Created!\n\nName: ${payload.full_name}\nType: ${mType}\nUsername: ${rawUsername}\nPassword: ${password}\nRole: ${role}`);
-                    await refreshData();
-                    return;
-                }
-
-                closeModal('member-modal');
-                toast('Member added!');
-                await refreshData();
-            } catch (err) {
-                toast(err.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        async function submitNotice(e) {
-            e.preventDefault();
-            const { error } = await sb.from('notices').insert([{
-                title: document.getElementById('n-title').value.trim(),
-                tag: document.getElementById('n-tag').value,
-                description: document.getElementById('n-desc').value.trim()
-            }]);
-            if (error) return toast(error.message);
-            closeModal('notice-modal');
-            toast('Notice posted!');
-            await refreshData();
-        }
-
-        function viewPhoto(id) {
-            const p = db.photos.find(x => x.id === id);
-            if (!p) return;
-            document.getElementById('viewer-video-wrap').classList.add('hidden');
-            const img = document.getElementById('viewer-img');
-            img.src = p.image_url;
-            img.classList.remove('hidden');
-            document.getElementById('viewer-title').textContent = p.title;
-            document.getElementById('viewer-sub').textContent = p.description || '';
-            document.getElementById('viewer-modal').classList.remove('hidden');
-        }
-
-        function viewVideo(id) {
-            const v = db.videos.find(x => x.id === id);
-            if (!v) return;
-            document.getElementById('viewer-img').classList.add('hidden');
-            document.getElementById('viewer-video-wrap').classList.remove('hidden');
-            const iframe = document.getElementById('viewer-iframe');
-            const vid = document.getElementById('viewer-vid');
-
-            if (v.video_url.includes('youtube.com/embed/')) {
-                vid.classList.add('hidden');
-                iframe.src = v.video_url;
-                iframe.classList.remove('hidden');
-            } else {
-                iframe.classList.add('hidden');
-                vid.src = v.video_url;
-                vid.classList.remove('hidden');
-            }
-            document.getElementById('viewer-title').textContent = v.title;
-            document.getElementById('viewer-sub').textContent = v.description || '';
-            document.getElementById('viewer-modal').classList.remove('hidden');
-        }
-
-        function closeViewer() {
-            document.getElementById('viewer-iframe').src = '';
-            document.getElementById('viewer-vid').pause();
-            closeModal('viewer-modal');
-        }
-
-        function toYtEmbed(url) {
-            if (url.includes('watch?v=')) return 'https://www.youtube.com/embed/' + url.split('v=')[1].split('&')[0];
-            if (url.includes('youtu.be/')) return 'https://www.youtube.com/embed/' + url.split('youtu.be/')[1].split('?')[0];
-            return url;
-        }
-
-        function ytThumb(url) {
-            const m = (url || '').match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : '';
-        }
-
-        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-        function show(id, flag) { document.getElementById(id)?.classList.toggle('hidden', !flag); }
-
-        function toast(msg) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.remove('hidden');
-            clearTimeout(window._t);
-            window._t = setTimeout(() => t.classList.add('hidden'), 3500);
-        }
-
-        function esc(s) {
-            return String(s ?? '').replace(/[&<>"']/g, c => ({
-                '&': '&',
-                '<': '<',
-                '>': '>',
-                '"': '"',
-                "'": '''
-            }[c]));
-        }
-
-        boot();
-    </script>
-    <script src="./role-dashboard.js"></script>
+    <script src="./portal.js"></script>
+    <script src="./helping-ai.js"></script>
 </body>
 </html>
