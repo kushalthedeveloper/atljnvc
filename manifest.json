@@ -1,0 +1,17 @@
+{
+  "name": "atlinnovators — PM SHRI JNV Chittoor ATL",
+  "short_name": "atlinnovators",
+  "description": "Atal Tinkering Lab & Innovative Hub Portal of PM SHRI School JNV Chittoor.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/atl-badge.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
