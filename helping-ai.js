@@ -5,7 +5,7 @@
         FUNCTION_NAME: 'atl-helping-ai'
     };
 
-    const sb = window.supabase ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+    const sb = window.atlSb || (window.supabase ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null);
     const chatHistory = [];
 
     function aiEsc(s) {
@@ -33,7 +33,7 @@
             sb.from('atl_events').select('event_type,title,event_date,venue_or_mode').order('created_at', { ascending: false }).limit(5),
             sb.from('photos').select('title,category').order('created_at', { ascending: false }).limit(6),
             sb.from('videos').select('title,team').order('created_at', { ascending: false }).limit(5),
-            sb.from('members').select('full_name,member_type,squad,project_title').limit(15),
+            sb.from('members').select('full_name,squad,project_title').limit(15),
             sb.from('ideas_suggestions').select('kind,title,category,contributor_name').order('created_at', { ascending: false }).limit(6),
             sb.from('atl_followers').select('id'),
             sb.from('instructor').select('id,name,designation,specialization').in('id', [1, 2])
@@ -85,7 +85,7 @@
         }
 
         const c = liveContext.counts || {};
-        return `Live AI function is not connected yet. Currently in Supabase: **${c.events || 0}** events, **${c.photos || 0}** photos, **${c.videos || 0}** videos, **${c.ideas || 0}** ideas, **${c.members || 0}** members, and **${c.followers || 0}** followers. Deploy the **${CFG.FUNCTION_NAME}** Supabase Edge Function with **GEMINI_API_KEY** to enable full AI answers for any question.`;
+        return `Live AI fallback summary: **${c.events || 0}** events, **${c.photos || 0}** photos, **${c.videos || 0}** videos, **${c.ideas || 0}** ideas, **${c.members || 0}** members, and **${c.followers || 0}** followers.`;
     }
 
     function mountAI() {
