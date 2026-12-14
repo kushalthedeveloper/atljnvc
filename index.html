@@ -6,7 +6,44 @@
     <title>atlinnovators | ATL Portal & Innovative Hub — PM SHRI JNV Chittoor</title>
     <meta name="description" content="atlinnovators — Official Atal Tinkering Lab (ATL) & Innovative Hub of PM SHRI School Jawahar Navodaya Vidyalaya (JNV) Chittoor.">
     <link rel="canonical" href="https://atlinnovators.vercel.app/">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text x='50' y='67' font-size='44' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>ATL</text></svg>">
+
+    <!-- Site Favicon & Apple Touch Icon -->
+    <link rel="icon" type="image/png" sizes="512x512" href="https://atlinnovators.vercel.app/atl-badge.png">
+    <link rel="shortcut icon" type="image/png" href="https://atlinnovators.vercel.app/atl-badge.png">
+    <link rel="apple-touch-icon" href="https://atlinnovators.vercel.app/atl-badge.png">
+
+    <!-- Open Graph & Social Card Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="atlinnovators">
+    <meta property="og:title" content="atlinnovators | ATL Portal & Innovative Hub — PM SHRI JNV Chittoor">
+    <meta property="og:description" content="Official Atal Tinkering Lab (ATL) & Innovative Hub of PM SHRI School Jawahar Navodaya Vidyalaya (JNV) Chittoor.">
+    <meta property="og:url" content="https://atlinnovators.vercel.app/">
+    <meta property="og:image" content="https://atlinnovators.vercel.app/atl-badge.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="atlinnovators | ATL Portal & Innovative Hub — PM SHRI JNV Chittoor">
+    <meta name="twitter:description" content="Official Atal Tinkering Lab (ATL) & Innovative Hub of PM SHRI School Jawahar Navodaya Vidyalaya (JNV) Chittoor.">
+    <meta name="twitter:image" content="https://atlinnovators.vercel.app/atl-badge.png">
+
+    <!-- Structured Data for Google Search Site Name & Logo -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "atlinnovators",
+      "alternateName": "ATL Innovators — PM SHRI JNV Chittoor",
+      "url": "https://atlinnovators.vercel.app/",
+      "image": "https://atlinnovators.vercel.app/atl-badge.png",
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://atlinnovators.vercel.app/atl-badge.png"
+        }
+      }
+    }
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +63,7 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="#home" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-teal-700 text-white font-extrabold flex items-center justify-center shadow-sm">ATL</div>
+                <img src="./atl-badge.png" alt="atlinnovators Atal Tinkering Lab Innovative Hub Logo" class="w-10 h-10 rounded-full object-cover shadow-sm border border-teal-200">
                 <div>
                     <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-none">atlinnovators</h1>
                     <p class="text-[11px] font-medium text-teal-700 mt-0.5">PM SHRI JNV Chittoor • Innovative Hub</p>
@@ -78,7 +115,10 @@
     <section id="home" class="hero-gradient text-white py-14 sm:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 space-y-5">
-                <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-teal-200 border border-white/15">atlinnovators • PM SHRI JNV Chittoor, Andhra Pradesh</span>
+                <div class="flex items-center gap-3">
+                    <img src="./atl-badge.png" alt="atlinnovators Emblem" class="w-14 h-14 rounded-full object-cover border-2 border-teal-300 shadow-lg shrink-0">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-teal-200 border border-white/15">atlinnovators • PM SHRI JNV Chittoor, Andhra Pradesh</span>
+                </div>
                 <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Where Young Minds Build Real-World Prototypes.</h2>
                 <p class="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
                     Welcome to <strong>atlinnovators</strong>—the Atal Tinkering Lab & Innovative Hub of PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor. Follow our page for reminders on latest events, activities, and photos, or share your ideas from anywhere in the world.
@@ -323,6 +363,7 @@
     </section>
 
     <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs">
+        <img src="./atl-badge.png" alt="atlinnovators Badge" class="w-12 h-12 rounded-full mx-auto mb-2.5 object-cover border border-teal-500">
         <p class="font-bold text-white">atlinnovators • PM SHRI School Jawahar Navodaya Vidyalaya, Chittoor</p>
         <p class="mt-1">Atal Tinkering Lab & Innovative Hub • Chittoor, Andhra Pradesh</p>
     </footer>
