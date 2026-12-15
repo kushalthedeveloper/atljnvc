@@ -242,14 +242,20 @@
         }
         if (file.size > 2 * 1024 * 1024) {
             attachedFileData = null;
-            return 'File exceeds 2 MB. Please attach a smaller image or text/code file.';
+            return 'File exceeds 2 MB. Please attach a smaller file or image.';
         }
 
         const isImage = file.type.startsWith('image/');
         const lowerName = file.name.toLowerCase();
-        if (!isImage && /\.(docx|pdf|pptx|xlsx|zip|exe|apk)$/i.test(lowerName)) {
+
+        if (/\.(exe|apk|zip|rar|7z|mp4|mp3|avi|mov)$/i.test(lowerName)) {
             attachedFileData = null;
-            return `Please upload an image/screenshot or paste text for ${file.name} (binary .docx/.pdf files are not read as plain text).`;
+            return `Unsupported media/executable file (${file.name}). Please attach an image, code file, or text file.`;
+        }
+
+        if (!isImage && /\.(docx|pdf|pptx|xlsx)$/i.test(lowerName)) {
+            attachedFileData = null;
+            return `For ${file.name}, please copy and paste the text into the chat or upload a screenshot image so ATL Helping AI can read it accurately.`;
         }
 
         try {
@@ -272,7 +278,7 @@
                             type: file.type || 'text/plain',
                             isImage: false,
                             base64: '',
-                            textPreview: res.slice(0, 2500)
+                            textPreview: res.slice(0, 3500)
                         });
                     }
                 };
